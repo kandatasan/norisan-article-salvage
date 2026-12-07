@@ -1,0 +1,125 @@
+name: Create verified Sarashita Daisho banner blog part
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/create-sarashita-daisho-banner-20261207.yml"
+permissions:
+  contents: read
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Identify existing media and create only the dedicated SWELL blog part
+        env:
+          WP_URL: https://tsurikue.com
+          WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
+          WP_APP_PASSWORD: ${{ secrets.TSURIKUE_WP_APP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import base64, concurrent.futures, hashlib, html, io, json, os
+          from pathlib import Path
+          from urllib import request, parse
+          from PIL import Image, ImageOps
+          
+          WP=os.environ["WP_URL"].rstrip("/")
+          assert parse.urlsplit(WP).hostname=="tsurikue.com", "Unexpected WP host"
+          TOKEN=base64.b64encode((os.environ["WP_USER"]+":"+os.environ["WP_APP_PASSWORD"]).encode()).decode()
+          BASE=WP+"/wp-json/wp/v2"
+          TARGET="https://kakuyomu.jp/works/11054822668470419079"
+          SLUG="sarashita-daisho-novel-banner"
+          TITLE="晒した代償｜小説バナー"
+          REF_SHA="2858f178429ff511ec48e0fed36cdcb39d2366b998a7c0a8847915afef0ae5c9"
+          REF_HASH=int("8048510051867196c02ca62a262814329c32603259165936d0358c263a27f824",16)
+          REF_RGB=bytes.fromhex("5b6c855a69805462774c5768666f82707b916577939ea9c1dbdde9d2d4e1dbdbe5e1e1ead8d8e3d4d5e0dbdde8daddeb646f835b6677525968404f615f6e83676f7f5a6578a0a8bcd6dae8dfdfe9e5e2eae9e5ece1dde5e4dfe6ece9f0e3e2ed606674656f80585f6e5961706f7482545d6c5a65768990a19da1b6989aaddadae3cfd1dcdcc4c9deb7bad4a3a5d3afb46a6d7b82808d6c707f757783938e95696d7a6a6c7a9493a0abafc2b5b6c5cfcfdad4d4dfe0d0d6e5c9cdd9b0b3d7bdc36d6d797e7c85747582998f95d1bdbb87848e676976908f9bd2d5e3e8e7efe8e5ede6e3eae6e3eae9e8efededf4e4e7f16668776a6d7b71728082757c8d6d71847d865f637290909fd1d4e2e1e3ecd4d7e1d4d6e1d8dae4d6d8e2dee1eadfe2ee666a7c8080908685959281859f7d7eb19fa19995a2b4b1bfcec4d0dac7cedecbd1e0cdd3e2cfd5e1ced3dac7ced3cbd65f5e7176788c66697b6a677279737b9b9199d9ccd3d5d2ddac6e74932a2c9a33369e3a3e9e3e429c3b3e942c2ea55e64484e615253665c5a6d716a7d7f7a8dada8b7b0acbdb2b3c4bfbbcbc9bdcacfc3ced2c6d1d3c6d1d3c7d2d3c7d2d4cfdb")
+          assert len(REF_RGB)==432
+          def call(path, method="GET", payload=None):
+              headers={"Authorization":"Basic "+TOKEN,"Accept":"application/json"}
+              data=None
+              if payload is not None:
+                  data=json.dumps(payload,ensure_ascii=False).encode()
+                  headers["Content-Type"]="application/json; charset=utf-8"
+              with request.urlopen(request.Request(BASE+path,data=data,headers=headers,method=method),timeout=60) as response:
+                  return json.load(response)
+          def safe_url(url):
+              u=parse.urlsplit(url)
+              return u.scheme=="https" and u.hostname=="tsurikue.com" and u.path.startswith("/wp-content/uploads/") and not u.username and not u.password
+          def compare(m):
+              try:
+                  url=m.get("source_url","")
+                  if not safe_url(url): return None
+                  d=m.get("media_details",{})
+                  w,h=d.get("width",0),d.get("height",0)
+                  if w and h and (w<400 or abs(w/h-16/9)>0.035): return None
+                  with request.urlopen(request.Request(url,headers={"User-Agent":"WordPress banner verification"}),timeout=15) as r:
+                      if not safe_url(r.geturl()): return None
+                      data=r.read(15*1024*1024+1)
+                  if len(data)>15*1024*1024: return None
+                  im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+                  if abs(im.width/im.height-16/9)>0.035: return None
+                  exact=hashlib.sha256(data).hexdigest()==REF_SHA
+                  gray=im.convert("L").resize((17,16),Image.Resampling.LANCZOS)
+                  dh=sum((gray.getpixel((x,y))>gray.getpixel((x+1,y)))<<(y*16+x) for y in range(16) for x in range(16))
+                  dist=(dh^REF_HASH).bit_count()
+                  rgb=im.resize((16,9),Image.Resampling.BICUBIC).tobytes()
+                  mae=sum(abs(a-b) for a,b in zip(rgb,REF_RGB))/len(REF_RGB)
+                  if exact or (dist<=10 and mae<=6):
+                      return {"id":m["id"],"url":url,"exact_sha256":exact,"dhash_distance":dist,"rgb_mae":round(mae,3),"width":im.width,"height":im.height}
+              except Exception:
+                  return None
+              return None
+          media=call("/media?"+parse.urlencode({"context":"edit","media_type":"image","per_page":100,"orderby":"date","order":"desc","_fields":"id,source_url,media_details"}))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              matches=[x for x in pool.map(compare,media) if x is not None]
+          print("Media scanned:",len(media),"matching images:",len(matches))
+          exact=[x for x in matches if x["exact_sha256"]]
+          if exact:
+              match=max(exact,key=lambda x:x["id"])
+          elif len(matches)==1:
+              match=matches[0]
+          else:
+              raise RuntimeError("No unique verified banner match; no WordPress write performed.")
+          url=match["url"]
+          content=(
+              '<!-- wp:html -->\n'
+              '<div style="text-align:center;margin:16px 0 20px;">\n'
+              '<a href="'+TARGET+'" target="_blank" rel="noopener noreferrer">'
+              '<img src="'+html.escape(url,quote=True)+'" alt="管理人の小説『晒した代償』カクヨムで無料公開中" '
+              'width="'+str(match["width"])+'" height="'+str(match["height"])+'" '
+              'style="display:block;width:100%;height:auto;margin:0 auto;" loading="lazy"></a>\n'
+              '<p style="font-size:12px;line-height:1.7;margin:6px 0 0;">'
+              '伏線にとことんこだわって書きました！<br>'
+              '面白かったら、★で応援してもらえると嬉しいです。</p>\n'
+              '</div>\n<!-- /wp:html -->'
+          )
+          existing=call("/blog_parts?"+parse.urlencode({"context":"edit","slug":SLUG,"per_page":10}))
+          if len(existing)>1: raise RuntimeError("Ambiguous slug, refusing write.")
+          if existing:
+              part=existing[0]
+              action="reused"
+              if part.get("status")!="publish" or part.get("content",{}).get("raw","").strip()!=content.strip():
+                  raise RuntimeError("Existing blog part differs; refusing overwrite.")
+          else:
+              part=call("/blog_parts","POST",{"title":TITLE,"slug":SLUG,"status":"publish","content":content})
+              action="created"
+          pid=part.get("id")
+          assert isinstance(pid,int) and pid>0
+          check=call("/blog_parts/"+str(pid)+"?context=edit")
+          raw=check.get("content",{}).get("raw","")
+          assert check.get("slug")==SLUG and check.get("status")=="publish"
+          assert check.get("title",{}).get("raw")==TITLE
+          assert raw.strip()==content.strip(), "Saved content differs; manual inspection required."
+          report={"ok":True,"action":action,"id":pid,"slug":SLUG,"status":"publish","title":TITLE,"shortcode":'[blog_parts id="'+str(pid)+'"]',"media":match,"target_url":TARGET,"content_sha256":hashlib.sha256(raw.encode()).hexdigest(),"widget_updated":False,"existing_articles_updated":False}
+          path=Path("reports/create-sarashita-daisho-banner-20261207.json")
+          path.parent.mkdir(exist_ok=True)
+          path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as summary:
+              summary.write("```json\n"+json.dumps(report,ensure_ascii=False,indent=2)+"\n```\n")
+          PY
