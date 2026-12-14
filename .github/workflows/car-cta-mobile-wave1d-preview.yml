@@ -1,0 +1,26 @@
+name: Car CTA wave 1d read-only preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'editorial/car-cta-mobile-wave1d-20261214/**'
+      - 'scripts/preview_car_cta_mobile_batch_20261214.py'
+      - 'scripts/car_cta_mobile_batch_20261214.py'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'car-cta-mobile-wave1d-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Verify live source and preview without writing WordPress
+        env:
+          TSURIKUE_WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
+          TSURIKUE_WP_APP_PASSWORD: ${{ secrets.TSURIKUE_WP_APP_PASSWORD }}
+        run: python scripts/preview_car_cta_mobile_batch_20261214.py editorial/car-cta-mobile-wave1d-20261214/config.json
