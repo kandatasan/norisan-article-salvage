@@ -1,0 +1,193 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 3965,
+      "slug": "tanto-6years-review",
+      "title": "タントにターボは必要？NAを6年以上乗った我が家の結論",
+      "featured_media": 3954,
+      "source_sha256": "37b04901a854c2ad4dfbcbb17a4f1db5298f8cf41121ad8e5f53b759a71cc227",
+      "candidate_sha256": "5e73ff4717dc0cb7a195152ae9c7c98284c1c623a66498e6b6049dac76aa2ba8",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct3965-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>ターボかどうかだけで決めず、年式・状態・装備まで含めて、自分の使い方に合う1台を選ぶのがいちばんです。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、下取りと買取査定を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3965-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "タントにターボは必要？我が家はNAで困っていない",
+          "タントはNAで困っていない"
+        ],
+        [
+          "2020年式にはNAのX“セレクション”とXターボ“セレクション”があった",
+          "2020年式のNAとターボの装備"
+        ],
+        [
+          "まとめ｜飛ばさない我が家ならタントはNAで十分だった",
+          "まとめ｜我が家はNAで十分"
+        ],
+        [
+          "NAでも室内の広さはしっかりタント",
+          "NAでも室内は広い"
+        ],
+        [
+          "中古タントならNAとターボを同条件で比べる",
+          "中古タントはNAとターボを比較"
+        ],
+        [
+          "走りより、我が家がタントで気に入っているのは室内の広さです。",
+          "走りより、我が家が気に入っているのは室内の広さ。"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 3991,
+      "slug": "tanto-interior",
+      "title": "タントの内装は広い？6年乗ったLA650Sオーナーが使いやすさを写真で紹介",
+      "featured_media": 0,
+      "source_sha256": "e181d887b24c124af56525bc6d1773b9485949271b5f15be069e4b575314343d",
+      "candidate_sha256": "1b5e0fceb1e47ef694b52da8adbb5389f8d0e146d14b56ddfd456e2eb853ea0a",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu3991-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>中古車は年式やグレード、個体によって装備が違うので、内装で欲しいものがあるなら現車で確認したほうが早いです。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>欲しい装備で中古タントを探すなら。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3991-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のタントを探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "後席はタントの内装でいちばん好きなところ",
+          "いちばん好きなのは後席"
+        ],
+        [
+          "6年以上使って分かった「便利な内装装備」",
+          "6年以上使って分かった便利な装備"
+        ],
+        [
+          "シートバックテーブル｜子どもが小さい時期は便利だった",
+          "シートバックテーブルの出番"
+        ],
+        [
+          "シートヒーター｜冬になるとしっかり使う",
+          "シートヒーター｜冬の定番"
+        ],
+        [
+          "ミラクルオープンドア｜今は鳥カゴで活躍",
+          "ミラクルオープンドアと鳥カゴ"
+        ],
+        [
+          "中古タントは「広さ」だけでなく欲しい装備も見る",
+          "中古タントは欲しい装備も確認"
+        ],
+        [
+          "まとめ｜タントの内装は「使って分かる便利さ」が大きい",
+          "まとめ｜毎日使う装備が便利"
+        ],
+        [
+          "タントの内装で一番好きなのは、やっぱり後席です。",
+          "タントの内装で一番好きなのは、やっぱり後席。"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 3995,
+      "slug": "tanto-size",
+      "title": "タントのサイズは？全長・全幅・高さを普通の軽やN-BOXと比較【6年乗った感想】",
+      "featured_media": 3978,
+      "source_sha256": "d0cbecae4ecd57b16bfa615884a62ce1c295835bec23a4ba4c0bdba6fe28d835",
+      "candidate_sha256": "16683fa61b35cada2e370b2a4197e28160f2241260c1ccdef0fc2f0c617a1bb3",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu3995-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>全幅はミライースと同じ1475mmです。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>駐車場に合う中古軽を探すなら。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3995-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望の車を探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "タントのサイズは全長3395mm・全幅1475mm",
+          "タントの全長・全幅・全高"
+        ],
+        [
+          "N-BOX・スペーシアと比べるとタントは大きい？",
+          "N-BOX・スペーシアとの比較"
+        ],
+        [
+          "駐車場では長さ・幅より高さを見ておきたい",
+          "駐車場では高さを確認"
+        ],
+        [
+          "うちの2020年式タントも外寸は現行Xと同じ",
+          "2020年式タントも外寸は同じ"
+        ],
+        [
+          "軽っぽくないと感じるのは、車内の広さと開放感",
+          "軽っぽくない広さと開放感"
+        ],
+        [
+          "大人4人でも車内は広い。でも荷室にはしわ寄せがくる",
+          "4人で座ると荷室は狭い"
+        ],
+        [
+          "まとめ｜タントは「大きな軽」ではなく「中を広く使った軽」",
+          "まとめ｜軽のサイズを上手く使う"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 4264,
+      "slug": "tanto-rival-cars",
+      "title": "タントのライバル4台を比較！N-BOX・スペーシア・ルークス・デリカミニの装備と価格",
+      "featured_media": 3954,
+      "source_sha256": "4c7a446a6f6afce30f31162937b99b927a662e901c169387bea4c52dbddf75ba",
+      "candidate_sha256": "e63df0d9c48160039955f36eb764f1015f1a031c164e477afb9156f93d896bbb",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct4264-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>タントの大開口が暮らしに合うなら、今も十分に魅力的です。<br><strong>同じ予算なら、何に便利さを感じる？</strong>そこから選ぶのが良さそうですね。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、下取りと買取査定を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct4264-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "結論｜タントの大きく開くドアは便利。装備と価格はライバルも有力",
+          "結論｜タントの大開口とライバルの魅力"
+        ],
+        [
+          "価格・サイズを比較｜同じ軽規格でも高さには差がある",
+          "価格・サイズ｜高さには差がある"
+        ],
+        [
+          "安全装備の○△×比較｜車間キープとレーン支援を分けた",
+          "安全装備｜車間キープと車線支援"
+        ],
+        [
+          "快適装備の○△×比較｜ミラクルオープンドアはタントならでは",
+          "快適装備｜タントならではの大開口"
+        ],
+        [
+          "5台の選び方｜同じ200万円台でも優先することが違う",
+          "5台の選び方｜何を優先する？"
+        ],
+        [
+          "中古を買うなら、新車と同じ装備と思わない",
+          "中古は年式と装備を確認"
+        ],
+        [
+          "まとめ｜タントの便利さは、乗って使うとよく分かる",
+          "まとめ｜暮らしに合う軽を選ぶ"
+        ]
+      ],
+      "status": "publish"
+    }
+  ]
+}
