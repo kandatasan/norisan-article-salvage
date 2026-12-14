@@ -1,0 +1,349 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 2886,
+      "slug": "lexus-ux-size",
+      "title": "レクサスUXのサイズは大きい？車幅・全長・取り回しを元オーナー目線で解説",
+      "featured_media": 2214,
+      "source_sha256": "9564dbee93ad3551ed278d983d78b2d9e14aa0bd92d4df6a1a2be54b2ebcbc17",
+      "candidate_sha256": "53b28507229233b3aa4f67debc4a98cb0c74ae66968940a5c1c80a5c9e367e3a",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct2886-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><strong>サイズが合いそうなら、次は「今の車、いくらになる？」を見ておく。</strong></p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2886-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "車幅・最小回転半径は街中で扱いやすい？",
+          "車幅と小回り｜街中での扱いやすさ"
+        ],
+        [
+          "機械式駐車場に入れやすいサイズなのか？",
+          "機械式駐車場に入る？"
+        ],
+        [
+          "最低地上高・車高で気を付けたいこと",
+          "最低地上高と車高の注意点"
+        ],
+        [
+          "実際に乗って感じた取り回しと不便な場面",
+          "実際に乗って感じた取り回し"
+        ],
+        [
+          "2026年8月時点の現行UX300hのサイズは、次のとおりです。",
+          "2026年8月時点のUX300hのサイズはこちら。"
+        ],
+        [
+          "比べてみると面白いです。",
+          "比べてみると面白い。"
+        ],
+        [
+          "なので、狭い住宅街で対向車とすれ違うときや、昔ながらの細い駐車枠では気を使います。",
+          "狭い住宅街ですれ違うときや、昔ながらの細い駐車枠では気を使います。"
+        ],
+        [
+          "全長4,495mmと最小回転半径5.2mの組み合わせが効いていて、街中・立体駐車場・旅行先でも取り回しの良さを感じる車でした。",
+          "全長4,495mm、最小回転半径5.2m。街中・立体駐車場・旅行先でも扱いやすい車でした。"
+        ],
+        [
+          "UXのサイズ感が気に入った人は、中古まで広げると選びやすい価格帯も増えています。",
+          "UXのサイズ感が気に入ったら、中古なら価格帯の選択肢も広がります。"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 2897,
+      "slug": "lexus-ux-interior",
+      "title": "レクサスUXの内装はしょぼい？実際に触って感じた高級感と気になる部分",
+      "featured_media": 2210,
+      "source_sha256": "0882b37f5f369060f532a7a9d0b5195b2f120b90a2c290d0a1834d40e706643d",
+      "candidate_sha256": "7ffcf46bfe96490a5257f28cfbdf097da343e87e3bb4532a35f556935087afb0",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct2897-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>査定先でどれくらい差が出たのか、一括査定の電話ラッシュを避ける方法まで含めて、<a href=\"https://tsurikue.com/car-sell-high/\">車を楽に高く売る方法</a>にまとめています。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、下取りと買取査定を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2897-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "見た目だけだと高級感が弱く感じるところ",
+          "写真だと高級感が伝わりにくい"
+        ],
+        [
+          "実際に触ると分かる素材・作りの良さ",
+          "触って分かる素材と作りの良さ"
+        ],
+        [
+          "インパネ・センターコンソールの使い勝手",
+          "インパネとコンソール"
+        ],
+        [
+          "F SPORTの内装で気に入ったところ",
+          "F SPORTで気に入った内装"
+        ],
+        [
+          "現在のUX300hとは内装色や装備など細部が異なるため、この記事では主に私が実際に所有していた車で感じたことを書いています。",
+          "UX300hとは内装色や装備が異なるので、主に私が所有した250hの感想です。"
+        ],
+        [
+          "最初に、私の感想をざっくりまとめるとこんな感じです。",
+          "まずは私の感想をざっくり。"
+        ],
+        [
+          "我ながら雑な表現ですが、でもこれがしっくりきます。",
+          "我ながら雑な表現だけど、しっくりくる。"
+        ],
+        [
+          "現行UX300hのF SPORTは内装色や加飾などが当時とは変わっています。",
+          "UX300hのF SPORTは内装色や加飾などが当時とは異なります。"
+        ],
+        [
+          "ここを確認しておくと、購入後のギャップは減らせます。",
+          "ここを確認すれば、購入後のギャップも減らせます。"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 4256,
+      "slug": "lexus-ux-rival-suv",
+      "title": "レクサスUXのライバル車5台を比較！サイズ・安全装備・快適装備・中古相場",
+      "featured_media": 2230,
+      "source_sha256": "34663bdc69519662545ec1c16f991df729dd15ef9ca42e77d99ab2f9a368a331",
+      "candidate_sha256": "452a58fa6a0499fbefbc3db79d3adec378a3d77da8447c83eeb2435378738035",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct4256-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>大事なのは、<strong>同じ支払総額300万円なら、何年式・何万km・どの装備が選べるか。</strong><br>ここ。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、下取りと買取査定を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct4256-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "結論｜中古UXは「古さより満足感」、ライバルは「条件の良さ」で選ぶ",
+          "結論｜UXの満足感とライバルの条件"
+        ],
+        [
+          "安全装備は「付いているか」だけでなく、何を支援するかで比較",
+          "安全装備｜どんな支援がある？"
+        ],
+        [
+          "快適装備はレクサスの独壇場？実はライバルも侮れない",
+          "快適装備｜ライバルも侮れない"
+        ],
+        [
+          "初期型UXが今でも古臭く見えにくい理由",
+          "初期型UXが古く見えにくい理由"
+        ],
+        [
+          "予算が同じなら、ここを揃えて見比べたい",
+          "同じ予算で比べるポイント"
+        ],
+        [
+          "元UXオーナーとして、UXを選んでほしい人",
+          "元オーナーがUXを勧めたい人"
+        ],
+        [
+          "まとめ｜UXが好きなら中古でも十分候補。条件重視なら5台を比較",
+          "まとめ｜UXとライバルを選ぶ基準"
+        ],
+        [
+          "レクサス公式が案内している内容です（2026年10月時点）。",
+          "国内販売はすでに終了しています。"
+        ],
+        [
+          "まず、中古市場での価格感を見てみましょう。",
+          "まずは中古市場の価格を比較。"
+        ],
+        [
+          "その一方、同じ予算で年式の新しいSUVを探せるのが他メーカーの魅力です。",
+          "一方、同じ予算で年式の新しいSUVを探せるのが他メーカーの魅力。"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 3936,
+      "slug": "lexus-lbx-price",
+      "title": "レクサスLBXの価格はいくら？パッケージ別価格と実際の見積もりを解説",
+      "featured_media": 1513,
+      "source_sha256": "8e5df94f53c9d10e4c60e44e381933500a8111111be7de975345e10261324715",
+      "candidate_sha256": "06434d45cbae0571dcf18509874ceeacab6e2f50b1afa1fc9190c3b4d8828c47",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu3936-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>私はRelaxとCoolの実車を見た結果、サドルタンの内装に惹かれたのでRelaxを選びます。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古LBXなら、内装や装備も比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3936-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のLBXを探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "420万円って、本当にその金額で乗れる？",
+          "445万円で乗れる？"
+        ],
+        [
+          "Elegantの2WDが420万円から",
+          "Elegantの2WDが445万円から"
+        ],
+        [
+          "ただし、420万円はあくまで車両本体価格。",
+          "ただし、445万円は車両本体価格。"
+        ],
+        [
+          "そのうえで自分が買うなら、",
+          "改良前の価格で考えた私の購入案は、"
+        ],
+        [
+          "485万6,300円</strong>くらいをひとつの基準にします。",
+          "485万6,300円</strong>でした。"
+        ],
+        [
+          "420万円〜576万円",
+          "445万円〜593万円"
+        ],
+        [
+          "Cool / Relaxの2WD：<strong>460万円</strong>",
+          "Cool / Relaxの2WD：<strong>482万円</strong>"
+        ],
+        [
+          "※価格は2026年9月28日にLEXUS公式情報を確認。メーカー希望小売価格は今後変更される可能性があります。",
+          "※車両価格は2026年11月3日改良後。オプション試算は9月28日確認時のものです。"
+        ],
+        [
+          "レクサスLBXの価格一覧｜420万円〜756万円",
+          "LBX価格一覧｜445万円〜756万円"
+        ],
+        [
+          "まずは現在のLBXを価格だけで並べます。",
+          "2026年11月3日改良後の車両価格はこちら。"
+        ],
+        [
+          "<tr><td>Elegant</td><td><strong>420万円</strong></td><td>446万円</td></tr>",
+          "<tr><td>Elegant</td><td><strong>445万円</strong></td><td>471万円</td></tr>"
+        ],
+        [
+          "<tr><td>Active</td><td>440万円</td><td>466万円</td></tr>",
+          "<tr><td>Active</td><td>465万円</td><td>491万円</td></tr>"
+        ],
+        [
+          "<tr><td>Cool</td><td>460万円</td><td>486万円</td></tr>",
+          "<tr><td>Cool</td><td>482万円</td><td>508万円</td></tr>"
+        ],
+        [
+          "<tr><td>Relax</td><td>460万円</td><td>486万円</td></tr>",
+          "<tr><td>Relax</td><td>482万円</td><td>508万円</td></tr>"
+        ],
+        [
+          "<tr><td>Bespoke Build</td><td>550万円</td><td>576万円</td></tr>",
+          "<tr><td>Bespoke Build</td><td>567万円</td><td>593万円</td></tr>"
+        ],
+        [
+          "2026年9月28日時点のLEXUS公式メーカー希望小売価格。",
+          "2026年11月3日改良後のメーカー希望小売価格。"
+        ],
+        [
+          "価格差も分かりやすくて、2WDならElegant→Activeが20万円、Active→Cool / Relaxが20万円。",
+          "2WDならElegant→Activeが20万円、Active→Cool / Relaxが17万円。"
+        ],
+        [
+          "この40万円をどう見るかで、LBX選びはかなり変わります。",
+          "この37万円をどう見るか。LBX選びはここも大事。"
+        ],
+        [
+          "「LBXは420万円から」と「LBXは756万円する」は、どちらも間違いではありません。",
+          "「LBXは445万円から」と「LBXは756万円する」は、どちらも間違いではありません。"
+        ],
+        [
+          "420万円でLBXに乗れる？車両価格と乗り出し価格は別",
+          "445万円で乗れる？車両価格と総額"
+        ],
+        [
+          "Elegantの2WDは420万円です。",
+          "Elegantの2WDは445万円。"
+        ],
+        [
+          "420万円を払えばそのまま乗って帰れる、という意味ではありません。",
+          "445万円は乗り出し総額ではありません。"
+        ],
+        [
+          "私が買うならRelax｜車両＋オプションで485万6,300円",
+          "改良前の試算｜Relaxで約486万円"
+        ],
+        [
+          "Relaxの2WDは460万円。",
+          "改良前のRelaxの2WDは460万円。"
+        ],
+        [
+          "これが、私がLBXを買うならまず見る金額です。",
+          "これが当時の購入案。改良後は装備も変わったので再見積もりが必要です。"
+        ],
+        [
+          "ソニックカッパーを選ぶと500万円を超える",
+          "改良前｜色で500万円を超える"
+        ],
+        [
+          "「車両価格460万円」だけを見て予算を決めるとズレやすいのは、こういうところです。",
+          "車両価格だけで予算を決めるとズレやすいのは、こういうところ。"
+        ],
+        [
+          "ElegantとRelaxは40万円差｜安い方で十分かは内装まで見たい",
+          "ElegantとRelaxの37万円差"
+        ],
+        [
+          "2WDで比べるとElegantは420万円、Relaxは460万円。",
+          "2WDはElegantが445万円、Relaxが482万円。"
+        ],
+        [
+          "差は40万円。",
+          "差は37万円。"
+        ],
+        [
+          "40万円も高い",
+          "37万円も高い"
+        ],
+        [
+          "でも実際はElegantで420万円、Relax / Coolで460万円、Bespoke Buildなら550万円から。",
+          "でもElegantは445万円、Relax / Coolは482万円、Bespoke Buildは567万円から。"
+        ],
+        [
+          "まとめ｜LBXは420万円から。私なら約486万円＋諸費用を基準に考える",
+          "まとめ｜LBXは445万円から"
+        ],
+        [
+          "420万円</strong>から。",
+          "445万円</strong>から。"
+        ],
+        [
+          "Activeは440万円、Relax / Coolは460万円。",
+          "Activeは465万円、Relax / Coolは482万円。"
+        ],
+        [
+          "私が買うならRelaxの2WDに必要な5オプションを付けて、車両＋オプションで",
+          "改良前の購入案はRelaxの2WD＋5オプションで、"
+        ],
+        [
+          "そこへ登録諸費用や保険などが加わるので、最終支払額はさらに上です。",
+          "改良後は装備が変わったため、現在の価格で再見積もりを。"
+        ],
+        [
+          "420万円という入口だけでなく、自分が欲しいLBXはいくらになるのか。",
+          "445万円という入口だけでなく、自分が欲しいLBXはいくらになるのか。"
+        ],
+        [
+          "40万円差</strong>です。",
+          "37万円差</strong>です。"
+        ]
+      ],
+      "status": "publish"
+    }
+  ]
+}
