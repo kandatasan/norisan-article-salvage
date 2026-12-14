@@ -46,13 +46,13 @@
       "title": "ランドクルーザーFJはオシャレでカッコイイ！無骨なのにかわいいって反則じゃない？",
       "featured_media": 3757,
       "source_sha256": "d20fdff5510d34a0550265c582c9af4872d14dbb32cd9bd3757be837a2dbe199",
-      "candidate_sha256": "a7ee25b4c75263c65a997e0b52333fab8b8aa3710c417c8def8756d3b9dca963",
+      "candidate_sha256": "1a109096c0e27d0c73fac81cd940b4d30a9a00c7d7d8903d4fb03bfa2bf69b28",
       "patches": [
         {
           "kind": "CTN",
           "id": "ct3822-01",
-          "anchor": "<!-- wp:paragraph -->\n<p>僕のFJは550万516円。<br>欲しい装備をなるべく残したまま負担を減らす方法は、別の記事にまとめました。</p>\n<!-- /wp:paragraph -->",
-          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、下取りと買取査定を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3822-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+          "anchor": "<!-- wp:paragraph -->\n<p>そこで僕は、<strong>オプションを削る前に、今の車の売却額や自動車保険など別のところで負担を減らせないか</strong>を考えました。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>今の車の査定額を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3822-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
         }
       ],
       "text_edits": [
@@ -81,12 +81,12 @@
       "title": "ランドクルーザーFJとは？価格・サイズ・燃費・特徴を実車オーナーがまとめて解説",
       "featured_media": 3757,
       "source_sha256": "f029c5b3b16d9c71d3dd79c08dfbecd53c59f9378da0fe95756d9c50feff178c",
-      "candidate_sha256": "f23f90fa1abae241641169c4b0e69773108ff5505001b4ea9dcc6b27e981d874",
+      "candidate_sha256": "af8795ba3f171caf8f9dadd9e8e264423b750537d5b8e2821a685f9663cfb435",
       "patches": [
         {
           "kind": "CTN",
           "id": "ct3827-01",
-          "anchor": "<!-- wp:paragraph -->\n<p>100万円くらい増えてます。</p>\n<!-- /wp:paragraph -->",
+          "anchor": "<!-- wp:paragraph -->\n<p>「欲しいけど550万円は重い」という人は、<strong><a href=\"https://tsurikue.com/landcruiser-fj-cheap/\">欲しい装備をなるべく残してランドクルーザーFJの負担を減らす方法</a></strong>も先に見ておくと予算を組みやすいです。</p>\n<!-- /wp:paragraph -->",
           "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、今の車の査定額も確認。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3827-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
         }
       ],
