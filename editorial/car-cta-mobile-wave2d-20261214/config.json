@@ -7,7 +7,7 @@
       "title": "タントの良いところ・欠点を本音レビュー｜6年以上乗ってわかったこと",
       "featured_media": 3954,
       "source_sha256": "da8a3f035b5feb019bb739ecb7399aa54aa7755607fc5f5c1a48265455245a58",
-      "candidate_sha256": "1e1dcbafd3df31790d6d200d014a3f939d2d02620439178210cab5c806957edd",
+      "candidate_sha256": "b52927d5eab0f1e9564cc8452d4ce57d6fcae4e03b91aff86a88cebf7db4325c",
       "patches": [
         {
           "kind": "Gulliver",
@@ -37,11 +37,47 @@
         ],
         [
           "NAで6年以上｜うちの使い方ではパワー不足を感じていない",
-          "NAで6年以上｜パワー不足は感じていない"
+          "NAで6年以上｜走りに不満なし"
         ],
         [
           "欠点① 荷室は狭い。でも夫婦2人なら困っていない",
-          "欠点① 荷室は狭い。でも2人なら困らない"
+          "欠点① 荷室の狭さ"
+        ],
+        [
+          "NAでも走りに困ったことはなく、これまで故障もなし。冬はシートヒーターをよく使い、ミラクルオープンドアは鳥カゴを載せるときに活躍しています。",
+          "NAでも走りに困ったことはなく、これまで故障もなし。冬はシートヒーター、鳥カゴを載せるときはミラクルオープンドアが活躍。"
+        ],
+        [
+          "タントで一番好きなのは、やっぱり後席の広さです。",
+          "タントで一番好きなのは、やっぱり後席の広さ。"
+        ],
+        [
+          "頭上も広く、軽自動車に乗っている感じが薄いです。",
+          "頭上も広く、軽に乗っている感じが薄い。"
+        ],
+        [
+          "今のところ、このタントで故障したことはありません。",
+          "今のところ、このタントは故障なし。"
+        ],
+        [
+          "ミラクルオープンドア｜鳥カゴを載せるとき便利",
+          "ミラクルオープンドアと鳥カゴ"
+        ],
+        [
+          "テーブルを開いた状態。甥っ子が小さかった頃は便利でした。",
+          "テーブルを開いた状態。甥っ子が小さい頃は便利でした。"
+        ],
+        [
+          "欠点② Aピラーの位置が絶妙に見にくい",
+          "欠点② Aピラーで見にくい"
+        ],
+        [
+          "もうひとつ気になるのが、曲がるときのAピラーです。",
+          "もうひとつ気になるのが、曲がるときのAピラー。"
+        ],
+        [
+          "まとめ｜一番の魅力は、やっぱり室内の広さ",
+          "まとめ｜やっぱり室内の広さ"
         ]
       ],
       "status": "publish"
@@ -52,13 +88,13 @@
       "title": "タントは大人4人でも狭くない？後部座席の広さと荷物の本音",
       "featured_media": 3978,
       "source_sha256": "e702b4912f8397722ed88e64d0a88181e99dfa49689ece9be7bf879f66a94cd3",
-      "candidate_sha256": "55e9bdfa03bc1ecde9a47ade74618540a7255a37f84d309f32e6dfd2ab1f5612",
+      "candidate_sha256": "600e34585db114e59805daba4d7e827482eb5c5df4d6766f1e4e559134f3f915",
       "patches": [
         {
           "kind": "Gulliver",
           "id": "gu3981-01",
           "anchor": "<!-- wp:paragraph -->\n<p>タントは、大人4人で乗るには使いやすい車。<br>4人旅行を考えているなら、後席と一緒に荷室も見ておきたいです。</p>\n<!-- /wp:paragraph -->",
-          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古車なら、後席と荷室を比べて選びたいですね。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3981-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望の車を探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古車選びでも、後席と荷室をチェック。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3981-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望の車を探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
         }
       ],
       "text_edits": [
@@ -73,6 +109,18 @@
         [
           "身長167cmの私が、いつもの運転位置に合わせた運転席の真後ろへ座った写真です。",
           "身長167cmの私が、いつもの運転席の真後ろに座った写真です。"
+        ],
+        [
+          "ただ、4人分の旅行荷物まで積もうとすると話は別。",
+          "ただ、4人分の旅行荷物を積むとなると話は別。"
+        ],
+        [
+          "車の値段と後席の広さって、比例しないんですね。",
+          "車の値段と後席の広さって、比例しないんだなあ。"
+        ],
+        [
+          "後ろに座っていても、窮屈でしんどいとは感じません。",
+          "後ろに座っていても、窮屈さは感じません。"
         ]
       ],
       "status": "publish"
@@ -83,13 +131,13 @@
       "title": "タントで長距離は疲れる？片道7時間走ったオーナーの本音",
       "featured_media": 3978,
       "source_sha256": "44f57e4c80720c126ee9a7dac51333a5b17a9b05b2307d61dba590848b29380c",
-      "candidate_sha256": "657970bf6646b29874560234dbe431be2a1ca526fc00ededc1a11f5cd6e02e3b",
+      "candidate_sha256": "1f80617b73499a348e7ea101d7f7e347fab2ebde05ca814a55d1513fad257862",
       "patches": [
         {
           "kind": "Gulliver",
           "id": "gu3979-01",
           "anchor": "<!-- wp:paragraph -->\n<p>街中での使いやすさを気に入っていて、ときどき長距離も走りたい。そんな使い方なら、長距離だけを理由にタントを避けなくてもいいと思います。</p>\n<!-- /wp:paragraph -->",
-          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>街乗りも遠出も楽しみたいなら、中古タントも候補に。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3979-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のタントを探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>街乗りと遠出に使うなら、中古タントも候補。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3979-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のタントを探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
         }
       ],
       "text_edits": [
@@ -104,6 +152,14 @@
         [
           "昔の軽自動車のイメージとはかなり違った",
           "昔の軽のイメージとは違った"
+        ],
+        [
+          "片道約7時間の移動にも使っている、うちの2020年式タントです。",
+          "片道約7時間の移動にも使う、うちの2020年式タント。"
+        ],
+        [
+          "ロードノイズはあっても会話はできます。",
+          "ロードノイズはあっても、会話はできる。"
         ]
       ],
       "status": "publish"
