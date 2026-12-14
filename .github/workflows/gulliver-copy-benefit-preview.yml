@@ -1,0 +1,26 @@
+name: Gulliver benefit copy read-only preview
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'editorial/car-gulliver-copy-benefit-20261214/**'
+      - 'scripts/gulliver_copy_benefit_20261214.py'
+      - 'scripts/preview_gulliver_copy_benefit_20261214.py'
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'car-gulliver-copy-benefit-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Verify seven exact live sources and preview caption geometry
+        env:
+          TSURIKUE_WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
+          TSURIKUE_WP_APP_PASSWORD: ${{ secrets.TSURIKUE_WP_APP_PASSWORD }}
+        run: python scripts/preview_gulliver_copy_benefit_20261214.py
