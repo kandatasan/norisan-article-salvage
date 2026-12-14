@@ -1,0 +1,55 @@
+name: Read-only car CTA wave 1 preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/car-cta-wave1-preflight-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'audit/car-cta-wave1-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare current WordPress with export (GET only)
+        env:
+          TSURIKUE_WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
+          TSURIKUE_WP_APP_PASSWORD: ${{ secrets.TSURIKUE_WP_APP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import os, sys, hashlib
+          sys.path.insert(0, 'scripts')
+          from apply_editorial_draft_once import auth_header, fetch_post_by_id, get_json, raw_field, SITE_URL
+          u=os.environ.get('TSURIKUE_WP_USER')
+          p=os.environ.get('TSURIKUE_WP_APP_PASSWORD')
+          if not u or not p: raise SystemExit('BLOCKED_MISSING_SECRETS')
+          auth=auth_header(u,p)
+          targets=[
+              (3608,'lexus-lbx-regret','6791603979aacb5aead5d4fc31096a7eb906d402124e5154eb815ea74206a54f'),
+              (3777,'landcruiser-fj-rear-seat','3c2510d6fdef6bbbe9c243e89937a2a1de4f078d1cdddf683c2bf51ea4ad811d'),
+              (3950,'lexus-nx-regret','b980ddb34fb7e2d15ee865a9f75ba3d9c28fed05a3481bc9da23ecfa2dee30a4'),
+              (2329,'ux300h','b9261f27dbe2f8a713b400907eea6676bdcc5e3c9779f72536a62c463c37ea25'),
+              (3778,'landcruiser-fj-drawbacks','eb9d9dfb7b96509826cd8664e653e79362fd57123dfd398bfbf88ff6583f5794'),
+              (2902,'lexus-ux-rear-seat','a41a68b745250744698c42731bee385f0d3a8f0919ab7a76b48f3bb898538d67'),
+              (2874,'lexus-ux-poor','d3674b15d9de0cc3c3ac08010348af452d9e310b6d5c87c127bc2865a4916ca2'),
+              (3934,'lexus-lbx-interior','83baa04ff8993ab4463be6807e87a335dac3a3266200860491db5a96d01a7337'),
+              (2907,'lexus-ux-cargo','6f3be6e40caae66ddb9bcc943e08fdb1c2252f3ec4bec8c14e415bde897edd56'),
+              (3774,'landcruiser-fj-review','5520ae379d091cc57aa8be3320cbc897c4ce68f69e1516d5bae38e81c5e11435'),
+          ]
+          bad=0
+          for pid,slug,sha in targets:
+              row=fetch_post_by_id(pid,auth)
+              raw=row.get('content',{}).get('raw')
+              ok=(row.get('id'),row.get('slug'),row.get('status'))==(pid,slug,'publish') and isinstance(raw,str) and hashlib.sha256(raw.encode()).hexdigest()==sha
+              print(pid,slug,'MATCH' if ok else 'DRIFT',flush=True)
+              bad+=not ok
+          schema,_=get_json(SITE_URL+'/wp-json/wp/v2/block-types/loos/button?context=edit',auth)
+          a=schema.get('attributes',{})
+          ok=a.get('isCount',{}).get('type')=='boolean' and a.get('btnId',{}).get('attribute')=='data-id'
+          print('SWELL_COUNT_SCHEMA', 'MATCH' if ok else 'CHECK',flush=True)
+          print('POSTS_MATCHED',len(targets)-bad,'OF',len(targets),flush=True)
+          if bad or not ok: raise SystemExit('PREFLIGHT_BLOCKED')
+          print('READ_ONLY_PREFLIGHT_OK; NO WORDPRESS WRITES',flush=True)
+          PY
