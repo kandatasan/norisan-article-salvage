@@ -7,7 +7,7 @@ def sha(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 KEYS=("id","slug","status","featured_media","categories","author")
-ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"},"wave1d":{2329:"ux300h",2902:"lexus-ux-rear-seat"},"wave1e":{2874:"lexus-ux-poor",3934:"lexus-lbx-interior",2907:"lexus-ux-cargo"},"wave2a":{2870:"lexus-ux-review",3816:"landcruiser-fj-cheap"},"wave2b":{2975:"lexus-ux-model-change",2948:"lexus-ux-used"},"wave2c":{4268:"lexus-nx-rival-suv",3767:"landcruiser-fj-price",4261:"landcruiser-fj-rivals"}}
+ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"},"wave1d":{2329:"ux300h",2902:"lexus-ux-rear-seat"},"wave1e":{2874:"lexus-ux-poor",3934:"lexus-lbx-interior",2907:"lexus-ux-cargo"},"wave2a":{2870:"lexus-ux-review",3816:"landcruiser-fj-cheap"},"wave2b":{2975:"lexus-ux-model-change",2948:"lexus-ux-used"},"wave2c":{4268:"lexus-nx-rival-suv",3767:"landcruiser-fj-price",4261:"landcruiser-fj-rivals"},"wave2d":{3964:"tanto-6year-review",3981:"tanto-four-adults-rear-seat",3979:"tanto-long-distance"}}
 CTN="3Z8YF4+7VEF1M+5I4S+5YRHE"
 GUL="4B65SD+8DUSHE+9QU+NVHCY"
 
@@ -95,6 +95,12 @@ def apply(config_path,cfg,auth,api):
             visible=public_html(url+"?tsq_cta_audit=20261214-wave1b")
             for s in t["patches"]:
                 info=button_info(s); check_rendered(after["content"]["rendered"],info); check_rendered(visible,info)
+            if config_path.parent.name=="car-cta-mobile-wave2d-20261214":
+                for slot in t["patches"]:
+                    copy="申込み後の連絡は最大3社から。" if slot["kind"]=="CTN" else "ネット未掲載の中古車も探せる！"
+                    for rendered in (after["content"]["rendered"],visible):
+                        m=re.search(r'<div\b[^>]*\bdata-id="'+re.escape(slot["id"])+r'"[^>]*>.*?</div>\s*(?:<!--.*?-->\s*)*<p\b([^>]*)>(.*?)</p>',rendered,re.S)
+                        if not m or not all(c in m[1] for c in ("has-text-align-center","has-small-font-size")) or html.unescape(m[2]).strip()!=copy: raise RuntimeError("caption render mismatch")
             report={"post_id":pid,"slug":t["slug"],"status":"publish","title":t["title"],"featured_media":t["featured_media"],"source_sha256":sha(current),"candidate_sha256":sha(revised),"new_ids":[s["id"] for s in t["patches"]],"public_html_verified":True,"public_counts":before}
             reports.append(report); print("BATCH_VERIFIED",json.dumps(report,ensure_ascii=False),flush=True)
         out=Path("reports") / config_path.parent.name;out.mkdir(parents=True,exist_ok=True)
