@@ -49,6 +49,11 @@ preview=r"""(t) => {
   hits[0].after(fragment);
  }
  for(const [a,b] of t.text_edits){
+  if(a.includes('<br>')&&!a.includes('<td>')&&!a.includes('<tr>')){
+   const hits=[...root.querySelectorAll('p')].filter(e=>e.innerHTML.includes(a));
+   if(hits.length!==1)throw Error('line-break preview mismatch '+a);
+   hits[0].innerHTML=hits[0].innerHTML.replace(a,b);continue;
+  }
   if(a.startsWith('<tr>')){
    const old=parsed('<table><tbody>'+a+'</tbody></table>').querySelector('tr');
    const next=parsed('<table><tbody>'+b+'</tbody></table>').querySelector('tr');
@@ -91,7 +96,7 @@ with sync_playwright() as p:
         original=scan()
         page.evaluate(preview,t)
         candidate=scan()
-        if len(sys.argv)>1 and any(wave in sys.argv[1] for wave in ("wave2d","wave2e","wave2f")):
+        if len(sys.argv)>1 and any(wave in sys.argv[1] for wave in ("wave2d","wave2e","wave2f","wave2g")):
             for w in (360,393,430):
                 page.set_viewport_size({"width":w,"height":852})
                 page.evaluate("document.fonts.ready")
