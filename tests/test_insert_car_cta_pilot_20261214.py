@@ -6,8 +6,10 @@ class PilotTest(unittest.TestCase):
     def setUp(self):
         root=Path(__file__).resolve().parents[1]
         self.cfg=json.loads((root/"editorial/car-cta-pilot-fj-20261214/config.json").read_text(encoding="utf-8"))
-        self.original="before\n"+self.cfg["anchor"]+"\nafter"
+        self.original="before\n"+self.cfg["anchor"]+"\nafter\n"+"\n".join(x[0] for x in self.cfg["text_edits"])
         self.candidate=self.original.replace(self.cfg["anchor"],self.cfg["anchor"]+self.cfg["insert_after"],1)
+        for before,after in self.cfg["text_edits"]:
+            self.candidate=self.candidate.replace(before,after,1)
         self.cfg.update(source_sha256=sha(self.original),candidate_sha256=sha(self.candidate))
     def test_exact_reversible_insertion(self):
         self.assertEqual(build(self.original,self.cfg),self.candidate)
