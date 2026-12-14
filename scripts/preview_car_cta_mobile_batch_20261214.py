@@ -51,7 +51,7 @@ preview=r"""(t) => {
  for(const [a,b] of t.text_edits){
   if(a.startsWith('<td>')){
    const old=[...parsed(a).querySelectorAll('td')],next=[...parsed(b).querySelectorAll('td')];
-   const rows=[...root.querySelectorAll('tr')].filter(r=>r.cells.length===2&&r.cells[0].textContent===old[0].textContent&&r.cells[1].textContent===old[1].textContent);
+   const rows=[...root.querySelectorAll('tr')].filter(r=>r.cells.length>=2&&r.cells[0].textContent===old[0].textContent&&r.cells[1].textContent===old[1].textContent);
    if(rows.length!==1)throw Error('price table preview mismatch '+a); rows[0].cells[1].textContent=next[1].textContent;continue;
   }
   const from=a.replace(/<\/p>$/,''),to=b.replace(/<\/p>$/,'');
