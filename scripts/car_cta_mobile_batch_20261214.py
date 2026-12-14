@@ -7,7 +7,7 @@ def sha(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 KEYS=("id","slug","status","featured_media","categories","author")
-ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"},"wave1d":{2329:"ux300h",2902:"lexus-ux-rear-seat"},"wave1e":{2874:"lexus-ux-poor",3934:"lexus-lbx-interior",2907:"lexus-ux-cargo"},"wave2a":{2870:"lexus-ux-review",3816:"landcruiser-fj-cheap"},"wave2b":{2975:"lexus-ux-model-change",2948:"lexus-ux-used"},"wave2c":{4268:"lexus-nx-rival-suv",3767:"landcruiser-fj-price",4261:"landcruiser-fj-rivals"},"wave2d":{3964:"tanto-6year-review",3981:"tanto-four-adults-rear-seat",3979:"tanto-long-distance"},"wave2e":{3965:"tanto-6years-review",3991:"tanto-interior",3995:"tanto-size",4264:"tanto-rival-cars"},"wave2f":{2886:"lexus-ux-size",2897:"lexus-ux-interior",4256:"lexus-ux-rival-suv",3936:"lexus-lbx-price"},"wave2g":{2881:"lexus-ux-buyer",2240:"ux-mitsumori",2222:"ux-resale",3835:"goodbuy"},"wave2h":{3614:"car-sell-high",3822:"landcruiser-fj-cool",3827:"landcruiser-fj-guide"}}
+ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"},"wave1d":{2329:"ux300h",2902:"lexus-ux-rear-seat"},"wave1e":{2874:"lexus-ux-poor",3934:"lexus-lbx-interior",2907:"lexus-ux-cargo"},"wave2a":{2870:"lexus-ux-review",3816:"landcruiser-fj-cheap"},"wave2b":{2975:"lexus-ux-model-change",2948:"lexus-ux-used"},"wave2c":{4268:"lexus-nx-rival-suv",3767:"landcruiser-fj-price",4261:"landcruiser-fj-rivals"},"wave2d":{3964:"tanto-6year-review",3981:"tanto-four-adults-rear-seat",3979:"tanto-long-distance"},"wave2e":{3965:"tanto-6years-review",3991:"tanto-interior",3995:"tanto-size",4264:"tanto-rival-cars"},"wave2f":{2886:"lexus-ux-size",2897:"lexus-ux-interior",4256:"lexus-ux-rival-suv",3936:"lexus-lbx-price"},"wave2g":{2881:"lexus-ux-buyer",2240:"ux-mitsumori",2222:"ux-resale",3835:"goodbuy"},"wave2h":{3614:"car-sell-high",3822:"landcruiser-fj-cool",3827:"landcruiser-fj-guide"},"wave3a":{2517:"ux-koukai",3601:"lexus-ux250h-used-vs-ux300h",3606:"lexus-ux-vs-lbx"}}
 CTN="3Z8YF4+7VEF1M+5I4S+5YRHE"
 GUL="4B65SD+8DUSHE+9QU+NVHCY"
 
@@ -73,6 +73,10 @@ def preflight(cfg,auth,api):
         if (row["id"],row["slug"],row["status"],row["featured_media"],html.unescape(raw(row,"title")))!=(t["post_id"],t["slug"],"publish",t["featured_media"],t["title"]): raise RuntimeError("identity drift")
         current=row["content"]["raw"]
         revised=build(current,t)
+        if t["post_id"] in ALLOWED_BATCHES["wave3a"]:
+            if t["patches"]: raise RuntimeError("quality-only scope")
+            ads=lambda body: re.findall(r'<!-- wp:loos/button\b.*?<!-- /wp:loos/button -->|<!-- wp:shortcode -->.*?<!-- /wp:shortcode -->',body,re.S)
+            if ads(current)!=ads(revised): raise RuntimeError("existing ads or shortcode changed")
         result.append((t,row,current,revised))
         print("BATCH_PREFLIGHT_OK",t["post_id"],sha(current),sha(revised),flush=True)
     return result
@@ -101,6 +105,15 @@ def apply(config_path,cfg,auth,api):
                     for rendered in (after["content"]["rendered"],visible):
                         m=re.search(r'<div\b[^>]*\bdata-id="'+re.escape(slot["id"])+r'"[^>]*>.*?</div>\s*(?:<!--.*?-->\s*)*<p\b([^>]*)>(.*?)</p>',rendered,re.S)
                         if not m or not all(c in m[1] for c in ("has-text-align-center","has-small-font-size")) or html.unescape(m[2]).strip()!=copy: raise RuntimeError("caption render mismatch")
+            if config_path.parent.name=="car-quality-wave3a-20261215":
+                for rendered in (after["content"]["rendered"],visible):
+                    for text in ("国内販売終了",):
+                        if text not in html.unescape(rendered): raise RuntimeError("updated fact missing")
+                    if pid==3606 and ("445万円" not in rendered or "482万円" not in rendered): raise RuntimeError("updated LBX price missing")
+                    for b in re.finditer(r'<!-- wp:loos/button\b.*?<!-- /wp:loos/button -->',current,re.S):
+                        bid=re.search(r'data-id="([^"]+)"',b.group())
+                        mat=re.search(r'https://px\.a8\.net/svt/ejp\?a8mat=[^"]+',b.group())
+                        if bid and mat: check_rendered(rendered,{"button_id":bid[1],"ad_url":mat[0]})
             report={"post_id":pid,"slug":t["slug"],"status":"publish","title":t["title"],"featured_media":t["featured_media"],"source_sha256":sha(current),"candidate_sha256":sha(revised),"new_ids":[s["id"] for s in t["patches"]],"public_html_verified":True,"public_counts":before}
             reports.append(report); print("BATCH_VERIFIED",json.dumps(report,ensure_ascii=False),flush=True)
         out=Path("reports") / config_path.parent.name;out.mkdir(parents=True,exist_ok=True)
