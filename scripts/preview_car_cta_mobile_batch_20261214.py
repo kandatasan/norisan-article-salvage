@@ -79,5 +79,17 @@ with sync_playwright() as p:
         original=scan()
         page.evaluate(preview,t)
         candidate=scan()
+        if len(sys.argv)>1 and "wave2d" in sys.argv[1]:
+            for w in (360,393,430):
+                page.set_viewport_size({"width":w,"height":852})
+                page.evaluate("document.fonts.ready")
+                results=page.evaluate("""ids=>ids.map(id=>{
+                    const b=document.querySelector('.post_content [data-id="'+id+'"]'), c=b.nextElementSibling;
+                    const cs=getComputedStyle(c), root=getComputedStyle(b.closest('.post_content')),r=document.createRange();
+                    r.selectNodeContents(c);
+                    return {id,align:cs.textAlign,small:parseFloat(cs.fontSize)<parseFloat(root.fontSize),lines:[...r.getClientRects()].filter(x=>x.width>0).length,gap:Math.round(c.getBoundingClientRect().top-b.getBoundingClientRect().bottom)};
+                })""",[s["id"] for s in t["patches"]])
+                print("TANTO_CAPTION_LAYOUT",json.dumps({"width":w,"results":results},ensure_ascii=False),flush=True)
+                if any(m["align"]!="center" or not m["small"] or m["lines"]!=1 or not 0<=m["gap"]<=24 for m in results): raise RuntimeError("caption geometry mismatch")
         print("MOBILE_BATCH_PREVIEW "+json.dumps({'slug':t['slug'],'before':original,'after':candidate},ensure_ascii=False),flush=True)
     browser.close()
