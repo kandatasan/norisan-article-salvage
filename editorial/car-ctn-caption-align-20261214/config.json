@@ -1,0 +1,150 @@
+{
+  "operation": "ctn_caption_align_20261214",
+  "text": "申込み後の連絡は最大3社から。",
+  "targets": [
+    {
+      "post_id": 3950,
+      "slug": "lexus-nx-regret",
+      "title": "レクサスNXは後悔する？約1年所有した友人が感じた不満を本音レビュー",
+      "featured_media": 1579,
+      "source_sha256": "5cac224314bcce2f506a03f05b13dbbf86e70fe20ca9e917fd30424f29a631cb",
+      "button_id": "ct3950-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3608,
+      "slug": "lexus-lbx-regret",
+      "title": "レクサスLBXは後悔する？試乗して感じた3つの欠点を元UXオーナーが本音レビュー",
+      "featured_media": 1728,
+      "source_sha256": "d7084065cf7e6f2c8269d427bae509bcfdb1baed7b2112ce180efe5b54b9cf3d",
+      "button_id": "ct3608-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3778,
+      "slug": "landcruiser-fj-drawbacks",
+      "title": "ランドクルーザーFJは後悔する？実際に買って気づいた残念なところ4選",
+      "featured_media": 3761,
+      "source_sha256": "4b019ec88f84c65d2d170368f91e8613c3d645cd0caa5f4ba21e4fbf6d12fde1",
+      "button_id": "ct3778-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3774,
+      "slug": "landcruiser-fj-review",
+      "title": "ランドクルーザーFJ実車レビュー｜実際に乗って分かった良い点・残念な点",
+      "featured_media": 3758,
+      "source_sha256": "f5c16f3192810aa1a0e62565681f8b333feb184c01daa2c7966c675fb9129ca5",
+      "button_id": "ct3774-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 2329,
+      "slug": "ux300h",
+      "title": "レクサスUX300hを試乗｜UX250hオーナーが比較して感じた3つの違い",
+      "featured_media": 2330,
+      "source_sha256": "70ddfcb1300c177f71b306e237b8bdb348e8a3952b4e59c45970af66b055c9a2",
+      "button_id": "ct2329-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 2902,
+      "slug": "lexus-ux-rear-seat",
+      "title": "レクサスUXの後部座席は狭い？大人4人で乗った感想と使い勝手を確認",
+      "featured_media": 1403,
+      "source_sha256": "8db42c7c259349adb33eb6a4519662173e9cf80e28bb61c007ef664ac08adc79",
+      "button_id": "ct2902-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 2874,
+      "slug": "lexus-ux-poor",
+      "title": "レクサスUXは貧乏・見栄っ張りに見える？実際に所有して感じたこと",
+      "featured_media": 2507,
+      "source_sha256": "135b464d768b8a2d2da745d79b2852b70af926f0a00e9bebe267859831756f3c",
+      "button_id": "ct2874-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3934,
+      "slug": "lexus-lbx-interior",
+      "title": "レクサスLBXの内装を実車レビュー｜Relax・Coolの違いとActive・Elegantも比較",
+      "featured_media": 1509,
+      "source_sha256": "49ce1d30186fcfc5be4e9f840bd14a1b819b984cad8fa840c7439f7a14f9ca1e",
+      "button_id": "ct3934-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 2907,
+      "slug": "lexus-ux-cargo",
+      "title": "レクサスUXの荷室は狭い？ゴルフバッグ・買い物で使えるかをチェック",
+      "featured_media": 2209,
+      "source_sha256": "b529468dc456d0532264440eb9a479dedd4d0fbdca21e0b30ea97603243746f8",
+      "button_id": "ct2907-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 2870,
+      "slug": "lexus-ux-review",
+      "title": "レクサスUXの評価・感想は？1万km以上乗った元オーナーが本音レビュー",
+      "featured_media": 2231,
+      "source_sha256": "23952e78c5a6c9014cac39b3d8a042369957b330568b09a9374699edaff6c3c0",
+      "button_id": "ct2870-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3816,
+      "slug": "landcruiser-fj-cheap",
+      "title": "ランドクルーザーFJを安く買う方法｜値引きだけに頼らず負担を減らす5つのコツ",
+      "featured_media": 3757,
+      "source_sha256": "7aa2a26ded2341ad6f6374b036160d4f8d590b64a670aa5805be71e8a15dbf59",
+      "button_id": "ct3816-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 2975,
+      "slug": "lexus-ux-model-change",
+      "title": "レクサスUXのモデルチェンジはいつ？2027年2月生産終了・次期型は出る？",
+      "featured_media": 2244,
+      "source_sha256": "15495c153fa9cc449924f45c9f3a6f0a82cdd1fa5b0ef4a62d25570caa93b8d1",
+      "button_id": "ct2975-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 4268,
+      "slug": "lexus-nx-rival-suv",
+      "title": "レクサスNXのライバル車5台を比較！ハリアー・CX-5など安全装備・快適装備・価格の違い",
+      "featured_media": 1596,
+      "source_sha256": "82571a29a8a834879a428665e28c43b34fb0ba64ec346ca847077fd03d957713",
+      "button_id": "ct4268-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3767,
+      "slug": "landcruiser-fj-price",
+      "title": "ランドクルーザーFJの乗り出し価格はいくら？実際の見積り総額は550万516円",
+      "featured_media": 3757,
+      "source_sha256": "9e5a2b642fe570ae5cae8c6595a4b88b369d555526b00955487dd95b9dda3e12",
+      "button_id": "ct3767-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 4261,
+      "slug": "landcruiser-fj-rivals",
+      "title": "ランクルFJのライバル車5台比較！安全装備・快適装備・価格とサイズは？",
+      "featured_media": 3757,
+      "source_sha256": "c409d42111289dce87db91aa8ba51ca51a106df72f5a3ba7267cd4b93fbbb132",
+      "button_id": "ct4261-01",
+      "mode": "replace_plain"
+    },
+    {
+      "post_id": 3777,
+      "slug": "landcruiser-fj-rear-seat",
+      "title": "ランドクルーザーFJの後部座席は狭い？実車写真で広さを確認",
+      "featured_media": 3760,
+      "source_sha256": "8645eb606800f5c3746481e789bfa954828bf714cc7860dcaf922ec7a45b60fb",
+      "button_id": "ct3777-01",
+      "mode": "replace_plain"
+    }
+  ]
+}
