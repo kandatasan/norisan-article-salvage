@@ -49,6 +49,18 @@ preview=r"""(t) => {
   hits[0].after(fragment);
  }
  for(const [a,b] of t.text_edits){
+  if(a.startsWith('<tr>')){
+   const old=parsed('<table><tbody>'+a+'</tbody></table>').querySelector('tr');
+   const next=parsed('<table><tbody>'+b+'</tbody></table>').querySelector('tr');
+   const hits=[...root.querySelectorAll('tr')].filter(r=>r.innerHTML===old.innerHTML);
+   if(hits.length!==1)throw Error('price row preview mismatch '+a);
+   hits[0].replaceWith(next);continue;
+  }
+  if(a.includes('<')&&!a.startsWith('<td>')&&!a.endsWith('</p>')){
+   const hits=[...root.querySelectorAll('p,li,figcaption,h2,h3,h4,td')].filter(e=>e.innerHTML.includes(a));
+   if(hits.length!==1)throw Error('inline price preview mismatch '+a);
+   hits[0].innerHTML=hits[0].innerHTML.replace(a,b);continue;
+  }
   if(a.startsWith('<td>')){
    const old=[...parsed(a).querySelectorAll('td')],next=[...parsed(b).querySelectorAll('td')];
    const rows=[...root.querySelectorAll('tr')].filter(r=>r.cells.length>=2&&r.cells[0].textContent===old[0].textContent&&r.cells[1].textContent===old[1].textContent);
@@ -79,7 +91,7 @@ with sync_playwright() as p:
         original=scan()
         page.evaluate(preview,t)
         candidate=scan()
-        if len(sys.argv)>1 and any(wave in sys.argv[1] for wave in ("wave2d","wave2e")):
+        if len(sys.argv)>1 and any(wave in sys.argv[1] for wave in ("wave2d","wave2e","wave2f")):
             for w in (360,393,430):
                 page.set_viewport_size({"width":w,"height":852})
                 page.evaluate("document.fonts.ready")
