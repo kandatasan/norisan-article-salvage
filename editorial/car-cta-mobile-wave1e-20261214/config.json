@@ -1,0 +1,316 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 2874,
+      "slug": "lexus-ux-poor",
+      "status": "publish",
+      "title": "レクサスUXは貧乏・見栄っ張りに見える？実際に所有して感じたこと",
+      "featured_media": 2507,
+      "source_sha256": "d3674b15d9de0cc3c3ac08010348af452d9e310b6d5c87c127bc2865a4916ca2",
+      "candidate_sha256": "4bb9340df33aa551b2abca959fb3602337d70d7ab584dc1fbfd8e1d66021d3c4",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct2874-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><strong>無理して新車に寄せる前に、まずは「今の車、いくらになる？」を見ておく。</strong></p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>下取りと買取査定を比べるならこちら。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2874-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "「小さいレクサスに乗ると、見栄っ張りと思われる？」",
+          "「小さいレクサスは見栄っ張りに見える？」"
+        ],
+        [
+          "そして、大きすぎないSUVが欲しかったことでした。",
+          "そして、大きすぎないSUVが欲しかったこと。"
+        ],
+        [
+          "UXは、最初から大きさを競うSUVではありません。",
+          "UXは大きさを競うSUVではありません。"
+        ],
+        [
+          "全長4,495mmの扱いやすいサイズに、乗り心地や装備を詰め込んだコンパクトクロスオーバーです。",
+          "全長4,495mmの扱いやすいサイズに、乗り心地や装備を詰め込んだコンパクトSUV。"
+        ],
+        [
+          "2026年8月時点の現行UX300hは、メーカー希望小売価格が",
+          "2026年8月時点のUX300hは、メーカー希望小売価格が"
+        ],
+        [
+          "しかも現在は、UXよりコンパクトなLBXがラインアップされています。",
+          "UXは販売終了（2026年12月確認）。"
+        ],
+        [
+          "LBXは420万円からなので、",
+          "LBXは445万円から。"
+        ],
+        [
+          "今のUXは「レクサスで一番安い車」ではありません。",
+          "販売終了前のUXも「レクサスで一番安い車」ではありませんでした。"
+        ],
+        [
+          "現行価格は",
+          "現在の販売車種は"
+        ],
+        [
+          "新車では500万円を超えるUXが、",
+          "新車価格500万円超だったUXが、"
+        ],
+        [
+          "今の相場を見ると",
+          "当時の中古相場を見ると"
+        ],
+        [
+          "実際にUXへ乗って他人の視線は気になった？",
+          "UXに乗って他人の視線は気になった？"
+        ],
+        [
+          "ホワイトノーヴァガラスフレークとブラックルーフ。",
+          "ホワイトノーヴァガラスフレークに黒いルーフ。"
+        ],
+        [
+          "少なくとも私は、他人の車を見て「この人は大きいレクサスを買えなかったんだな」なんて考えません。",
+          "私は他人の車を見て「大きいレクサスを買えなかったんだな」なんて考えません。"
+        ],
+        [
+          "UXを所有していたときから、この考えは変わりません。",
+          "UXに乗っていた頃から、この考えは同じ。"
+        ],
+        [
+          "私が1万km以上乗って感じたのは、",
+          "1万km以上乗って感じたのは、"
+        ],
+        [
+          "だということです。</p>",
+          "ということ。</p>"
+        ],
+        [
+          "良いところも悪いところもまとめて見たい人は、",
+          "良い点も悪い点も知りたい人は、"
+        ],
+        [
+          "そして乗り換えなら、次の車の値段だけでなく",
+          "乗り換えなら、次の車の値段だけでなく"
+        ],
+        [
+          "も確認しておきたいところ。",
+          "も確認したいところ。"
+        ],
+        [
+          "私のUXも査定先によって金額差が大きく出ました。",
+          "私のUXも査定先で大きな金額差が出ました。"
+        ],
+        [
+          "自分がかっこいいと思える車に乗ります。",
+          "自分がかっこいいと思える車に乗る。"
+        ],
+        [
+          "UXは、大きさで威張るためのSUVではありません。",
+          "UXは大きさで威張るためのSUVじゃない。"
+        ],
+        [
+          "私が今UXを買うなら、新車だけでなく中古をしっかり見ます。",
+          "私が今UXを買うなら、中古をしっかり見ます。"
+        ],
+        [
+          "を、200〜300万円台から狙えるようになってきたからです。",
+          "を、8月の相場では200〜300万円台から狙えたからです。"
+        ]
+      ]
+    },
+    {
+      "post_id": 3934,
+      "slug": "lexus-lbx-interior",
+      "status": "publish",
+      "title": "レクサスLBXの内装を実車レビュー｜Relax・Coolの違いとActive・Elegantも比較",
+      "featured_media": 1509,
+      "source_sha256": "83baa04ff8993ab4463be6807e87a335dac3a3266200860491db5a96d01a7337",
+      "candidate_sha256": "46a990fc714323723fd67d5b7ed8ea87497be05c4555e9b414b61f7cb5ba160c",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu3934-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>結局ここは、スペック表より<strong>実車を見た方が早い</strong>です。<br>内装色は写真と実物で印象が変わるので、RelaxとCoolで迷っているなら両方見られる店舗を探して座り比べてみてください。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古LBXも、内装や装備で選べます。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3934-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のLBXを探してもらう</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>希望条件と連絡先を入力して相談。</p>\n<!-- /wp:paragraph -->"
+        },
+        {
+          "kind": "CTN",
+          "id": "ct3934-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>私は実際にディーラーで見積もりも作ってもらっているので、装備まで決めたい人は<a href=\"https://tsurikue.com/lexus-lbx-options/\">LBXのオプション記事</a>へ。<br>「欲しい装備は残しつつ負担を減らしたい」という人は、<a href=\"https://tsurikue.com/lexus-lbx-cheap/\">LBXを安く買う方法</a>へ進むと話がつながります。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>LBXへの乗り換えなら、今の車も査定。<br>下取りと買取を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3934-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "「小さいレクサスだと、内装まで安っぽくならない？」",
+          "「小さいレクサスは内装も安っぽい？」"
+        ],
+        [
+          "私はレクサス広島北店でLBXを見て、",
+          "レクサス広島北店で改良前のLBXを見て、"
+        ],
+        [
+          "RelaxとCoolの内装を実車で見比べたうえで試乗",
+          "RelaxとCoolの内装を見比べたうえで試乗"
+        ],
+        [
+          "どちらもオシャレ。ただ、私が選ぶならRelaxです。",
+          "どちらもオシャレ。私ならRelax。"
+        ],
+        [
+          "Relax｜落ち着きと華やかさのバランスがいい",
+          "Relax｜落ち着きと華やかさを両立"
+        ],
+        [
+          "LEXUS公式では、Relaxを「落ち着きと華やかさを両立するHIGH-LUXURYな世界観」としています。",
+          "公式ではRelaxを、落ち着きと華やかさを両立するHIGH-LUXURYな世界観と紹介。"
+        ],
+        [
+          "Coolは「Premium Casual」をテーマにした内装です。",
+          "Coolの内装テーマは「Premium Casual」。"
+        ],
+        [
+          "この2つは、好みでかなりハッキリ分かれそうです。",
+          "この2つは、好みがハッキリ分かれそう。"
+        ],
+        [
+          "現行LBXはActive・Elegantも追加｜4つの内装を比較",
+          "LBXの4つの内装を比較｜Active・Elegantも"
+        ],
+        [
+          "価格・仕様は2026年9月時点のLEXUS公式情報を確認。",
+          "価格は2026年11月改良モデル。内装仕様は同年9月の公式情報。"
+        ],
+        [
+          "Elegantは420万円からなので、「LBXのデザインは好き。でも460万円までは出したくない」という人には見やすい選択肢です。",
+          "Elegantは445万円から。「LBXは好き。でも482万円は出したくない」という人には選びやすい候補です。"
+        ],
+        [
+          "現行の主要装備では、",
+          "2026年9月時点の主要装備では、"
+        ],
+        [
+          "オプションまで含めて迷っている人は、",
+          "オプションも迷っている人は、"
+        ],
+        [
+          "も合わせてどうぞ。",
+          "もどうぞ。"
+        ],
+        [
+          "内装を見ていると質感に目が行きますが、後席をよく使うなら広さも先に確認しておきたいところです。",
+          "内装は質感に目が行きますが、後席をよく使うなら広さも確認しておきたいところ。"
+        ],
+        [
+          "ただし、黒基調が好きならCoolの方が刺さるはず。",
+          "黒基調が好きならCoolの方が刺さるはず。"
+        ],
+        [
+          "結局ここは、スペック表より",
+          "ここはスペック表より"
+        ],
+        [
+          "購入前は内装だけでなく総額も確認しておく",
+          "購入前は内装だけでなく総額も確認"
+        ],
+        [
+          "<td><strong>Cool</strong></td><td>460万円</td>",
+          "<td><strong>Cool</strong></td><td>482万円</td>"
+        ],
+        [
+          "<td><strong>Relax</strong></td><td>460万円</td>",
+          "<td><strong>Relax</strong></td><td>482万円</td>"
+        ],
+        [
+          "<td><strong>Active</strong></td><td>440万円</td>",
+          "<td><strong>Active</strong></td><td>465万円</td>"
+        ],
+        [
+          "<td><strong>Elegant</strong></td><td>420万円</td>",
+          "<td><strong>Elegant</strong></td><td>445万円</td>"
+        ]
+      ]
+    },
+    {
+      "post_id": 2907,
+      "slug": "lexus-ux-cargo",
+      "status": "publish",
+      "title": "レクサスUXの荷室は狭い？ゴルフバッグ・買い物で使えるかをチェック",
+      "featured_media": 2209,
+      "source_sha256": "6f3be6e40caae66ddb9bcc943e08fdb1c2252f3ec4bec8c14e415bde897edd56",
+      "candidate_sha256": "778779509b0fe2f07bcb7e07415533e993be4582bc6ed1536faeb6286fa04f57",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct2907-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>査定先でどれくらい差が出たのか、一括査定の電話ラッシュを避ける方法まで含めて、<a href=\"https://tsurikue.com/car-sell-high/\">車を楽に高く売る方法</a>にまとめています。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>乗り換えなら、今の車も査定。<br>下取りと買取を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2907-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "特に私が気になったのは、床の広さより",
+          "特に気になったのは、床の広さより"
+        ],
+        [
+          "でも1〜2人の日常使いと小旅行なら、私は十分使えた。",
+          "でも1〜2人の日常使いと小旅行なら十分。"
+        ],
+        [
+          "これが、実際にUXを使って感じた荷室への評価です。",
+          "これが、UXを実際に使った私の感想です。"
+        ],
+        [
+          "現在販売されているUX300hも、",
+          "UX300hも、"
+        ],
+        [
+          "2026年8月時点の現行UX300hは、",
+          "2026年8月時点のUX300hは、"
+        ],
+        [
+          "現行UX300hの数値は",
+          "UX300hの数値は"
+        ],
+        [
+          "私が所有していたUX250hとは年式や仕様が異なるため、ここでは現行車の参考値として見てください。",
+          "私のUX250hとは年式や仕様が異なるため、UX300hの参考値です。"
+        ],
+        [
+          "については、レクサス公式の参考搭載数だけでは断定できません。",
+          "は、公式の参考搭載数だけでは断定できません。"
+        ],
+        [
+          "ここは感覚で書かず、現行UX300hのレクサス公式情報を見ます。",
+          "ここは感覚で書かず、UX300hの公式情報を見ます。"
+        ],
+        [
+          "現行UX300hの公式FAQでは、",
+          "UX300hの公式FAQでは、"
+        ],
+        [
+          "容量の数字だけでは分かりにくい、UXの荷室で気になったところです。",
+          "容量の数字では分かりにくい、UXの荷室で気になったところ。"
+        ],
+        [
+          "UXの荷室は、そんな性格だと感じています。",
+          "UXの荷室は、そんな性格でした。"
+        ],
+        [
+          "そういう使い方なら、広い荷室よりUXの扱いやすいサイズの方が嬉しかったです。",
+          "そういう使い方なら、広い荷室よりUXの扱いやすいサイズが嬉しかったです。"
+        ],
+        [
+          "荷室まで含めて、この割り切りがUXらしさだと思います。",
+          "荷室も含めて、この割り切りがUXらしさ。"
+        ],
+        [
+          "私が乗っていたのはUX250hですが、UX300hも、荷室の大きさを売りにしたSUVではありません。",
+          "私が乗っていたのはUX250hですが、UX300hも荷室の広さを売りにしたSUVではありません。"
+        ]
+      ]
+    }
+  ]
+}
