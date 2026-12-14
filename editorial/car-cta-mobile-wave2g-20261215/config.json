@@ -1,0 +1,193 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 2881,
+      "slug": "lexus-ux-buyer",
+      "title": "レクサスUXを買う人はどんな人？年齢層・年収・向いている使い方を考える",
+      "featured_media": 2223,
+      "source_sha256": "89fee190ee221e580984ed98d0e706ab83abb465c64151a73d3a4b655417b263",
+      "candidate_sha256": "bd860d7115c58b217470f2b201843e058cd488f7aa1301dec3fa1de1522128c2",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct2881-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><strong>買う車を決める前に、「今の車、いくらになる？」を見ておく。</strong></p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2881-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "レクサスの中ではコンパクトなUXですが、新車なら500万円を超える車です。",
+          "レクサスの中ではコンパクトなUX。新車価格は500万円超でした。"
+        ],
+        [
+          "現在の価格は",
+          "他のSUVの価格は"
+        ],
+        [
+          "新車UXは500万円を超えますが、中古まで広げると選択肢は一気に増えます。",
+          "UXは国内販売終了（2026年12月15日、公式サイト確認）。中古車なら選択肢はまだあります。"
+        ],
+        [
+          "今の相場なら中古も真剣に見ます。",
+          "今なら中古も真剣に見ます。"
+        ],
+        [
+          "新車で買う。<br>中古で買う。<br>オプションを絞る。<br>今の車を少しでも高く売る。",
+          "中古車の年式を選ぶ。<br>グレードを比べる。<br>欲しい装備を絞る。<br>今の車の売却先を比べる。"
+        ],
+        [
+          "レクサスUXを買う人にはどんな特徴がある？",
+          "UXを買う人の特徴は？"
+        ],
+        [
+          "街乗り・夫婦・子育てで使い勝手はどう変わる？",
+          "街乗り・夫婦・子育てでの使い勝手"
+        ],
+        [
+          "中古UXなら購入ハードルはかなり下がる",
+          "中古UXなら予算の幅が広がる"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 2240,
+      "slug": "ux-mitsumori",
+      "title": "レクサスUXの見積もり公開｜総額616万円で選んだ特別仕様車とオプション",
+      "featured_media": 2241,
+      "source_sha256": "bce886c2fb6466babddfbb155e76eeea1a6d9504d89cd00bee81641be3cd6862",
+      "candidate_sha256": "9e54e9abb343ab0b37854b303ac68c964d081a2735d982f301f63f4b13ad55b1",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu2240-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><strong>Fスポーツの顔と、白いボディにブラックルーフ。<br>この見た目が好きだったので、この仕様を選びました。</strong></p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>欲しい装備が付いた中古UXも候補に。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu2240-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のUXを探してみる</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">ネット未掲載の中古車も探せる！</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "レクサスは基本的に値引きがないようだった",
+          "私のUXは値引きなし"
+        ],
+        [
+          "選んだメーカーオプションは合計467,500円",
+          "メーカーオプション｜467,500円"
+        ],
+        [
+          "選んだディーラーオプションは合計133,760円",
+          "ディーラーオプション｜133,760円"
+        ],
+        [
+          "欲しいオプションを削る前に、今の車の売却額を比べる",
+          "装備を削る前に今の車の査定を比較"
+        ],
+        [
+          "まとめ｜削る順番を決めれば、616万円の見積もりでも納得しやすい",
+          "まとめ｜欲しい装備を残すために"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 2222,
+      "slug": "ux-resale",
+      "title": "レクサスUXのリセールは？616万円で購入し427万円で売却した記録",
+      "featured_media": 2223,
+      "source_sha256": "e2cd48e0198337245da7f792096f5391846a1e8443160b54517e95cb3ced6b2c",
+      "candidate_sha256": "1a1d8bc5316f69046ee2de7b9cfda66dfd7c0fdf7137fb1cb989fb473fd656ff",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct2222-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>それでも、最初の350万円だけを見ていたら「UXのリセールはかなり厳しい」と思っていたはずです。<br><strong>UXの価値そのものより、査定先によって見えてくる金額が大きく違った。</strong>これが、何度も査定を受けて実際に売却した私の結論です。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>売却を考えているなら、今の査定額を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2222-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "結論｜UXのリセールは悪いとは思わなかった。ただし査定先で150万円差が出た",
+          "結論｜査定先で約150万円差が出た"
+        ],
+        [
+          "納車3か月ごろ、好奇心で査定したら350万円だった",
+          "納車約3か月の査定｜350万円"
+        ],
+        [
+          "同じ頃、別の一括査定では500万円前後だった",
+          "同じ頃の別査定｜500万円前後"
+        ],
+        [
+          "それでも売らなかった。でも生活のために手放すことになった",
+          "生活のためにUXを手放すことに"
+        ],
+        [
+          "売ると決めてCTNを使った｜連絡が来たのは2社だった",
+          "CTNで連絡が来たのは2社"
+        ],
+        [
+          "これは査定で言われただけの数字ではなく、実際の売却価格です。",
+          "査定の提示額ではなく、実売却額です。"
+        ]
+      ],
+      "status": "publish"
+    },
+    {
+      "post_id": 3835,
+      "slug": "goodbuy",
+      "title": "レクサスを安く買う方法5選｜値引きなしでも購入負担を減らすコツ",
+      "featured_media": 2231,
+      "source_sha256": "3f1ffa15bf151ef2724cec5fc54d7c8692c103a8f93661f81f43ca32ea429ea0",
+      "candidate_sha256": "411af1f150780cc3c5e6a60a6e1148ea56486c16d799db51fadf88da252d0c31",
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct3835-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>この順番で見ます。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>まずは今の車の査定額を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3835-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph {\"style\":{\"typography\":{\"textAlign\":\"center\"}},\"fontSize\":\"small\"} -->\n<p class=\"has-text-align-center has-small-font-size\">申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "結論｜レクサスを安く買うなら「値引き以外」も一緒に見る",
+          "結論｜値引き以外にも目を向ける"
+        ],
+        [
+          "レクサスは基本値引きなし？私のUXは0円、友人も値引きなしだった",
+          "私も友人も新車の値引きは0円"
+        ],
+        [
+          "方法1｜今の車を高く売って、レクサスに使える予算を増やす",
+          "方法1｜今の車の売却額を比較"
+        ],
+        [
+          "方法2｜ローンを使うなら金利ではなく「総支払額」まで比べる",
+          "方法2｜ローンの総支払額を比較"
+        ],
+        [
+          "方法3｜自動車保険を比べて、乗り始めてからの固定費を減らす",
+          "方法3｜自動車保険を比較"
+        ],
+        [
+          "方法4｜不要なオプションは外す。でも欲しい装備まで削らない",
+          "方法4｜使わない装備を外す"
+        ],
+        [
+          "方法5｜新車が予算を超えるなら、中古・CPOまで広げる",
+          "方法5｜中古・CPOまで広げる"
+        ],
+        [
+          "レクサスを安く買う方法は「一番安い仕様を選ぶ」ことじゃない",
+          "安い仕様より、欲しかった1台を"
+        ],
+        [
+          "でも今もう一度UXを選ぶなら、よほど「最後の新車が欲しい」というこだわりがなければ、私はまず中古UX250hから探します。",
+          "UXは国内販売終了（2026年12月15日、公式サイト確認）。今なら私は中古UX250hから探します。"
+        ]
+      ],
+      "status": "publish"
+    }
+  ]
+}
