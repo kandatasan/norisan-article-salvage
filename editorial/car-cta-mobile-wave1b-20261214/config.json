@@ -1,0 +1,143 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 3950,
+      "slug": "lexus-nx-regret",
+      "status": "publish",
+      "title": "レクサスNXは後悔する？約1年所有した友人が感じた不満を本音レビュー",
+      "featured_media": 1579,
+      "source_sha256": "b980ddb34fb7e2d15ee865a9f75ba3d9c28fed05a3481bc9da23ecfa2dee30a4",
+      "candidate_sha256": "def7eff894821364c8c71b8736ce0ffb7bb2f034eef2dbe867a88e16201ee699",
+      "patches": [
+        {
+          "id": "ct3950-01",
+          "kind": "CTN",
+          "anchor": "<!-- wp:paragraph -->\n<p>友人は購入金額が大きいぶん、内装や装備にも「ここまで払った感」を求めていました。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>NXの購入予算を考えるなら、今の車の査定額も確認。<br>下取りと買取を比べてみましょう。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3950-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        },
+        {
+          "id": "gu3950-01",
+          "kind": "Gulliver",
+          "anchor": "<!-- wp:paragraph -->\n<p><strong><span class=\"swl-marker mark_orange\">不満は言える。でも、手放したあとにもう一度欲しいとも言える。</span></strong><br>それが約1年所有した友人のNXに対する答えでした。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>NXが気に入ったなら、中古車も候補に。<br>希望のグレードや装備を指定して探せます。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3950-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のNXを探してもらう</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>希望条件と連絡先を入力して相談。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "結論｜レクサスNXは後悔するクルマだった？",
+          "結論｜レクサスNXは後悔した？"
+        ],
+        [
+          "友人は、NXを買ったこと自体は後悔していません。",
+          "友人はNXの購入自体に後悔はありません。"
+        ],
+        [
+          "と感じていました。</p>",
+          "と感じたそうです。</p>"
+        ],
+        [
+          "マークレビンソンは音より「価格差」が気になった",
+          "マークレビンソンは音より価格差が気になる"
+        ],
+        [
+          "それが約1年所有した友人のNXに対する答えでした。",
+          "約1年乗った友人のNXに対する答えです。"
+        ],
+        [
+          "NXを検討しているなら、実車で「自分がこの不満を気にするか」を見ておく。それで十分だと思います。",
+          "NXを検討するなら、実車で自分も同じ不満を感じるか確認してみてください。"
+        ]
+      ]
+    },
+    {
+      "post_id": 3608,
+      "slug": "lexus-lbx-regret",
+      "status": "publish",
+      "title": "レクサスLBXは後悔する？試乗して感じた3つの欠点を元UXオーナーが本音レビュー",
+      "featured_media": 1728,
+      "source_sha256": "6791603979aacb5aead5d4fc31096a7eb906d402124e5154eb815ea74206a54f",
+      "candidate_sha256": "f41aa56cadcf763c76298c3116545008259dc85a16f7b9e14e34eea5b8842397",
+      "patches": [
+        {
+          "id": "ct3608-01",
+          "kind": "CTN",
+          "anchor": "<!-- wp:paragraph -->\n<p>価格・装備は<a href=\"https://lexus.jp/models/lbx/\" target=\"_blank\" rel=\"noopener noreferrer\">LEXUS公式のLBXページ</a>でも確認できます。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>LBXへの乗り換えなら、今の車の査定額も確認。<br>下取りと買取を比べれば、必要な予算が見えてきます。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3608-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        },
+        {
+          "id": "gu3608-02",
+          "kind": "Gulliver",
+          "anchor": "<!-- wp:paragraph -->\n<p>そして、この記事の3つの欠点を読んでも<strong>「そこ、ぜんぜん気にならない」</strong>なら、LBXはむしろ最高の相棒になるかもしれません。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古LBXなら、内装色や装備にもこだわって探せます。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3608-02\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のLBXを探してもらう</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>希望条件と連絡先を入力して相談。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "その後、レクサスLBXにも実際に試乗しています。",
+          "その後、改良前のLBXにも試乗しました。"
+        ],
+        [
+          "LBXで後悔しやすいと感じた3つのポイント",
+          "LBXで後悔しやすい3つのポイント"
+        ],
+        [
+          "だと思って見に行くと、少し驚くかもしれません。",
+          "だと思って見に行くと、少し驚くかも。"
+        ],
+        [
+          "LBXの2WD（FF）は、Elegantの420万円からBespoke Buildの550万円まで。",
+          "LBXの2WD（FF）は、Elegantの445万円からBespoke Buildの567万円まで。"
+        ],
+        [
+          "価格は2026年9月8日にLEXUS公式情報で確認。",
+          "2026年11月3日発売の一部改良モデルの価格。"
+        ],
+        [
+          "CoolやRelaxは460万円、Bespoke Buildは550万円。",
+          "CoolとRelaxは482万円。Bespoke Buildは567万円。"
+        ],
+        [
+          "さらに2026年の公式装備表では、",
+          "さらに改良前の2026年9月の公式装備表では、"
+        ],
+        [
+          "が全車標準装備として案内されています。",
+          "が全車標準装備でした。"
+        ],
+        [
+          "試乗したLBX。運転のしやすさは、乗り始めてすぐ分かりました。",
+          "試乗したLBX。運転のしやすさはすぐ分かりました。"
+        ],
+        [
+          "新車UX300hとの違いは",
+          "UX300hとの違いは"
+        ],
+        [
+          "中古UX250hと新車UX300hの比較記事",
+          "UX250hとUX300hの比較記事"
+        ],
+        [
+          "<td>Elegant</td><td>420万円</td>",
+          "<td>Elegant</td><td>445万円</td>"
+        ],
+        [
+          "<td>Active</td><td>440万円</td>",
+          "<td>Active</td><td>465万円</td>"
+        ],
+        [
+          "<td>Cool</td><td>460万円</td>",
+          "<td>Cool</td><td>482万円</td>"
+        ],
+        [
+          "<td>Relax</td><td>460万円</td>",
+          "<td>Relax</td><td>482万円</td>"
+        ],
+        [
+          "<td>Bespoke Build</td><td>550万円</td>",
+          "<td>Bespoke Build</td><td>567万円</td>"
+        ]
+      ]
+    }
+  ]
+}
