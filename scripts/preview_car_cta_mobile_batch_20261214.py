@@ -6,7 +6,7 @@ sys.path.insert(0,"scripts")
 from apply_editorial_draft_once import auth_header,fetch_post_by_id,raw_field,public_counts,post_json,get_json,SITE_URL
 from car_cta_mobile_batch_20261214 import preflight
 
-cfg=json.loads(Path("editorial/car-cta-mobile-wave1b-20261214/config.json").read_text())
+cfg=json.loads(Path(sys.argv[1] if len(sys.argv)>1 else "editorial/car-cta-mobile-wave1b-20261214/config.json").read_text())
 auth=auth_header(os.environ["TSURIKUE_WP_USER"],os.environ["TSURIKUE_WP_APP_PASSWORD"])
 def forbidden(*args,**kwargs):
     raise RuntimeError("read-only audit")
