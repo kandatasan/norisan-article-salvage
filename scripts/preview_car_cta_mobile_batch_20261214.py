@@ -79,7 +79,7 @@ with sync_playwright() as p:
         original=scan()
         page.evaluate(preview,t)
         candidate=scan()
-        if len(sys.argv)>1 and "wave2d" in sys.argv[1]:
+        if len(sys.argv)>1 and any(wave in sys.argv[1] for wave in ("wave2d","wave2e")):
             for w in (360,393,430):
                 page.set_viewport_size({"width":w,"height":852})
                 page.evaluate("document.fonts.ready")
