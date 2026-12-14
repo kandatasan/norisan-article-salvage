@@ -1,0 +1,69 @@
+{
+  "operation": "gulliver_copy_benefit_20261214",
+  "text": "ネット未掲載の中古車も探せる！",
+  "targets": [
+    {
+      "post_id": 3950,
+      "slug": "lexus-nx-regret",
+      "title": "レクサスNXは後悔する？約1年所有した友人が感じた不満を本音レビュー",
+      "featured_media": 1579,
+      "source_sha256": "010498b3b674b7d48e356e1853658e9fba6b244528aeff870e66fee23c958ce6",
+      "button_id": "gu3950-01",
+      "mode": "replace_centered"
+    },
+    {
+      "post_id": 3608,
+      "slug": "lexus-lbx-regret",
+      "title": "レクサスLBXは後悔する？試乗して感じた3つの欠点を元UXオーナーが本音レビュー",
+      "featured_media": 1728,
+      "source_sha256": "e87de589a01adf0d9e1dcd0f9d4b98bfd3e6b12d9c777dac3f2f073909d7d792",
+      "button_id": "gu3608-02",
+      "mode": "replace_centered"
+    },
+    {
+      "post_id": 3934,
+      "slug": "lexus-lbx-interior",
+      "title": "レクサスLBXの内装を実車レビュー｜Relax・Coolの違いとActive・Elegantも比較",
+      "featured_media": 1509,
+      "source_sha256": "b9df9af86d123397ea663bb1b1861dd7713b8bb441d433ac221ae5c32f9801bb",
+      "button_id": "gu3934-01",
+      "mode": "replace_centered"
+    },
+    {
+      "post_id": 2870,
+      "slug": "lexus-ux-review",
+      "title": "レクサスUXの評価・感想は？1万km以上乗った元オーナーが本音レビュー",
+      "featured_media": 2231,
+      "source_sha256": "16079107d6b6a7666183895cdcd20a3c915a60c53830da0d40792f75fb25c7fc",
+      "button_id": "gu2870-02",
+      "mode": "replace_centered"
+    },
+    {
+      "post_id": 3816,
+      "slug": "landcruiser-fj-cheap",
+      "title": "ランドクルーザーFJを安く買う方法｜値引きだけに頼らず負担を減らす5つのコツ",
+      "featured_media": 3757,
+      "source_sha256": "eb1e8f234ad0054d8babd7d18cf490ae02b39941569a1bb2ee51f01a44d1fb9e",
+      "button_id": "gu3816-01",
+      "mode": "replace_centered"
+    },
+    {
+      "post_id": 2948,
+      "slug": "lexus-ux-used",
+      "title": "レクサスUXの中古は狙い目？新車と比べて中古をおすすめしたい理由",
+      "featured_media": 1001,
+      "source_sha256": "943f2c09253788cf71c9a30efaf76fbfda19b31dffd949566a8b4767b8f1d0f5",
+      "button_id": "gu2948-03",
+      "mode": "replace_centered"
+    },
+    {
+      "post_id": 2329,
+      "slug": "ux300h",
+      "title": "レクサスUX300hを試乗｜UX250hオーナーが比較して感じた3つの違い",
+      "featured_media": 2330,
+      "source_sha256": "34fe2bdb1e7229477dd602efcec11a229518aa39c7caa4893566d3a85699ffb7",
+      "button_id": "gu2329-02",
+      "mode": "replace_centered"
+    }
+  ]
+}

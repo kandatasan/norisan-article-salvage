@@ -1293,6 +1293,9 @@ def apply(config_path: Path):
     if not user or not password: raise SystemExit("BLOCKED_MISSING_SECRETS")
     auth = auth_header(user, password)
     raw_cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    if raw_cfg.get("operation") == "gulliver_copy_benefit_20261214":
+        from gulliver_copy_benefit_20261214 import apply as apply_gulliver_benefit
+        return apply_gulliver_benefit(config_path, raw_cfg, auth, (fetch_post_by_id, raw_field, public_counts, post_json, get_json, SITE_URL))
     if raw_cfg.get("operation") == "gulliver_microcopy_20261214":
         from gulliver_microcopy_20261214 import apply as apply_gulliver_microcopy
         return apply_gulliver_microcopy(config_path, raw_cfg, auth, (fetch_post_by_id, raw_field, public_counts, post_json, get_json, SITE_URL))
