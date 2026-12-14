@@ -21,7 +21,7 @@ jobs:
           python - <<'PY'
           import json
           from playwright.sync_api import sync_playwright
-          slugs=['lexus-lbx-regret','landcruiser-fj-rear-seat','lexus-nx-regret','ux300h','landcruiser-fj-drawbacks','lexus-ux-rear-seat','lexus-ux-poor','lexus-lbx-interior','lexus-ux-cargo','landcruiser-fj-review']
+          slugs=['landcruiser-fj-rear-seat']
           # Detect tiny automatically wrapped tails using real glyph geometry, not character count alone.
           js=r"""() => {
             const root=document.querySelector('.post_content');
@@ -74,6 +74,34 @@ jobs:
                   page.wait_for_timeout(150)
                   record[w]=page.evaluate(js)
                 print('MOBILE_RESULT '+json.dumps({'slug':slug,'results':record},ensure_ascii=False),flush=True)
+                if slug=='landcruiser-fj-rear-seat':
+                  page.evaluate(r"""() => {
+                    const root=document.querySelector('.post_content');
+                    const pairs=[
+                      ['「見た目はかっこいいけど、後ろはちゃんと座れる？」','「見た目はかっこいいけど、後ろも座れる？」'],
+                      ['でも実際に見てみると、印象はけっこう変わりました。','でも実際に見て、印象はけっこう変わりました。'],
+                      ['前席を一番後ろまで下げると余裕は少なめ','前席を最後まで下げると後席は狭め'],
+                      ['この状態だと、さすがに後ろの余裕は少なくなります。','後ろのスペースは、さすがに狭くなります。'],
+                      ['FJの後席を見るなら前席位置もセットで見る','FJの後席は前席の位置もチェック']
+                    ];
+                    for(const [from,to] of pairs){
+                      const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const hits=[];
+                      while(n=w.nextNode())if(n.textContent.includes(from))hits.push(n);
+                      // TOC duplicates headings; update corresponding text nodes in the DOM preview.
+                      if(!hits.length)throw Error('Missing source '+from);
+                      for(const n of hits)n.textContent=n.textContent.replace(from,to);
+                    }
+                    const a=[...root.querySelectorAll('p')].filter(x=>x.innerText.trim()==='欲しい装備をなるべく残してFJの負担を減らす方法はこちら');
+                    if(a.length!==1)throw Error('CTA anchor drift');
+                    a[0].insertAdjacentHTML('afterend','<p>FJへの乗り換えなら、今の車の下取り額と買取査定も比較。</p><div class="swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5" data-id="ct3777-01"><a href="#">【CTN一括車査定】</a></div><p>申込み後の連絡は最大3社から。</p>');
+                  }""")
+                  preview={}
+                  for w in [393,360,430]:
+                    page.set_viewport_size({'width':w,'height':852})
+                    page.evaluate('document.fonts.ready')
+                    page.wait_for_timeout(150)
+                    preview[w]=page.evaluate(js)
+                  print('PILOT_PREVIEW '+json.dumps(preview,ensure_ascii=False),flush=True)
               except Exception as e:
                 print('MOBILE_ERROR '+slug+' '+str(e),flush=True)
             b.close()
