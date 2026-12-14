@@ -1,0 +1,99 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 3778,
+      "slug": "landcruiser-fj-drawbacks",
+      "status": "publish",
+      "title": "ランドクルーザーFJは後悔する？実際に買って気づいた残念なところ4選",
+      "source_sha256": "eb9d9dfb7b96509826cd8664e653e79362fd57123dfd398bfbf88ff6583f5794",
+      "candidate_sha256": "4b019ec88f84c65d2d170368f91e8613c3d645cd0caa5f4ba21e4fbf6d12fde1",
+      "featured_media": 3761,
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct3778-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><a href=\"https://tsurikue.com/landcruiser-fj-cheap/\">ランドクルーザーFJを安く買う方法｜欲しい装備を諦めず負担を減らす5つのコツ</a></p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>FJへの乗り換えなら、今の車も査定。<br>下取りと買取を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3778-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "結論からいうと、僕はFJを買って後悔していません。",
+          "僕はFJを買って後悔していません。"
+        ],
+        [
+          "と思うところは出てきました。",
+          "と思うところもありました。"
+        ],
+        [
+          "ここは使い始めて一番「惜しい」と感じたところです。",
+          "使い始めて一番「惜しい」と感じたところ。"
+        ],
+        [
+          "でも、ケーブルを外へ出すための穴がありません。",
+          "でも、ケーブルを外へ出す穴がない。"
+        ],
+        [
+          "もうひとつ気になったのが、タイヤハウスの内側です。",
+          "もうひとつは、タイヤハウスの内側。"
+        ]
+      ]
+    },
+    {
+      "post_id": 3774,
+      "slug": "landcruiser-fj-review",
+      "status": "publish",
+      "title": "ランドクルーザーFJ実車レビュー｜実際に乗って分かった良い点・残念な点",
+      "source_sha256": "5520ae379d091cc57aa8be3320cbc897c4ce68f69e1516d5bae38e81c5e11435",
+      "candidate_sha256": "f5c16f3192810aa1a0e62565681f8b333feb184c01daa2c7966c675fb9129ca5",
+      "featured_media": 3758,
+      "patches": [
+        {
+          "kind": "CTN",
+          "id": "ct3774-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><a href=\"https://tsurikue.com/landcruiser-fj-cheap/\">欲しい装備をなるべく残してFJの負担を減らす方法はこちら</a></p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>FJへの乗り換えなら、今の車も査定。<br>下取りと買取を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3774-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "ランドクルーザーFJ、実際に乗ってみるとどうなのか。",
+          "ランドクルーザーFJ、実際の乗り心地は？"
+        ],
+        [
+          "見た目はゴツいし、2.7Lガソリンで車重も約2トン。",
+          "見た目はゴツい。2.7Lガソリンで車重は約2トン。"
+        ],
+        [
+          "ランドクルーザーFJを実際に乗ってみた感想",
+          "ランドクルーザーFJに乗った感想"
+        ],
+        [
+          "数字だけ見ると大きいですが、運転席が高いので周囲を見渡しやすく、車両感覚もつかみやすいです。",
+          "数字では大きいですが、運転席が高く周囲を見渡しやすい。車両感覚もつかみやすいです。"
+        ],
+        [
+          "アクセルを踏めば、それなりにちゃんと走ります。",
+          "アクセルを踏めば、ちゃんと走ります。"
+        ],
+        [
+          "運転席まわりは「最新の高級SUV」というより、見やすさと使いやすさを優先した感じがあります。",
+          "運転席まわりは「最新の高級SUV」というより、見やすさと使いやすさを優先した印象です。"
+        ],
+        [
+          "でも実際に座ってみると、思ったより余裕があります。",
+          "でも座ってみると、意外に余裕があります。"
+        ],
+        [
+          "もうひとつ気になったのがタイヤハウスの内側です。",
+          "もうひとつは、タイヤハウスの内側。"
+        ],
+        [
+          "ランドクルーザーFJは、見た目だけだと「大きい・重そう・運転が大変そう」という印象があります。",
+          "ランドクルーザーFJの見た目は「大きい・重そう・運転が大変そう」。"
+        ]
+      ]
+    }
+  ]
+}
