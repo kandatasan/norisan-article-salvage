@@ -12,7 +12,19 @@ def build(current, cfg):
     if cfg["button_id"] in current or current.count(cfg["ad_url"]) != 0:
         raise RuntimeError("CTA already present")
     updated = current.replace(anchor, anchor + fragment, 1)
-    if sha(updated) != cfg["candidate_sha256"] or updated.replace(anchor + fragment, anchor, 1) != current:
+    edits = cfg.get("text_edits", [])
+    if len(edits) != 5:
+        raise RuntimeError("expected five exact mobile copy edits")
+    for before, after in edits:
+        if not before or not after or before == after or any(c in before+after for c in "<>&") or updated.count(before)!=1 or after in updated:
+            raise RuntimeError("mobile copy drift or unsafe text")
+        updated=updated.replace(before,after,1)
+    reversed_copy=updated
+    for before,after in reversed(edits):
+        if reversed_copy.count(after)!=1:
+            raise RuntimeError("mobile copy not reversible")
+        reversed_copy=reversed_copy.replace(after,before,1)
+    if sha(updated) != cfg["candidate_sha256"] or reversed_copy.replace(anchor + fragment, anchor, 1) != current:
         raise RuntimeError("candidate hash or reverse check failed")
     if fragment.count("<div ") != 1 or fragment.count("</div>") != 1 or fragment.count('data-id="'+cfg["button_id"]+'"') != 1:
         raise RuntimeError("button markup invalid")
