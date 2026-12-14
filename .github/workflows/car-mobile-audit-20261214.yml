@@ -1,0 +1,80 @@
+name: Mobile article typography audit (read only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/car-mobile-audit-20261214.yml'
+permissions:
+  contents: read
+jobs:
+  mobile:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'audit/car-cta-wave1-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Inspect public article layout at 360 393 430 CSS pixels
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          slugs=['lexus-lbx-regret','landcruiser-fj-rear-seat','lexus-nx-regret','ux300h','landcruiser-fj-drawbacks','lexus-ux-rear-seat','lexus-ux-poor','lexus-lbx-interior','lexus-ux-cargo','landcruiser-fj-review']
+          # Detect tiny automatically wrapped tails using real glyph geometry, not character count alone.
+          js=r"""() => {
+            const root=document.querySelector('.post_content');
+            if(!root) throw Error('SWELL post_content not found');
+            const nodes=[...root.querySelectorAll('p,h2,h3,h4,figcaption,.swell-block-button a')];
+            const result=[];
+            for(const [index,el] of nodes.entries()){
+              if(!el.getClientRects().length || el.closest('table,script,style,iframe') || (el.tagName==='P' && el.closest('.swell-block-button')))continue;
+              let lines=[], forced=true;
+              const walk=document.createTreeWalker(el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+              let node;
+              while(node=walk.nextNode()){
+                if(node.nodeName==='BR'){forced=true;continue;}
+                if(node.nodeType!==3)continue;
+                const str=node.textContent;
+                for(let i=0;i<str.length;){
+                  const ch=String.fromCodePoint(str.codePointAt(i)),end=i+ch.length;
+                  const range=document.createRange();range.setStart(node,i);range.setEnd(node,end);i=end;
+                  const r=range.getBoundingClientRect();if(!r.width||!r.height)continue;
+                  let last=lines.at(-1);
+                  if(!last||forced||Math.abs(last.y-r.top)>Math.max(4,r.height*.4)){
+                    last={y:r.top,forced,chars:'',left:r.left,right:r.right};lines.push(last);forced=false;
+                  }
+                  last.chars+=ch;last.left=Math.min(last.left,r.left);last.right=Math.max(last.right,r.right);
+                }
+              }
+              for(let i=1;i<lines.length;i++){
+                const l=lines[i],prev=lines[i-1],next=lines[i+1];
+                const tail=l.chars.trim();
+                if(!l.forced && (!next||next.forced) && [...tail].length<=3 && tail && [...prev.chars.trim()].length>=8){
+                  result.push({index,tag:el.tagName,text:el.innerText.slice(0,500),tail,prev:prev.chars.trim(),font:getComputedStyle(el).fontSize,width:Math.round(el.getBoundingClientRect().width)});
+                }
+              }
+            }
+            return {width:innerWidth,rootWidth:root.getBoundingClientRect().width,font:getComputedStyle(root).fontSize,fontFamily:getComputedStyle(root).fontFamily,nodes:nodes.length,issues:result};
+          }"""
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True,args=['--no-sandbox'])
+            page=b.new_page(viewport={'width':393,'height':852},is_mobile=True,has_touch=True,device_scale_factor=1,locale='ja-JP')
+            page.route('**/*',lambda route: route.continue_() if ('tsurikue.com' in route.request.url or 'fonts.googleapis.com' in route.request.url or 'fonts.gstatic.com' in route.request.url) else route.abort())
+            for slug in slugs:
+              try:
+                r=page.goto('https://tsurikue.com/'+slug+'/',wait_until='domcontentloaded',timeout=45000)
+                if r.status!=200: raise RuntimeError('HTTP '+str(r.status))
+                page.evaluate('document.fonts.ready')
+                record={}
+                for w in [393,360,430]:
+                  page.set_viewport_size({'width':w,'height':852})
+                  page.evaluate('document.fonts.ready')
+                  page.wait_for_timeout(150)
+                  record[w]=page.evaluate(js)
+                print('MOBILE_RESULT '+json.dumps({'slug':slug,'results':record},ensure_ascii=False),flush=True)
+              except Exception as e:
+                print('MOBILE_ERROR '+slug+' '+str(e),flush=True)
+            b.close()
+          PY
