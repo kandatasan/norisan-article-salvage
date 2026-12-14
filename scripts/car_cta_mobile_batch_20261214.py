@@ -7,7 +7,7 @@ def sha(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 KEYS=("id","slug","status","featured_media","categories","author")
-ALLOWED={3950:"lexus-nx-regret",3608:"lexus-lbx-regret"}
+ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"}}
 CTN="3Z8YF4+7VEF1M+5I4S+5YRHE"
 GUL="4B65SD+8DUSHE+9QU+NVHCY"
 
@@ -65,7 +65,7 @@ def verify_material(cfg,auth,api):
 
 def preflight(cfg,auth,api):
     fetch,raw,counts,post,get,site=api
-    if {t["post_id"]:t["slug"] for t in cfg["targets"]}!=ALLOWED or len(cfg["targets"])!=2: raise RuntimeError("unexpected target set")
+    if {t["post_id"]:t["slug"] for t in cfg["targets"]} not in ALLOWED_BATCHES.values() or len(cfg["targets"])!=2: raise RuntimeError("unexpected target set")
     verify_material(cfg,auth,api)
     result=[]
     for t in cfg["targets"]:
@@ -97,7 +97,7 @@ def apply(config_path,cfg,auth,api):
                 info=button_info(s); check_rendered(after["content"]["rendered"],info); check_rendered(visible,info)
             report={"post_id":pid,"slug":t["slug"],"status":"publish","title":t["title"],"featured_media":t["featured_media"],"source_sha256":sha(current),"candidate_sha256":sha(revised),"new_ids":[s["id"] for s in t["patches"]],"public_html_verified":True,"public_counts":before}
             reports.append(report); print("BATCH_VERIFIED",json.dumps(report,ensure_ascii=False),flush=True)
-        out=Path("reports/car-cta-mobile-wave1b-20261214");out.mkdir(parents=True,exist_ok=True)
+        out=Path("reports") / config_path.parent.name;out.mkdir(parents=True,exist_ok=True)
         (out/"summary.md").write_text("# Verified car CTA batch\n\n"+json.dumps(reports,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         return reports
     except Exception:
