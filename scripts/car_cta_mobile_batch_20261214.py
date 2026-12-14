@@ -7,7 +7,7 @@ def sha(s):
     return hashlib.sha256(s.encode()).hexdigest()
 
 KEYS=("id","slug","status","featured_media","categories","author")
-ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"},"wave1d":{2329:"ux300h",2902:"lexus-ux-rear-seat"},"wave1e":{2874:"lexus-ux-poor",3934:"lexus-lbx-interior",2907:"lexus-ux-cargo"},"wave2a":{2870:"lexus-ux-review",3816:"landcruiser-fj-cheap"},"wave2b":{2975:"lexus-ux-model-change",2948:"lexus-ux-used"}}
+ALLOWED_BATCHES={"wave1b":{3950:"lexus-nx-regret",3608:"lexus-lbx-regret"},"wave1c":{3778:"landcruiser-fj-drawbacks",3774:"landcruiser-fj-review"},"wave1d":{2329:"ux300h",2902:"lexus-ux-rear-seat"},"wave1e":{2874:"lexus-ux-poor",3934:"lexus-lbx-interior",2907:"lexus-ux-cargo"},"wave2a":{2870:"lexus-ux-review",3816:"landcruiser-fj-cheap"},"wave2b":{2975:"lexus-ux-model-change",2948:"lexus-ux-used"},"wave2c":{4268:"lexus-nx-rival-suv",3767:"landcruiser-fj-price",4261:"landcruiser-fj-rivals"}}
 CTN="3Z8YF4+7VEF1M+5I4S+5YRHE"
 GUL="4B65SD+8DUSHE+9QU+NVHCY"
 
