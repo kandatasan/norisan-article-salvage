@@ -1,0 +1,155 @@
+{
+  "operation": "car_cta_mobile_batch_20261214",
+  "targets": [
+    {
+      "post_id": 2870,
+      "slug": "lexus-ux-review",
+      "status": "publish",
+      "title": "レクサスUXの評価・感想は？1万km以上乗った元オーナーが本音レビュー",
+      "featured_media": 2231,
+      "source_sha256": "52efd9a8910ba69eeac885a43c88df7d428e8143ab59250a43ad3fe14e4fad1f",
+      "candidate_sha256": "95b2322d81a18007b3fe0aba21aeb1ba0c7a496aebefdaa108f57e6d10bf99ca",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu2870-02",
+          "anchor": "<!-- wp:paragraph -->\n<p>F SPORTのこの顔、やっぱりかっこいい。<br>ホワイトノーヴァガラスフレークにブラックルーフ。この組み合わせが好きで、特別仕様車を選びました。<br>走行距離が1万kmを超えても、見飽きないんですよね。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古UXも、好みの色や装備で探せます。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu2870-02\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のUXを探してもらう</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>希望条件と連絡先を入力して相談。</p>\n<!-- /wp:paragraph -->"
+        },
+        {
+          "kind": "CTN",
+          "id": "ct2870-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>もっと細かい不満は<a href=\"https://tsurikue.com/ux-koukai/\">UXを616万円で買って感じた後悔と満足</a>で書いています。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>UXやNXへの乗り換えなら、今の車も査定。<br>下取りと買取を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct2870-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "1万km以上乗ってつけたレクサスUXの評価",
+          "レクサスUXの評価｜1万km走って採点"
+        ],
+        [
+          "まずは、UX250hを10点満点で採点した結果から。",
+          "まずはUX250hを10点満点で採点。"
+        ],
+        [
+          "UXに乗っていて、特に好きだったところ",
+          "UXに乗って特に好きだったところ"
+        ],
+        [
+          "街中を走って、高速道路へ出る。どっちも気持ちいい。",
+          "街中も高速も、どっちも気持ちいい。"
+        ],
+        [
+          "これこれ。私が欲しかったのは、この運転のしやすさ。",
+          "これこれ。この運転のしやすさが欲しかった。"
+        ],
+        [
+          "走行距離が1万kmを超えても、見飽きないんですよね。",
+          "1万kmを超えても、見飽きないんですよね。"
+        ],
+        [
+          "3人以上で長距離となると、さすがに気になります。",
+          "3人以上で長距離だと、さすがに気になります。"
+        ],
+        [
+          "でも、私が乗りたいのはこのUXなんですよ。",
+          "でも、私が乗りたいのはこのUX。"
+        ],
+        [
+          "レクサスUXは、どんな人に向いている？",
+          "レクサスUXはどんな人向き？"
+        ],
+        [
+          "目的地へ向かう道も楽しい。高速を走る時間も好き。",
+          "目的地への道も、高速を走る時間も好き。"
+        ],
+        [
+          "今から買うなら、私は中古のUX250hを探す",
+          "今買うなら中古UX250hを探す"
+        ],
+        [
+          "まとめ｜手放したけど、買ってよかった",
+          "まとめ｜買ってよかったUX"
+        ],
+        [
+          "なのに運転席にいると、やっぱりこの車いいなと思う。",
+          "なのに運転席にいると、やっぱりいい車だな。"
+        ],
+        [
+          "新しい装備や保証を優先するなら新車。",
+          "新しい装備や保証が欲しいなら、年式と保証内容も確認。"
+        ]
+      ]
+    },
+    {
+      "post_id": 3816,
+      "slug": "landcruiser-fj-cheap",
+      "status": "publish",
+      "title": "ランドクルーザーFJを安く買う方法｜値引きだけに頼らず負担を減らす5つのコツ",
+      "featured_media": 3757,
+      "source_sha256": "3c440293769567df3bbfd8d94d761b383718b1c340828c8043fbb5d94d4db649",
+      "candidate_sha256": "a2b2245edcd3e47631d1968486b7ad626340b45ed75c3e5a53cf9da747354fe3",
+      "patches": [
+        {
+          "kind": "Gulliver",
+          "id": "gu3816-01",
+          "anchor": "<!-- wp:paragraph -->\n<p>現在の相場は<a href=\"https://www.carsensor.net/usedcar/souba/TO_S272/F001/\" target=\"_blank\" rel=\"noopener\">カーセンサーのFJ中古車相場</a>や<a href=\"https://gazoo.com/U-Car/search_result?Ar=00&amp;Cn=01_%E3%83%A9%E3%83%B3%E3%83%89%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%B6%E3%83%BC%EF%BC%A6%EF%BC%AA&amp;Ge=suv&amp;Pnm=0\" target=\"_blank\" rel=\"noopener\">トヨタ公式の中古車検索</a>で確認できます。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>中古も候補なら、希望の予算と装備で相談。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"gu3816-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" rel=\"nofollow\">ガリバーで希望のSUVを探してもらう</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www15.a8.net/0.gif?a8mat=4B65SD+8DUSHE+9QU+NVHCY\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>希望条件と連絡先を入力して相談。</p>\n<!-- /wp:paragraph -->"
+        },
+        {
+          "kind": "CTN",
+          "id": "ct3816-01",
+          "anchor": "<!-- wp:paragraph -->\n<p><strong>欲しいFJを諦める前に、「今の車いくら？」「保険いくら？」を先に見る。</strong><br>僕ならこの順番です。</p>\n<!-- /wp:paragraph -->",
+          "insert_after": "\n\n<!-- wp:paragraph -->\n<p>まずは今の車の査定から。<br>下取りと買取を比較。</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:loos/button {\"color\":\"green\",\"className\":\"is-style-btn_solid u-mb-ctrl u-mb-5\",\"isCount\":true} -->\n<div class=\"swell-block-button -html green_ is-style-btn_solid u-mb-ctrl u-mb-5\" data-id=\"ct3816-01\"><a href=\"https://px.a8.net/svt/ejp?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" rel=\"nofollow\">【CTN一括車査定】</a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www18.a8.net/0.gif?a8mat=3Z8YF4+7VEF1M+5I4S+5YRHE\" alt=\"\"></div>\n<!-- /wp:loos/button -->\n\n<!-- wp:paragraph -->\n<p>申込み後の連絡は最大3社から。</p>\n<!-- /wp:paragraph -->"
+        }
+      ],
+      "text_edits": [
+        [
+          "って思える1台にしたいじゃないですか。",
+          "って思える1台にしたいですよね。"
+        ],
+        [
+          "そこは僕なら、いきなり削りたくないです。",
+          "僕なら、そこは削りたくない。"
+        ],
+        [
+          "だったら先に、今の車の売却額や自動車保険を見直す。",
+          "だったら先に、売却額や自動車保険を見直す。"
+        ],
+        [
+          "でも僕は、FJならそこだけ見なくていいと思ってます。",
+          "でも僕は、FJならそこだけ見なくていいと思う。"
+        ],
+        [
+          "数万円のオプションをひとつずつ削る前に、まずは動かせる金額が大きいところから見た方が早いです。",
+          "数万円のオプションを削る前に、動かせる金額が大きいところから。"
+        ],
+        [
+          "販売店でもらったランドクルーザーFJの見積もり",
+          "販売店でもらったFJの見積もり"
+        ],
+        [
+          "FJから5万円値引きしてもらうより、今の車が20万円高く売れた方が、使えるお金は15万円多くなります。",
+          "FJの5万円値引きより、今の車が20万円高く売れた方が、使えるお金は15万円多い。"
+        ],
+        [
+          "って話でもないです。",
+          "って話でもない。"
+        ],
+        [
+          "実際の値引き額は販売店や時期、オプションなどで変わります。",
+          "実際の値引きは販売店や時期、オプションで変わります。"
+        ],
+        [
+          "一方、新車のメーカー希望小売価格は450万100円です。",
+          "一方、当時の新車価格は450万100円。"
+        ],
+        [
+          "ただ、今のFJはちょっと話が違います。",
+          "ただ、当時のFJはちょっと話が違いました。"
+        ]
+      ]
+    }
+  ]
+}
