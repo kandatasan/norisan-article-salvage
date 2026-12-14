@@ -54,6 +54,16 @@ preview=r"""(t) => {
    if(hits.length!==1)throw Error('line-break preview mismatch '+a);
    hits[0].innerHTML=hits[0].innerHTML.replace(a,b);continue;
   }
+  if(a.startsWith('<th>')||a.startsWith('<td>')){
+   const cells=s=>[...parsed('<table><tbody><tr>'+s+'</tr></tbody></table>').querySelectorAll('th,td')];
+   const old=cells(a),next=cells(b),hits=[];
+   for(const row of root.querySelectorAll('tr')){
+    const all=[...row.cells];
+    for(let i=0;i<=all.length-old.length;i++)if(old.length&&old.every((c,j)=>c.tagName===all[i+j].tagName&&c.innerHTML===all[i+j].innerHTML))hits.push(all.slice(i,i+old.length));
+   }
+   if(hits.length!==1||old.length!==next.length)throw Error('table cell preview mismatch '+a);
+   hits[0].forEach((c,j)=>c.innerHTML=next[j].innerHTML);continue;
+  }
   if(a.startsWith('<tr>')){
    const old=parsed('<table><tbody>'+a+'</tbody></table>').querySelector('tr');
    const next=parsed('<table><tbody>'+b+'</tbody></table>').querySelector('tr');
@@ -108,5 +118,14 @@ with sync_playwright() as p:
                 })""",[s["id"] for s in t["patches"]])
                 print("TANTO_CAPTION_LAYOUT",json.dumps({"width":w,"results":results},ensure_ascii=False),flush=True)
                 if any(m["align"]!="center" or not m["small"] or m["lines"]!=1 or not 0<=m["gap"]<=24 for m in results): raise RuntimeError("caption geometry mismatch")
+        if "car-quality-wave3a" in sys.argv[1]:
+            for w in (360,393,430):
+                page.set_viewport_size({"width":w,"height":852})
+                results=page.evaluate("""()=>[...document.querySelectorAll('.post_content [data-id]')].filter(b=>b.querySelector('a[href*="4B65SD+8DUSHE+9QU+NVHCY"]')).map(b=>{
+                  const c=b.nextElementSibling,cs=getComputedStyle(c),r=document.createRange();r.selectNodeContents(c);
+                  return {id:b.dataset.id,copy:c.textContent.trim(),align:cs.textAlign,lines:[...r.getClientRects()].filter(x=>x.width>0).length,gap:Math.round(c.getBoundingClientRect().top-b.getBoundingClientRect().bottom)};
+                })""")
+                if not results or any(m["copy"]!="ネット未掲載の中古車も探せる！" or m["align"]!="center" or m["lines"]!=1 for m in results): raise RuntimeError("existing caption mismatch")
+                print("QUALITY_CAPTION_LAYOUT",json.dumps({"width":w,"results":results},ensure_ascii=False),flush=True)
         print("MOBILE_BATCH_PREVIEW "+json.dumps({'slug':t['slug'],'before':original,'after':candidate},ensure_ascii=False),flush=True)
     browser.close()
