@@ -1,0 +1,113 @@
+"""Exact, reversible two-post CTA and copy edits. No non-target writes."""
+import hashlib, html, json, re, urllib.request
+from pathlib import Path
+from insert_car_cta_pilot_20261214 import public_html, check_rendered
+
+def sha(s):
+    return hashlib.sha256(s.encode()).hexdigest()
+
+KEYS=("id","slug","status","featured_media","categories","author")
+ALLOWED={3950:"lexus-nx-regret",3608:"lexus-lbx-regret"}
+CTN="3Z8YF4+7VEF1M+5I4S+5YRHE"
+GUL="4B65SD+8DUSHE+9QU+NVHCY"
+
+def button_info(slot):
+    mat=CTN if slot["kind"]=="CTN" else GUL
+    return {"button_id":slot["id"],"ad_url":"https://px.a8.net/svt/ejp?a8mat="+mat,
+            "pixel_url":"https://"+("www18" if mat==CTN else "www15")+".a8.net/0.gif?a8mat="+mat}
+
+def build(current,t):
+    if sha(current)!=t["source_sha256"]: raise RuntimeError("source SHA drift")
+    revised=current
+    for slot in t["patches"]:
+        a,f=slot["anchor"],slot["insert_after"]
+        b=button_info(slot)
+        if revised.count(a)!=1 or b["button_id"] in revised or f.count("<div ")!=1 or f.count("</div>")!=1 or f.count(b["ad_url"])!=1 or f.count(b["pixel_url"])!=1 or f.count('data-id="'+b["button_id"]+'"')!=1 or '"isCount":true' not in f:
+            raise RuntimeError("CTA anchor, material or structure drift")
+        revised=revised.replace(a,a+f,1)
+    for a,b in t["text_edits"]:
+        if not a or not b or a==b or revised.count(a)!=1: raise RuntimeError("copy anchor drift")
+        if re.findall(r"<[^>]+>",a)!=re.findall(r"<[^>]+>",b): raise RuntimeError("copy edit changes markup")
+        revised=revised.replace(a,b,1)
+    rev=revised
+    for a,b in reversed(t["text_edits"]):
+        if rev.count(b)!=1: raise RuntimeError("copy reversal ambiguity")
+        rev=rev.replace(b,a,1)
+    for slot in reversed(t["patches"]):
+        f=slot["insert_after"]
+        if rev.count(f)!=1: raise RuntimeError("CTA reversal ambiguity")
+        rev=rev.replace(f,"",1)
+    if rev!=current or sha(revised)!=t["candidate_sha256"]: raise RuntimeError("reverse or candidate SHA mismatch")
+    return revised
+
+def meta(row,original):
+    return all(row.get(k)==original.get(k) for k in KEYS) and row["title"]["raw"]==original["title"]["raw"]
+
+def verify_material(cfg,auth,api):
+    fetch,raw,counts,post,get,site=api
+    part,_=get(site+"/wp-json/wp/v2/blog_parts/4521?context=edit&_fields=id,status,content",auth)
+    if (part["id"],part["status"])!=(4521,"publish"): raise RuntimeError("CTN part drift")
+    ctn=part["content"]["raw"]
+    g=fetch(3608,auth)["content"]["raw"]
+    schema,_=get(site+"/wp-json/wp/v2/block-types/loos/button?context=edit",auth)
+    attrs=schema["attributes"]
+    if attrs["isCount"]["type"]!="boolean" or attrs["btnId"]["attribute"]!="data-id": raise RuntimeError("SWELL schema drift")
+    for t in cfg["targets"]:
+        for slot in t["patches"]:
+            info=button_info(slot); f=slot["insert_after"]
+            source=ctn if slot["kind"]=="CTN" else g
+            pixels=[x for x in re.findall(r"<img\b[^>]*>",source) if info["pixel_url"] in x]
+            if not pixels or not any(x in f for x in pixels): raise RuntimeError("pixel material drift")
+            links=[x for x in re.findall(r"<a\b[^>]*>.*?</a>",source,re.S) if info["ad_url"] in x]
+            if not links: raise RuntimeError("ad link material drift")
+            if slot["kind"]=="CTN" and not any(x in f for x in links): raise RuntimeError("fixed CTN copy drift")
+            if slot["kind"]!="CTN" and not any(x.split(">")[0]+">" in f for x in links): raise RuntimeError("Gulliver link attributes drift")
+
+def preflight(cfg,auth,api):
+    fetch,raw,counts,post,get,site=api
+    if {t["post_id"]:t["slug"] for t in cfg["targets"]}!=ALLOWED or len(cfg["targets"])!=2: raise RuntimeError("unexpected target set")
+    verify_material(cfg,auth,api)
+    result=[]
+    for t in cfg["targets"]:
+        row=fetch(t["post_id"],auth)
+        if (row["id"],row["slug"],row["status"],row["featured_media"],html.unescape(raw(row,"title")))!=(t["post_id"],t["slug"],"publish",t["featured_media"],t["title"]): raise RuntimeError("identity drift")
+        current=row["content"]["raw"]
+        revised=build(current,t)
+        result.append((t,row,current,revised))
+        print("BATCH_PREFLIGHT_OK",t["post_id"],sha(current),sha(revised),flush=True)
+    return result
+
+def apply(config_path,cfg,auth,api):
+    fetch,raw,counts,post,get,site=api
+    plans=preflight(cfg,auth,api); before=counts(auth); attempted=[]; reports=[]
+    try:
+        for t,row,current,revised in plans:
+            pid=t["post_id"]; url=site+"/"+t["slug"]+"/"
+            old_public=public_html(url+"?tsq_cta_audit=20261214-before")
+            if any(s["id"] in old_public for s in t["patches"]): raise RuntimeError("public CTA duplicate")
+            fresh=fetch(pid,auth)
+            if not meta(fresh,row) or fresh["content"]["raw"]!=current: raise RuntimeError("concurrent edit")
+            attempted.append((t,row,current,revised))
+            response=post(site+"/wp-json/wp/v2/posts/"+str(pid),auth,{"content":revised})
+            if (response["id"],response["slug"],response["status"])!=(pid,t["slug"],"publish"): raise RuntimeError("response identity")
+            after=fetch(pid,auth)
+            if not meta(after,row) or after["content"]["raw"]!=revised or counts(auth)!=before: raise RuntimeError("saved content or metadata drift")
+            visible=public_html(url+"?tsq_cta_audit=20261214-wave1b")
+            for s in t["patches"]:
+                info=button_info(s); check_rendered(after["content"]["rendered"],info); check_rendered(visible,info)
+            report={"post_id":pid,"slug":t["slug"],"status":"publish","title":t["title"],"featured_media":t["featured_media"],"source_sha256":sha(current),"candidate_sha256":sha(revised),"new_ids":[s["id"] for s in t["patches"]],"public_html_verified":True,"public_counts":before}
+            reports.append(report); print("BATCH_VERIFIED",json.dumps(report,ensure_ascii=False),flush=True)
+        out=Path("reports/car-cta-mobile-wave1b-20261214");out.mkdir(parents=True,exist_ok=True)
+        (out/"summary.md").write_text("# Verified car CTA batch\n\n"+json.dumps(reports,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        return reports
+    except Exception:
+        for t,row,current,revised in reversed(attempted):
+            now=fetch(t["post_id"],auth)
+            if meta(now,row) and now["content"]["raw"]==revised:
+                post(site+"/wp-json/wp/v2/posts/"+str(t["post_id"]),auth,{"content":current})
+                restored=fetch(t["post_id"],auth)
+                if not meta(restored,row) or restored["content"]["raw"]!=current: raise RuntimeError("rollback verification failed")
+                print("BATCH_ROLLBACK_VERIFIED",t["post_id"],flush=True)
+            elif meta(now,row) and now["content"]["raw"]==current: print("BATCH_NO_WRITE",t["post_id"],flush=True)
+            else: print("BATCH_ROLLBACK_SKIPPED_DRIFT",t["post_id"],flush=True)
+        raise
