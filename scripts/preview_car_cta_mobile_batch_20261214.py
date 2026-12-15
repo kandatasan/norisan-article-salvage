@@ -118,14 +118,14 @@ with sync_playwright() as p:
                 })""",[s["id"] for s in t["patches"]])
                 print("TANTO_CAPTION_LAYOUT",json.dumps({"width":w,"results":results},ensure_ascii=False),flush=True)
                 if any(m["align"]!="center" or not m["small"] or m["lines"]!=1 or not 0<=m["gap"]<=24 for m in results): raise RuntimeError("caption geometry mismatch")
-        if any(w in sys.argv[1] for w in ("car-quality-wave3a","car-quality-wave3b","car-quality-wave3c")):
+        if any(w in sys.argv[1] for w in ("car-quality-wave3a","car-quality-wave3b","car-quality-wave3c","car-quality-wave3d")):
             for w in (360,393,430):
                 page.set_viewport_size({"width":w,"height":852})
                 results=page.evaluate("""()=>[...document.querySelectorAll('.post_content [data-id]')].filter(b=>b.querySelector('a[href*="4B65SD+8DUSHE+9QU+NVHCY"]')).map(b=>{
                   const c=b.nextElementSibling,cs=getComputedStyle(c),r=document.createRange();r.selectNodeContents(c);
                   return {id:b.dataset.id,copy:c.textContent.trim(),align:cs.textAlign,lines:[...r.getClientRects()].filter(x=>x.width>0).length,gap:Math.round(c.getBoundingClientRect().top-b.getBoundingClientRect().bottom)};
                 })""")
-                if not results or any(m["copy"]!="ネット未掲載の中古車も探せる！" or m["align"]!="center" or m["lines"]!=1 for m in results): raise RuntimeError("existing caption mismatch")
+                if (len(results)!={2530:0,2575:0,3953:0,3973:3,3993:0,4004:2,4026:0}[t["post_id"]] if "car-quality-wave3d" in sys.argv[1] else not results) or any(m["copy"]!="ネット未掲載の中古車も探せる！" or m["align"]!="center" or m["lines"]!=1 for m in results): raise RuntimeError("existing caption mismatch")
                 print("QUALITY_CAPTION_LAYOUT",json.dumps({"width":w,"results":results},ensure_ascii=False),flush=True)
         print("MOBILE_BATCH_PREVIEW "+json.dumps({'slug':t['slug'],'before':original,'after':candidate},ensure_ascii=False),flush=True)
     browser.close()
