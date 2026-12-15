@@ -118,7 +118,7 @@ with sync_playwright() as p:
                 })""",[s["id"] for s in t["patches"]])
                 print("TANTO_CAPTION_LAYOUT",json.dumps({"width":w,"results":results},ensure_ascii=False),flush=True)
                 if any(m["align"]!="center" or not m["small"] or m["lines"]!=1 or not 0<=m["gap"]<=24 for m in results): raise RuntimeError("caption geometry mismatch")
-        if any(w in sys.argv[1] for w in ("car-quality-wave3a","car-quality-wave3b")):
+        if any(w in sys.argv[1] for w in ("car-quality-wave3a","car-quality-wave3b","car-quality-wave3c")):
             for w in (360,393,430):
                 page.set_viewport_size({"width":w,"height":852})
                 results=page.evaluate("""()=>[...document.querySelectorAll('.post_content [data-id]')].filter(b=>b.querySelector('a[href*="4B65SD+8DUSHE+9QU+NVHCY"]')).map(b=>{
