@@ -1,0 +1,27 @@
+{
+  "operation": "create",
+  "slug": "hiroshima-to-beppu-road-trip-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "Hiroshima to Beppu by Car: Two Days, One Night and Far Too Many Detours",
+  "salvage_marker": "<!-- tsurikue-source:hiroshima-oita-1night-2days-drive; source-id=2635; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:hiroshima-to-beppu-road-trip-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 1307,
+  "expected_media": {
+    "1148": "/wp-content/uploads/2026/05/img_2421.jpg",
+    "1160": "/wp-content/uploads/2026/05/img_2424.jpg",
+    "1166": "/wp-content/uploads/2026/05/img_2423.jpg",
+    "1190": "/wp-content/uploads/2026/05/img_2466.jpg",
+    "1193": "/wp-content/uploads/2026/05/img_2471.jpg",
+    "1261": "/wp-content/uploads/2026/05/img_2573.jpg",
+    "1298": "/wp-content/uploads/2026/05/img_2628.jpg",
+    "1303": "/wp-content/uploads/2026/05/img_2627.jpg",
+    "1305": "/wp-content/uploads/2026/05/img_2630.jpg",
+    "1307": "/wp-content/uploads/2026/05/img_2629.jpg",
+    "1310": "/wp-content/uploads/2026/05/img_2631-1.jpg",
+    "1311": "/wp-content/uploads/2026/05/img_2626.jpg"
+  }
+}
