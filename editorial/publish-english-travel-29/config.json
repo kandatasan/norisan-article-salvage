@@ -1,0 +1,100 @@
+{
+  "operation": "publish_english_travel_29",
+  "targets": [
+    {
+      "jaid": 2011,
+      "japic": 2023,
+      "ja": "https://tsurikue.com/yuki-town-drive/",
+      "jaslug": "yuki-town-drive",
+      "jasrc": "9e5ed32378221c6bfb1e9e9544ddf88e5012fa8ea38526f2c356ceeb9f6e65e3",
+      "path": "yuki-day-trip",
+      "slug": "yuki-day-trip-english",
+      "title": "A Family Day Trip from Hiroshima to Yuki for Gelato, River Crabs and Fishing",
+      "url": "https://tsurikue.com/en/yuki-day-trip/",
+      "media": 2023,
+      "bodyhash": "8251a3f8c558d8baa19574b705cb346866e2c160d9c5c4480eb1aa556b8b5472",
+      "photos": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2017,
+        2019,
+        2020,
+        2021
+      ],
+      "videos": [
+        2018
+      ],
+      "car": true,
+      "id": 5137,
+      "samples": [
+        "I’d like to say I do it for the kids",
+        "There’s just one more rock I’d like to look under"
+      ]
+    },
+    {
+      "jaid": 1911,
+      "japic": 1912,
+      "ja": "https://tsurikue.com/hiroshima-bokujyou/",
+      "jaslug": "hiroshima-bokujyou",
+      "jasrc": "6afb320eea6919890c0c1e02cb6ad49baec92e0a5c721788b57b564415172aa3",
+      "path": "hiroshima-farm-gelato",
+      "slug": "hiroshima-farm-gelato-english",
+      "title": "5 Hiroshima Dairy Farms, 4 Gelatos and a Detour for Cheese",
+      "url": "https://tsurikue.com/en/hiroshima-farm-gelato/",
+      "media": 1912,
+      "bodyhash": "0afbc6ba60ae69a33f0b2fcce3a7f5d6e2bea36d19d99527e01964b4a88828b3",
+      "photos": [
+        1924,
+        1926,
+        1914,
+        1927,
+        1921,
+        1915,
+        1919,
+        1916,
+        1932,
+        1933,
+        1936,
+        1937
+      ],
+      "videos": [],
+      "car": true,
+      "id": 5135,
+      "samples": [
+        "Five farms. Four gelatos.",
+        "Good thing I left that one on the list"
+      ]
+    },
+    {
+      "jaid": 4162,
+      "japic": 4168,
+      "ja": "https://tsurikue.com/hiroshima-koizu-sakaiminato-day-trip/",
+      "jaslug": "hiroshima-koizu-sakaiminato-day-trip",
+      "jasrc": "fd71e7b7daf9401310c99adb2f00c4d7120737d704711951165c168db58eb2b0",
+      "path": "sakaiminato-day-trip",
+      "slug": "sakaiminato-day-trip-english",
+      "title": "Can You Visit Sakaiminato on a Day Trip from Hiroshima? We Tried It",
+      "url": "https://tsurikue.com/en/sakaiminato-day-trip/",
+      "media": 4168,
+      "bodyhash": "6ce2ef61b039f2dc2ee6e4165ba4e4578f87cbb3aad37cdcda2fe96f985ec864",
+      "photos": [
+        4128,
+        4124,
+        4114,
+        4044,
+        4039,
+        4041,
+        4156
+      ],
+      "videos": [],
+      "car": true,
+      "id": 5136,
+      "samples": [
+        "Four hours in the car. Two hours with a fishing rod.",
+        "Sorry, crabs."
+      ]
+    }
+  ]
+}
