@@ -1,0 +1,22 @@
+{
+  "operation": "create",
+  "slug": "beppu-benten-pond-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "Beppu Benten Pond in Yamaguchi: Is the Water Really That Blue?",
+  "salvage_marker": "<!-- tsurikue-source:beppu-benten-ike; source-id=3521; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:beppu-benten-pond-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 3526,
+  "expected_media": {
+    "1734": "/wp-content/uploads/2026/05/img_4588.jpg",
+    "3517": "/wp-content/uploads/2026/09/gptempdownload.jpg",
+    "3518": "/wp-content/uploads/2026/09/gptempdownload-1.jpg",
+    "3519": "/wp-content/uploads/2026/09/gptempdownload-2.jpg",
+    "3526": "/wp-content/uploads/2026/09/GPTempDownload.jpeg",
+    "3531": "/wp-content/uploads/2026/09/IMG_8596.mp4",
+    "3533": "/wp-content/uploads/2026/09/GX010026.mov"
+  }
+}
