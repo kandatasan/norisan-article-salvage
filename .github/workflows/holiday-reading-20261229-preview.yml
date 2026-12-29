@@ -1,0 +1,58 @@
+name: Compare published holiday stories with the editorial baseline
+on:
+  pull_request:
+    branches: [main]
+    paths: ['editorial/holiday-reading-20261229/**']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'editorial/holiday-reading-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: editorial/holiday-reading-20261229/published.json
+          path: reading
+      - name: Read only published target IDs using the base branch client
+        env:
+          TSURIKUE_WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
+          TSURIKUE_WP_APP_PASSWORD: ${{ secrets.TSURIKUE_WP_APP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import hashlib, html, json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, 'scripts')
+          from apply_editorial_draft_once import auth_header, get_json, SITE_URL
+          f=Path('reading/editorial/holiday-reading-20261229/published.json')
+          assert not f.is_symlink()
+          targets=json.loads(f.read_text())
+          assert len(targets)==len(set(t['id'] for t in targets))==150
+          auth=auth_header(os.environ['TSURIKUE_WP_USER'],os.environ['TSURIKUE_WP_APP_PASSWORD'])
+          errors=[]
+          for endpoint in ['posts','pages']:
+              ids=[int(t['id']) for t in targets if t['type']+'s'==endpoint]
+              assert len(ids)==(147 if endpoint=='posts' else 3)
+              for k in range(0,len(ids),10):
+                  selection=ids[k:k+10]
+                  url=SITE_URL+'/wp-json/wp/v2/'+endpoint+'?context=edit&status=publish&per_page=10&_fields=id,slug,status,title,featured_media,content&include='+','.join(map(str,selection))
+                  data,_=get_json(url,auth)
+                  assert sorted(r['id'] for r in data)==sorted(selection)
+                  for r in data:
+                      t=next(x for x in targets if x['id']==r['id'])
+                      equal=[r['slug']==t['slug'],r['status']=='publish',html.unescape(r['title']['raw'])==t['title'],r['featured_media']==t['media'],hashlib.sha256(r['content']['raw'].encode()).hexdigest()==t['source']]
+                      if not all(equal):
+                          errors.append(r['id'])
+                          print('CHECK',r['id'],equal)
+                  print('READ_ONLY',endpoint,k+len(data),flush=True)
+          if errors: raise SystemExit('Changed or mismatched IDs: '+str(errors))
+          print('Verified all 150 published IDs, slugs, titles, featured images and exact bodies. No writes.')
+          PY
