@@ -54,7 +54,7 @@ def guard(a, b):
             stack.append(name)
     require(not stack, "unclosed block")
 
-def build(a, change):
+def build(a, change, *, proof=False):
     require(sha(a) == change["before"], "source drift")
     cursor = 0
     parts = []
@@ -69,7 +69,7 @@ def build(a, change):
     require(sha(b) == change["after"], "result mismatch")
     guard(a, b)
     sample = change["sample"]
-    require(len(sample) >= 8 and sample in readable(b) and sample not in readable(a), "missing new passage")
+    require(len(sample) >= 8 and sample in readable(b) and (proof or sample not in readable(a)), "missing passage")
     return b
 
 def read_plan(path, cfg):
@@ -113,7 +113,7 @@ def check_public(t, c, fetch):
         time.sleep(2 + attempt)
     raise RuntimeError(f"published text not visible {t['id']}")
 
-def run(items, auth, api, public, report):
+def run(items, auth, api, public, report, *, proof=False):
     get, post, counts, site = api
     require(site == SITE, "site")
     before = counts(auth)
@@ -131,7 +131,7 @@ def run(items, auth, api, public, report):
                 require(identity(row,t),"unexpected identity "+str(t["id"]))
                 body = row["content"]["raw"]
                 if sha(body) != c["after"]:
-                    build(body, c)
+                    build(body, c, proof=proof)
                 originals[t["id"]] = row
     print("PRECHECK",len(originals),before,flush=True)
     verified = []
@@ -148,7 +148,7 @@ def run(items, auth, api, public, report):
                 if sha(cur["content"]["raw"]) == c["after"]:
                     print("ALREADY_CURRENT",i,flush=True)
                     continue
-                b = build(cur["content"]["raw"], c)
+                b = build(cur["content"]["raw"], c, proof=proof)
                 attempted.append((t,c,a))
                 response = post(url(t),auth,{"content": b})
                 require(response["id"]==i and response["status"]=="publish" and response["slug"]==t["slug"],f"post identity {i}")
@@ -179,9 +179,26 @@ def run(items, auth, api, public, report):
     print("VERIFIED",len(verified),"COUNTS",before,flush=True)
     return verified
 
+PROOF = Path("editorial/reading-proof-20261229")
+PROOF_HASH = "e4250472ab5258823cc20118a7ea7d6bf26c1a015a84a9993822520dfcc94308"
+
+def read_proof(path, cfg):
+    require(path.resolve()==(PROOF/"config.json").resolve(), "proof path")
+    require(sha(path.read_text()) == PROOF_HASH and json.loads(path.read_text())==cfg, "proof integrity")
+    base = ROOT/"config.json"
+    prior = {t["id"]:(t,c) for t,c in read_plan(base,json.loads(base.read_text()))}
+    result = []
+    for change in cfg["changes"]:
+        t,c = prior[change["id"]]
+        require(t["type"]=="post" and c["after"]==change["before"],"unexpected text version")
+        result.append((t,change))
+    require(len(result)==len({t["id"] for t,c in result})==26,"proof targets")
+    return result
+
 def apply(config_path,cfg,auth,api):
     from insert_car_cta_pilot_20261214 import public_html
-    items = read_plan(config_path,cfg)
-    report=Path("reports")/ROOT.name/"summary.md"
+    proof = cfg["operation"]=="reading_proof_20261229"
+    items = read_proof(config_path,cfg) if proof else read_plan(config_path,cfg)
+    report=Path("reports")/config_path.parent.name/"summary.md"
     report.parent.mkdir(parents=True,exist_ok=True)
-    return run(items,auth,api,public_html,report)
+    return run(items,auth,api,public_html,report,proof=proof)
