@@ -1,0 +1,444 @@
+{
+  "operation": "ctn_measurement_20261229",
+  "source_part": 4521,
+  "part_sha256": "3adc61e5bec25e25ac2e4e304906429ad4de3ef3c0115c7adace821e678f3d68",
+  "targets": [
+    {
+      "id": 2517,
+      "type": "post",
+      "slug": "ux-koukai",
+      "url": "https://tsurikue.com/ux-koukai/",
+      "title": "レクサスUXはひどい？616万円で買って後悔した欠点と満足している理由",
+      "media": 2208,
+      "button": "ct2517-02",
+      "before": "002aa79920ca78208fbee25c07b46d295716c250a5d2a42e59f5bf15c11aa4a4",
+      "after": "74d41f70c021b0b559fc64c286eb2de9d18fc7b0e96ae4057f18b4cfe785b303",
+      "heading": "ディーラー査定350万円は驚いた"
+    },
+    {
+      "id": 2222,
+      "type": "post",
+      "slug": "ux-resale",
+      "url": "https://tsurikue.com/ux-resale/",
+      "title": "レクサスUXのリセールは？616万円で購入し427万円で売却した記録",
+      "media": 2223,
+      "button": "ct2222-02",
+      "before": "e568e545a03da2bff49d4bece6925e5eb4310b451332ba5ddd539c20d9049a7c",
+      "after": "0dff7752b67529119a44991cc984026d022f3e95eaa2c03766884d38898949d0",
+      "heading": "2025年2月、カーセブンに427万円で売却"
+    },
+    {
+      "id": 3614,
+      "type": "post",
+      "slug": "car-sell-high",
+      "url": "https://tsurikue.com/car-sell-high/",
+      "title": "車を楽に高く売る方法は？一括査定とディーラー査定を体験談つきで解説",
+      "media": 3616,
+      "button": "ct3614-02",
+      "before": "99cf281e546c66e5a00dbb1f10a491cea4f26657c779c59fc3bd9cd9fd14aa18",
+      "after": "edc978e43b0aa95b797fa230416a0065810efc78816efac2d71b30282295dbf5",
+      "heading": "CTN体験｜連絡が来たのは2社"
+    },
+    {
+      "id": 2240,
+      "type": "post",
+      "slug": "ux-mitsumori",
+      "url": "https://tsurikue.com/ux-mitsumori/",
+      "title": "レクサスUXの見積もり公開｜総額616万円で選んだ特別仕様車とオプション",
+      "media": 2241,
+      "button": "ct2240-02",
+      "before": "f2b2049f777f08ca0bb1946ac49479953bbcb96c26ad99b539bb53a8115fb519",
+      "after": "c37fdc4c5232944ce0f25e77d5a6a7bfc9ab58aa2d8e44e4a6fe9aedf3a2bdf2",
+      "heading": "三眼LEDとムーンルーフ、合わせて27万5,000円を削る前に"
+    },
+    {
+      "id": 2948,
+      "type": "post",
+      "slug": "lexus-ux-used",
+      "url": "https://tsurikue.com/lexus-ux-used/",
+      "title": "レクサスUXの中古は狙い目？新車と比べて中古をおすすめしたい理由",
+      "media": 1001,
+      "button": "ct2948-02",
+      "before": "cc1f5969984384a41d422362b847aa038334a260ff9862a4bd41b5818772ab92",
+      "after": "6a524d4181856ef9dbac45f72ec18f4521e80551f5acb5157efd7e6f9b29d557",
+      "heading": "私ならこう交渉する"
+    },
+    {
+      "id": 2956,
+      "type": "post",
+      "slug": "lexus-ux-price",
+      "url": "https://tsurikue.com/lexus-ux-price/",
+      "title": "レクサスUXの価格はいくら？乗り出し価格とグレード別の違い",
+      "media": 2223,
+      "button": "ct2956-02",
+      "before": "f6042a4c0c919e1c822ef9b5c8647615c11e1aaf05d249fe128b54c66fe007ab",
+      "after": "6f553d74ec782aa83ae9d0ea695a153707af8699c36df3e74046c6f27b450172",
+      "heading": "予算別におすすめの買い方を整理｜買い替え総額で考える"
+    },
+    {
+      "id": 2962,
+      "type": "post",
+      "slug": "lexus-ux-discount",
+      "url": "https://tsurikue.com/lexus-ux-discount/",
+      "title": "レクサスUXは値引きできる？値引き0円だった実体験と安く買う方法",
+      "media": 2231,
+      "button": "ct2962-02",
+      "before": "c7d39209c6ef850352f620c915a9ee83448b7ad449f8d989778e7b62050171b2",
+      "after": "00e5957109d6e946147a4d6f012605157de37ddc9e81c58fb3b87fd3ba3cc06d",
+      "heading": "その後、同じUXの査定で約150万円差が出た"
+    },
+    {
+      "id": 3570,
+      "type": "post",
+      "slug": "lexus-ux-emotional-explorer",
+      "url": "https://tsurikue.com/lexus-ux-emotional-explorer/",
+      "title": "レクサスUXの特別仕様車エモーショナルエクスプローラーはお得？実際に選んだ理由",
+      "media": 2223,
+      "button": "ct3570-02",
+      "before": "0f00b52dff448aea524998350605c19866d82b92bd809608b29f70ec585f11b2",
+      "after": "aa2e57cda94c4527b237f70b508acefab5a93e0618f41fa69746823c57844214",
+      "heading": "中古で見つけたら候補に入る？"
+    },
+    {
+      "id": 3601,
+      "type": "post",
+      "slug": "lexus-ux250h-used-vs-ux300h",
+      "url": "https://tsurikue.com/lexus-ux250h-used-vs-ux300h/",
+      "title": "レクサスUX250h中古とUX300h新車はどっち？元オーナーが今買うなら中古を選ぶ理由",
+      "media": 2330,
+      "button": "ct3601-02",
+      "before": "8713fc7779a4ca222af796c634a43b38c362f8bbcbc814c28cb40f03c81bba50",
+      "after": "2ca285597e4d8d2b0c8fbe207d5eadf5dc491bf418f6863660f7effd5452a4ce",
+      "heading": "買う車の値段だけじゃなく、今の車がいくらで売れるかも見る"
+    },
+    {
+      "id": 3604,
+      "type": "post",
+      "slug": "lexus-ux-vs-nx",
+      "url": "https://tsurikue.com/lexus-ux-vs-nx/",
+      "title": "レクサスUXとNXどっち？元UXオーナーがサイズ・価格・使い勝手を比較",
+      "media": 2197,
+      "button": "ct3604-02",
+      "before": "7a1951875669ec60f884dfb18c3579ddc290f3878ec909e306b508a1c4914084",
+      "after": "e8def37a15e2c1294213de004f2846aee921c339c043cf4ffcd85f2735ecc0c2",
+      "heading": "UXかNXか決める前に、今の車がいくらになるかも見ておく"
+    },
+    {
+      "id": 3606,
+      "type": "post",
+      "slug": "lexus-ux-vs-lbx",
+      "url": "https://tsurikue.com/lexus-ux-vs-lbx/",
+      "title": "レクサスLBXとUXどっち？両方乗った元UXオーナーがサイズ・乗り心地・価格を比較",
+      "media": 1513,
+      "button": "ct3606-02",
+      "before": "df0f3e58d12f5373400218d38019f900e53621dc6cf1bebf1ecfb863bc991adf",
+      "after": "4421fc789897401128806f4bff4c9ace10efce10e6ffc7d6a7990409c8b98833",
+      "heading": "買い替え前に今の車の査定額を確認"
+    },
+    {
+      "id": 3611,
+      "type": "post",
+      "slug": "lexus-lbx-options",
+      "url": "https://tsurikue.com/lexus-lbx-options/",
+      "title": "レクサスLBXのおすすめオプションは？ディーラー見積もりから必要・不要を本音で整理",
+      "media": 1700,
+      "button": "ct3611-02",
+      "before": "c1e32a471a79666785b45fefaab900613b52b5dadee31efe6ef0348ca2a621ec",
+      "after": "20919c1f3967a57dfa7ec81aa3bc204b37db52e77eeae4849e539aebd3975fe5",
+      "heading": "乗り換え前に今の車の査定額を確認"
+    },
+    {
+      "id": 3767,
+      "type": "post",
+      "slug": "landcruiser-fj-price",
+      "url": "https://tsurikue.com/landcruiser-fj-price/",
+      "title": "ランドクルーザーFJの乗り出し価格はいくら？実際の見積り総額は550万516円",
+      "media": 3757,
+      "button": "ct3767-02",
+      "before": "d05b8f72bea6ea7eae3daaf7515f8e591b7048a4ba4ad89f388501214a03c34a",
+      "after": "1cd826437b43a4831980bc729f4fe7087fb6031ed634718fa407713323f8bf64",
+      "heading": "FJは「自分仕様の総額」で見る"
+    },
+    {
+      "id": 3816,
+      "type": "post",
+      "slug": "landcruiser-fj-cheap",
+      "url": "https://tsurikue.com/landcruiser-fj-cheap/",
+      "title": "ランドクルーザーFJを安く買う方法｜値引きだけに頼らず負担を減らす5つのコツ",
+      "media": 3757,
+      "button": "ct3816-02",
+      "before": "4c9991e986882f02e867b0b93fc44bd6f0490963306383cd69a4d7d26c3fb73e",
+      "after": "ce455c82d45f3d8ced3991d844ad0c237ed1bc0623ddef715b7447950342e66e",
+      "heading": "方法1｜今の車を高く売って購入資金を増やす"
+    },
+    {
+      "id": 3835,
+      "type": "post",
+      "slug": "goodbuy",
+      "url": "https://tsurikue.com/goodbuy/",
+      "title": "レクサスを安く買う方法5選｜値引きなしでも購入負担を減らすコツ",
+      "media": 2231,
+      "button": "ct3835-02",
+      "before": "bfb2e4f72b38c489de5e1451f41c2d9ca0e88f6d89804d8e518ac33e82abf5f8",
+      "after": "022b5d60906efe6a11d6230c889aec5758fbcf81fff9a8a0f122c54830359253",
+      "heading": "方法1｜今の車の売却額を比較"
+    },
+    {
+      "id": 3863,
+      "type": "post",
+      "slug": "lexus-lbx-cheap",
+      "url": "https://tsurikue.com/lexus-lbx-cheap/",
+      "title": "レクサスLBXを安く買う方法｜欲しいオプションを諦めず負担を減らす5つのコツ",
+      "media": 1700,
+      "button": "ct3863-02",
+      "before": "abe42b3fb303517c2ae366e6ea3fbd213654f6476ead932b7b13521ff7d912e3",
+      "after": "8b6b1d0f51c6560e06eb178852f165fa305cef26e6af696d643a78dba7df6937",
+      "heading": "方法1｜今の車の査定額を比較"
+    },
+    {
+      "id": 3936,
+      "type": "post",
+      "slug": "lexus-lbx-price",
+      "url": "https://tsurikue.com/lexus-lbx-price/",
+      "title": "レクサスLBXの価格はいくら？パッケージ別価格と実際の見積もりを解説",
+      "media": 1513,
+      "button": "ct3936-02",
+      "before": "001eee48dc49f0e6d77df5c1f2a3739391a1ba152e08e8a06790a0da37894cd5",
+      "after": "f2752b47c2b47e733e2496a8e6c3f10e27abc6510e6437ab28f314a6458d3f5b",
+      "heading": "見積もりが高くなったら、装備を削る前に今の車の価値も見る"
+    },
+    {
+      "id": 3945,
+      "type": "post",
+      "slug": "lexus-lbx-used",
+      "url": "https://tsurikue.com/lexus-lbx-used/",
+      "title": "レクサスLBXの中古車は狙い目？新車との価格差・CPO・選び方を本音で解説",
+      "media": 1513,
+      "button": "ct3945-02",
+      "before": "8ed33189d4a6ff4bd9fd3feb3b546208782e1561ff6374a2468de060680c264f",
+      "after": "b5e627e40421305b561e5dead2c7df573baa9e6fac163ca07cf8d25d81db9e58",
+      "heading": "400万円前後なら中古UXも候補"
+    },
+    {
+      "id": 3973,
+      "type": "post",
+      "slug": "tanto-used-best-year",
+      "url": "https://tsurikue.com/tanto-used-best-year/",
+      "title": "タント中古は何年式がおすすめ？注意点も実車オーナーが解説",
+      "media": 3954,
+      "button": "ct3973-02",
+      "before": "3a34cd67730e0b0c91754b998247da57fa479d50af609fea1395eebc704d7c74",
+      "after": "de1b2ae76f01289d8c77b8df8bc45829bf3e3988eee2f67af8502a45af1ad80b",
+      "heading": "年式を決めて中古車を比較"
+    }
+  ],
+  "read_only": [
+    {
+      "id": 2329,
+      "type": "post",
+      "slug": "ux300h",
+      "url": "https://tsurikue.com/ux300h/",
+      "title": "レクサスUX300hを試乗｜UX250hオーナーが比較して感じた3つの違い",
+      "media": 2330,
+      "source": "c17ab24f91a096fd3f6a8fd8b29a0e5c84db73df8d92cce483475a1c153bc05b"
+    },
+    {
+      "id": 2870,
+      "type": "post",
+      "slug": "lexus-ux-review",
+      "url": "https://tsurikue.com/lexus-ux-review/",
+      "title": "レクサスUXの評価・感想は？1万km以上乗った元オーナーが本音レビュー",
+      "media": 2231,
+      "source": "9bac647af0572c84fffc28f8de0b6c6b5d21433f35a3f3a5fe820ab0e021aea9"
+    },
+    {
+      "id": 2874,
+      "type": "post",
+      "slug": "lexus-ux-poor",
+      "url": "https://tsurikue.com/lexus-ux-poor/",
+      "title": "レクサスUXは貧乏・見栄っ張りに見える？実際に所有して感じたこと",
+      "media": 2507,
+      "source": "c48470c7d839e14413ce290061551882efed8ebcdb4b431d67cd904cbf570927"
+    },
+    {
+      "id": 2881,
+      "type": "post",
+      "slug": "lexus-ux-buyer",
+      "url": "https://tsurikue.com/lexus-ux-buyer/",
+      "title": "レクサスUXを買う人はどんな人？年齢層・年収・向いている使い方を考える",
+      "media": 2223,
+      "source": "62ef9afa20112b1028a1d3acfb91ac7f218ec7c972a3f06f9dcb79b95f9ee9f3"
+    },
+    {
+      "id": 2886,
+      "type": "post",
+      "slug": "lexus-ux-size",
+      "url": "https://tsurikue.com/lexus-ux-size/",
+      "title": "レクサスUXのサイズは大きい？車幅・全長・取り回しを元オーナー目線で解説",
+      "media": 2214,
+      "source": "1f818a2a1142939587b3b0ab1db2cbbdcc06e9ba43f7ab99cc8b808829a213b6"
+    },
+    {
+      "id": 2897,
+      "type": "post",
+      "slug": "lexus-ux-interior",
+      "url": "https://tsurikue.com/lexus-ux-interior/",
+      "title": "レクサスUXの内装はしょぼい？実際に触って感じた高級感と気になる部分",
+      "media": 2210,
+      "source": "8736217ddd36cdaff141b7e88f11abaf66e1ad4da947cb79e38c9c51d6f138ae"
+    },
+    {
+      "id": 2902,
+      "type": "post",
+      "slug": "lexus-ux-rear-seat",
+      "url": "https://tsurikue.com/lexus-ux-rear-seat/",
+      "title": "レクサスUXの後部座席は狭い？大人4人で乗った感想と使い勝手を確認",
+      "media": 1403,
+      "source": "54fa0dabe24a2e2fa1fe496b57ebb7d89ff61b27e602063be9e91c9fc2cef797"
+    },
+    {
+      "id": 2907,
+      "type": "post",
+      "slug": "lexus-ux-cargo",
+      "url": "https://tsurikue.com/lexus-ux-cargo/",
+      "title": "レクサスUXの荷室は狭い？ゴルフバッグ・買い物で使えるかをチェック",
+      "media": 2209,
+      "source": "7ac32573530e1262f1f560543d9312fbd731ad57102128ef82daa6e9ad7db086"
+    },
+    {
+      "id": 2975,
+      "type": "post",
+      "slug": "lexus-ux-model-change",
+      "url": "https://tsurikue.com/lexus-ux-model-change/",
+      "title": "レクサスUXのモデルチェンジはいつ？2027年2月生産終了・次期型は出る？",
+      "media": 2244,
+      "source": "852a195457e0c8f786114339f367fa26574b5fc5d43921f111f7b9cf3a082ea8"
+    },
+    {
+      "id": 3608,
+      "type": "post",
+      "slug": "lexus-lbx-regret",
+      "url": "https://tsurikue.com/lexus-lbx-regret/",
+      "title": "レクサスLBXは後悔する？試乗して感じた3つの欠点を元UXオーナーが本音レビュー",
+      "media": 1728,
+      "source": "11d448c444670a8abc2101e05b1165b8db07776e647a52609f38217e551efeba"
+    },
+    {
+      "id": 3774,
+      "type": "post",
+      "slug": "landcruiser-fj-review",
+      "url": "https://tsurikue.com/landcruiser-fj-review/",
+      "title": "ランドクルーザーFJ実車レビュー｜実際に乗って分かった良い点・残念な点",
+      "media": 3758,
+      "source": "230c08e3828dcd5b77f28f64d9b0a6cf30a4e67089ed0b00626d86b7154ae7ec"
+    },
+    {
+      "id": 3777,
+      "type": "post",
+      "slug": "landcruiser-fj-rear-seat",
+      "url": "https://tsurikue.com/landcruiser-fj-rear-seat/",
+      "title": "ランドクルーザーFJの後部座席は狭い？実車写真で広さを確認",
+      "media": 3760,
+      "source": "17d33a31389dbb5ef1934c6c08dbec0e0a620828047e81f243fbda7b04a1c321"
+    },
+    {
+      "id": 3778,
+      "type": "post",
+      "slug": "landcruiser-fj-drawbacks",
+      "url": "https://tsurikue.com/landcruiser-fj-drawbacks/",
+      "title": "ランドクルーザーFJは後悔する？実際に買って気づいた残念なところ4選",
+      "media": 3761,
+      "source": "d7675917b8bac612da9bfa005643cbe468aefdad91d665b12c274e29ea5ee530"
+    },
+    {
+      "id": 3822,
+      "type": "post",
+      "slug": "landcruiser-fj-cool",
+      "url": "https://tsurikue.com/landcruiser-fj-cool/",
+      "title": "ランドクルーザーFJはオシャレでカッコイイ！無骨なのにかわいいって反則じゃない？",
+      "media": 3757,
+      "source": "deb49bd7c5416ffefeea61ced300212695e148865b3e0f558b8855193775b203"
+    },
+    {
+      "id": 3827,
+      "type": "post",
+      "slug": "landcruiser-fj-guide",
+      "url": "https://tsurikue.com/landcruiser-fj-guide/",
+      "title": "ランドクルーザーFJとは？価格・サイズ・燃費・特徴を実車オーナーがまとめて解説",
+      "media": 3757,
+      "source": "31e329c90b6d1239d44bedd1027bb38165b619591023a0448444760dca16e61d"
+    },
+    {
+      "id": 3934,
+      "type": "post",
+      "slug": "lexus-lbx-interior",
+      "url": "https://tsurikue.com/lexus-lbx-interior/",
+      "title": "レクサスLBXの内装を実車レビュー｜Relax・Coolの違いとActive・Elegantも比較",
+      "media": 1509,
+      "source": "870d30eb4a4e9fc58d123b9a2b2894162c880743e515991e72a5882afad6170f"
+    },
+    {
+      "id": 3950,
+      "type": "post",
+      "slug": "lexus-nx-regret",
+      "url": "https://tsurikue.com/lexus-nx-regret/",
+      "title": "レクサスNXは後悔する？約1年所有した友人が感じた不満を本音レビュー",
+      "media": 1579,
+      "source": "06dbe5559440b6436a858a40d561390f4cca44d844aabe1a016485c9ddb1e918"
+    },
+    {
+      "id": 3964,
+      "type": "post",
+      "slug": "tanto-6year-review",
+      "url": "https://tsurikue.com/tanto-6year-review/",
+      "title": "タントの良いところ・欠点を本音レビュー｜6年以上乗ってわかったこと",
+      "media": 3954,
+      "source": "d63f394a2b6499308977fb2b64a4f6f82c63604246439a0ab0fcd940c7800039"
+    },
+    {
+      "id": 3965,
+      "type": "post",
+      "slug": "tanto-6years-review",
+      "url": "https://tsurikue.com/tanto-6years-review/",
+      "title": "タントにターボは必要？NAを6年以上乗った我が家の結論",
+      "media": 3954,
+      "source": "6057bac51a2929fe111d7d88483b3972b461c6c930173ef89ced8a41779e87db"
+    },
+    {
+      "id": 4256,
+      "type": "post",
+      "slug": "lexus-ux-rival-suv",
+      "url": "https://tsurikue.com/lexus-ux-rival-suv/",
+      "title": "レクサスUXのライバル車5台を比較！サイズ・安全装備・快適装備・中古相場",
+      "media": 2230,
+      "source": "eceac31c50d1e64ccae2942e34d9e783ceddeabb2a4675356b1d1d93f57a48f6"
+    },
+    {
+      "id": 4261,
+      "type": "post",
+      "slug": "landcruiser-fj-rivals",
+      "url": "https://tsurikue.com/landcruiser-fj-rivals/",
+      "title": "ランクルFJのライバル車5台比較！安全装備・快適装備・価格とサイズは？",
+      "media": 3757,
+      "source": "7ed7f0e5c8bf16dced2a94ebe27a924fe979bf2279d64aecb4f293836ca4dd08"
+    },
+    {
+      "id": 4264,
+      "type": "post",
+      "slug": "tanto-rival-cars",
+      "url": "https://tsurikue.com/tanto-rival-cars/",
+      "title": "タントのライバル4台を比較！N-BOX・スペーシア・ルークス・デリカミニの装備と価格",
+      "media": 3954,
+      "source": "777f558f8d2769aa277bfa322e13d4690f0f54678d134352b22b41fca3b908ba"
+    },
+    {
+      "id": 4268,
+      "type": "post",
+      "slug": "lexus-nx-rival-suv",
+      "url": "https://tsurikue.com/lexus-nx-rival-suv/",
+      "title": "レクサスNXのライバル車5台を比較！ハリアー・CX-5など安全装備・快適装備・価格の違い",
+      "media": 1596,
+      "source": "11d813fc45d2fd78336228bed665451a8bdd2de6896011c9cc64c6226ef13d44"
+    }
+  ]
+}
