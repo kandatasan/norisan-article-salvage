@@ -1,0 +1,23 @@
+{
+  "operation": "create",
+  "slug": "sakaiminato-day-trip-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "Can You Visit Sakaiminato on a Day Trip from Hiroshima? We Tried It",
+  "salvage_marker": "<!-- tsurikue-source:hiroshima-koizu-sakaiminato-day-trip; source-id=4162; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:sakaiminato-day-trip-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 4168,
+  "expected_media": {
+    "4039": "/wp-content/uploads/2026/10/img_8740.jpg",
+    "4041": "/wp-content/uploads/2026/10/img_8744.jpg",
+    "4044": "/wp-content/uploads/2026/10/img_8718.jpg",
+    "4114": "/wp-content/uploads/2026/10/img_8756.jpg",
+    "4124": "/wp-content/uploads/2026/10/img_8715.jpg",
+    "4128": "/wp-content/uploads/2026/10/img_8712.jpg",
+    "4156": "/wp-content/uploads/2026/10/tsurikue-sakaiminato-4138-14.jpg",
+    "4168": "/wp-content/uploads/2026/10/IMG_8713.jpeg"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "operation": "create",
+  "slug": "hiroshima-farm-gelato-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "5 Hiroshima Dairy Farms, 4 Gelatos and a Detour for Cheese",
+  "salvage_marker": "<!-- tsurikue-source:hiroshima-bokujyou; source-id=1911; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:hiroshima-farm-gelato-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 1912,
+  "expected_media": {
+    "1912": "/wp-content/uploads/2026/05/IMG_0061-scaled.jpeg",
+    "1914": "/wp-content/uploads/2026/05/IMG_6806.jpeg",
+    "1915": "/wp-content/uploads/2026/05/IMG_0034-scaled.jpeg",
+    "1916": "/wp-content/uploads/2026/05/IMG_6807.jpeg",
+    "1919": "/wp-content/uploads/2026/05/IMG_3928.jpeg",
+    "1921": "/wp-content/uploads/2026/05/IMG_6808.jpeg",
+    "1924": "/wp-content/uploads/2026/05/IMG_3924.jpeg",
+    "1926": "/wp-content/uploads/2026/05/IMG_0021-scaled.jpeg",
+    "1927": "/wp-content/uploads/2026/05/IMG_6810.jpeg",
+    "1932": "/wp-content/uploads/2026/05/IMG_3925.jpeg",
+    "1933": "/wp-content/uploads/2026/05/IMG_0146-scaled.jpeg",
+    "1936": "/wp-content/uploads/2026/05/IMG_0061-1-scaled.jpeg",
+    "1937": "/wp-content/uploads/2026/05/IMG_0078-scaled.jpeg"
+  }
+}
