@@ -1,0 +1,94 @@
+{
+  "operation": "publish_english_travel_23",
+  "targets": [
+    {
+      "jaid": 4045,
+      "ja": "https://tsurikue.com/sakaiminato-seafood-market/",
+      "jaslug": "sakaiminato-seafood-market",
+      "jasrc": "9a95bef9bbf564da5eb480a924a8dc24b686cac8869d759463d5cdd5b77edc45",
+      "path": "sakaiminato-seafood-market",
+      "slug": "sakaiminato-seafood-market-english",
+      "title": "Sakaiminato Seafood Market: We Bought 12 Red Snow Crabs for ¥2,000",
+      "url": "https://tsurikue.com/en/sakaiminato-seafood-market/",
+      "media": 4043,
+      "bodyhash": "3817feb94085cb17538384b5a1e8b6c7e1e0bb33bbf23e4a79f6d07340f9fcf1",
+      "photos": [
+        4043,
+        4044,
+        4039,
+        4040,
+        4042,
+        4038,
+        4041
+      ],
+      "videos": [],
+      "car": false,
+      "id": 5125,
+      "samples": [
+        "One octopus head",
+        "We went for sushi"
+      ]
+    },
+    {
+      "jaid": 3521,
+      "ja": "https://tsurikue.com/beppu-benten-ike/",
+      "jaslug": "beppu-benten-ike",
+      "jasrc": "e4f4113cd2736edb09aa40624abb6ade15c109fafe131da46c16b5e1f6975159",
+      "path": "beppu-benten-pond",
+      "slug": "beppu-benten-pond-english",
+      "title": "Beppu Benten Pond in Yamaguchi: Is the Water Really That Blue?",
+      "url": "https://tsurikue.com/en/beppu-benten-pond/",
+      "media": 3526,
+      "bodyhash": "377802c072ea4e4f4a367c8e58024687286c3eed5dbe7748739798e31348ad89",
+      "photos": [
+        1734,
+        3517,
+        3518,
+        3519
+      ],
+      "videos": [
+        3531,
+        3533
+      ],
+      "car": true,
+      "id": 5123,
+      "samples": [
+        "Curiosity? Plenty",
+        "How did you get on with the crab"
+      ]
+    },
+    {
+      "jaid": 2635,
+      "ja": "https://tsurikue.com/hiroshima-oita-1night-2days-drive/",
+      "jaslug": "hiroshima-oita-1night-2days-drive",
+      "jasrc": "bf4502e3f07c0841a1680d1ad3906befbffba82880c8c403eb3b13ef46394a02",
+      "path": "hiroshima-to-beppu-road-trip",
+      "slug": "hiroshima-to-beppu-road-trip-english",
+      "title": "Hiroshima to Beppu by Car: Two Days, One Night and Far Too Many Detours",
+      "url": "https://tsurikue.com/en/hiroshima-to-beppu-road-trip/",
+      "media": 1307,
+      "bodyhash": "aef3b2ab7f159de3fb458acbaaff630640b239e64c098ef463137e188b844d55",
+      "photos": [
+        1261,
+        1298,
+        1148,
+        1311,
+        1303,
+        1193,
+        1160,
+        1166,
+        1190,
+        1307,
+        1305,
+        1310
+      ],
+      "videos": [],
+      "car": true,
+      "id": 5124,
+      "samples": [
+        "Somewhere in the middle, I promise",
+        "We really did go to Oita. Honest"
+      ]
+    }
+  ]
+}
