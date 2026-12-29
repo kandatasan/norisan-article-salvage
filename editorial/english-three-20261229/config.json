@@ -1,0 +1,64 @@
+{
+  "operation": "publish_english_three_20261229",
+  "targets": [
+    {
+      "id": 4568,
+      "slug": "can-i-drive-in-japan",
+      "title": "Can I Drive in Japan? Check Your Licence, IDP & Required Documents",
+      "media": 0,
+      "url": "https://tsurikue.com/can-i-drive-in-japan/",
+      "ja": "",
+      "before": "cb946ba6e186f1b2b268e83988ac5057432e6f6acff656002297d4ba170954c4",
+      "after": "1e3ad85ee88170a4a564f4603e1bea45faddef8ceb3c28adfb22ba803c173e3b",
+      "sample": "Will my permit last until the end of the trip",
+      "images": []
+    },
+    {
+      "id": 4433,
+      "slug": "sakaiminato-mizuki-road-english",
+      "title": "Mizuki Shigeru Road Guide: Kitaro Trains, Yokai Statues & a Spooky Warehouse",
+      "media": 4143,
+      "url": "https://tsurikue.com/en/sakaiminato-mizuki-road/",
+      "ja": "https://tsurikue.com/sakaiminato-station-sightseeing/",
+      "before": "ff84d77abdf60f5580e7ce9d39454dfc9aedf07d438103fe79870a8993cf5ee2",
+      "after": "30f728b4312f1594e8689c2cda0bb16fc2139dd9027444918432ee190c689983",
+      "sample": "Next on the list? Monsters",
+      "images": [
+        4143,
+        4144,
+        4145,
+        4146,
+        4147,
+        4148,
+        4149,
+        4150,
+        4151,
+        4152,
+        4153,
+        4154,
+        4155,
+        4156
+      ]
+    },
+    {
+      "id": 4434,
+      "slug": "tamatsukuri-onsen-footbath-english",
+      "title": "Tamatsukuri Onsen Free Footbaths: A Very Hot Soak & Take-Home Spring Water",
+      "media": 3496,
+      "url": "https://tsurikue.com/en/tamatsukuri-onsen-footbath/",
+      "ja": "https://tsurikue.com/tamatsukuri-onsen-footbath/",
+      "before": "799a54142d514ef44b7b74dd9d376aba5a3e8d4d22aef57a53e04155fbd820a5",
+      "after": "d7a1b0c124cc79019ef22bfd4fc447908cecd01aa215318cf019eb11ae802e5d",
+      "sample": "She had the easier job",
+      "images": [
+        3496,
+        3484,
+        3479,
+        3471,
+        3476,
+        3477,
+        3478
+      ]
+    }
+  ]
+}
