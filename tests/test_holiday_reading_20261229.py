@@ -44,6 +44,19 @@ class TestReading(unittest.TestCase):
     def test_package(self):
         path=mod.ROOT/"config.json"
         self.assertEqual(len(mod.read_plan(path,json.loads(path.read_text()))),150)
+    def test_exact_proof(self):
+        path = mod.PROOF/"config.json"
+        cfg = json.loads(path.read_text())
+        self.assertEqual(len(mod.read_proof(path,cfg)),26)
+        with self.assertRaises(ValueError):
+            mod.read_proof(path,dict(cfg,changes=[]))
+    def test_spacing_witness(self):
+        s = "<p>The penguins came over.</p>"
+        a = s+"<p></p>"
+        c = dict(edits=[[len(s),len(a),""]],before=mod.sha(a),after=mod.sha(s),sample="thepenguins")
+        with self.assertRaises(ValueError):
+            mod.build(a,c)
+        self.assertEqual(mod.build(a,c,proof=True),s)
     def test_idempotent(self):
         self.try_run()
         self.try_run()
