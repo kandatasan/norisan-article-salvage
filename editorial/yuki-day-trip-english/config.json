@@ -1,0 +1,25 @@
+{
+  "operation": "create",
+  "slug": "yuki-day-trip-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "A Family Day Trip from Hiroshima to Yuki for Gelato, River Crabs and Fishing",
+  "salvage_marker": "<!-- tsurikue-source:yuki-town-drive; source-id=2011; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:yuki-day-trip-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 2023,
+  "expected_media": {
+    "2012": "/wp-content/uploads/2026/06/IMG_0062.jpeg",
+    "2013": "/wp-content/uploads/2026/06/IMG_0078.jpeg",
+    "2014": "/wp-content/uploads/2026/06/IMG_0074.jpeg",
+    "2015": "/wp-content/uploads/2026/06/IMG_0067.jpeg",
+    "2017": "/wp-content/uploads/2026/06/IMG_0579.jpeg",
+    "2018": "/wp-content/uploads/2026/06/video-output-4331CD1E-DFA2-40D8-902E-692231AFD1DA.mov",
+    "2019": "/wp-content/uploads/2026/06/IMG_0095.jpeg",
+    "2020": "/wp-content/uploads/2026/06/66954A2E-99D4-4AD9-AE9F-909017539CB0.jpg",
+    "2021": "/wp-content/uploads/2026/06/IMG_0771.jpeg",
+    "2023": "/wp-content/uploads/2026/06/IMG_0581.jpeg"
+  }
+}
