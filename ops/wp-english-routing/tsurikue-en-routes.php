@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Tsurikue English pilot routes
- * Description: Narrow bilingual routing for nineteen approved travel article pairs.
- * Version: 0.7.0
+ * Description: Narrow bilingual routing for twenty-two approved travel article pairs.
+ * Version: 0.8.0
  *
  * MU plugin: do not translate, edit or republish Japanese content.
  * The routes only become public when the corresponding English posts are published.
@@ -34,6 +34,9 @@ function tsurikue_en_pairs() {
         array('ja_id' => 3633, 'en_id' => 4432, 'en_path' => 'karato-market', 'en_slug' => 'karato-market-english'),
         array('ja_id' => 4138, 'en_id' => 4433, 'en_path' => 'sakaiminato-mizuki-road', 'en_slug' => 'sakaiminato-mizuki-road-english'),
         array('ja_id' => 3483, 'en_id' => 4434, 'en_path' => 'tamatsukuri-onsen-footbath', 'en_slug' => 'tamatsukuri-onsen-footbath-english'),
+        array('ja_id' => 4045, 'en_id' => 5125, 'en_path' => 'sakaiminato-seafood-market', 'en_slug' => 'sakaiminato-seafood-market-english'),
+        array('ja_id' => 3521, 'en_id' => 5123, 'en_path' => 'beppu-benten-pond', 'en_slug' => 'beppu-benten-pond-english'),
+        array('ja_id' => 2635, 'en_id' => 5124, 'en_path' => 'hiroshima-to-beppu-road-trip', 'en_slug' => 'hiroshima-to-beppu-road-trip-english'),
     );
 }
 

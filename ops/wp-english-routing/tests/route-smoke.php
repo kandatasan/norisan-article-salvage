@@ -42,10 +42,16 @@ $expected = array(
     4432 => array('ja' => 3633, 'path' => 'karato-market', 'slug' => 'karato-market-english'),
     4433 => array('ja' => 4138, 'path' => 'sakaiminato-mizuki-road', 'slug' => 'sakaiminato-mizuki-road-english'),
     4434 => array('ja' => 3483, 'path' => 'tamatsukuri-onsen-footbath', 'slug' => 'tamatsukuri-onsen-footbath-english'),
+    5125 => array('ja' => 4045, 'path' => 'sakaiminato-seafood-market', 'slug' => 'sakaiminato-seafood-market-english'),
+    5123 => array('ja' => 3521, 'path' => 'beppu-benten-pond', 'slug' => 'beppu-benten-pond-english'),
+    5124 => array('ja' => 2635, 'path' => 'hiroshima-to-beppu-road-trip', 'slug' => 'hiroshima-to-beppu-road-trip-english'),
 );
-assert_same(19, count(tsurikue_en_pairs()), 'number of English pairs');
+assert_same(22, count(tsurikue_en_pairs()), 'number of English pairs');
 tsurikue_en_add_rewrites();
+assert_same(22, count($GLOBALS['rewrites']), 'unique rewrite for each English page');
 foreach (tsurikue_en_pairs() as $pair) {
+    assert_same($pair, tsurikue_en_pair_for_post($pair['ja_id']), 'Japanese reverse lookup');
+    assert_same($pair, tsurikue_en_pair_for_post($pair['en_id']), 'English reverse lookup');
     $entry = $expected[$pair['en_id']] ?? null;
     if (!$entry) { throw new Exception('unexpected English post: ' . $pair['en_id']); }
     assert_same($entry['ja'], $pair['ja_id'], 'original post ID');
@@ -71,4 +77,4 @@ foreach (tsurikue_en_pairs() as $pair) {
 assert_same('old', tsurikue_en_post_link('old', new WP_Post(999)), 'unrelated post untouched');
 assert_same('https://tsurikue.com/tottori-drive/', tsurikue_en_post_link('https://tsurikue.com/tottori-drive/', new WP_Post(2658)), 'Japanese path untouched');
 assert_same('https://tsurikue.com/unrelated/', tsurikue_en_redirect_canonical('https://tsurikue.com/unrelated/', 'https://tsurikue.com/unrelated/'), 'unrelated canonical untouched');
-echo "English nineteen-route tests OK\n";
+echo "English twenty-two-route tests OK\n";
