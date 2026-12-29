@@ -1293,6 +1293,9 @@ def apply(config_path: Path):
     if not user or not password: raise SystemExit("BLOCKED_MISSING_SECRETS")
     auth = auth_header(user, password)
     raw_cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    if raw_cfg.get("operation") == "publish_english_travel_26":
+        from publish_english_travel_26 import apply as publish_english_travel
+        return publish_english_travel(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
     if raw_cfg.get("operation") == "publish_english_travel_23":
         from publish_english_travel_23 import apply as publish_english_travel
         return publish_english_travel(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
