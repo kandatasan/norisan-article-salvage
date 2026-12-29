@@ -1,4 +1,4 @@
-name: Deploy three new English travel routes safely (batch10)
+name: Deploy three new English travel routes safely (batch11)
 on:
   pull_request:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: PHP lint and 25-pair regression
+      - name: PHP lint and 28-pair regression
         shell: bash
         run: |
           set -euo pipefail
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: SSH host key and immutable twenty-two-route reference
+      - name: SSH host key and immutable twenty-five-route reference
         shell: bash
         run: |
           set -euo pipefail
@@ -45,15 +45,15 @@ jobs:
           printf '%s\n' "$XSERVER_SSH_PRIVATE_KEY" > "$HOME/.ssh/xserver_deploy_key"
           chmod 600 "$HOME/.ssh/xserver_deploy_key"
           bash river-fish/xserver-git/verify_host_key.sh
-          git show 3c5b139050129f0edfdcdb61ded405330a1d9ed2:ops/wp-english-routing/tsurikue-en-routes.php > /tmp/tsurikue-en-22-baseline.php
-          php -l /tmp/tsurikue-en-22-baseline.php
+          git show 668dd5d04d5e7669a9017aab711c946e20e14887:ops/wp-english-routing/tsurikue-en-routes.php > /tmp/tsurikue-en-25-baseline.php
+          php -l /tmp/tsurikue-en-25-baseline.php
       - name: Stage scoped MU plugin and reference outside public_html
         shell: bash
         run: |
           set -euo pipefail
-          ssh -p 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" "$XSERVER_SSH_USER@$XSERVER_SSH_HOST" 'mkdir -p "$HOME/.tsurikue-en-batch10-stage-20261229"'
-          scp -P 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" /tmp/tsurikue-en-22-baseline.php "$XSERVER_SSH_USER@$XSERVER_SSH_HOST:.tsurikue-en-batch10-stage-20261229/baseline.php"
-          scp -P 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" ops/wp-english-routing/tsurikue-en-routes.php "$XSERVER_SSH_USER@$XSERVER_SSH_HOST:.tsurikue-en-batch10-stage-20261229/"
+          ssh -p 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" "$XSERVER_SSH_USER@$XSERVER_SSH_HOST" 'mkdir -p "$HOME/.tsurikue-en-batch11-stage-20261230"'
+          scp -P 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" /tmp/tsurikue-en-25-baseline.php "$XSERVER_SSH_USER@$XSERVER_SSH_HOST:.tsurikue-en-batch11-stage-20261230/baseline.php"
+          scp -P 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" ops/wp-english-routing/tsurikue-en-routes.php "$XSERVER_SSH_USER@$XSERVER_SSH_HOST:.tsurikue-en-batch11-stage-20261230/"
       - name: Exact WP preflight, guarded publish of route rules only, and live smoke test
         shell: bash
         run: |
@@ -61,14 +61,14 @@ jobs:
           ssh -p 10022 -i "$HOME/.ssh/xserver_deploy_key" -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" "$XSERVER_SSH_USER@$XSERVER_SSH_HOST" 'bash -se' <<'SH'
           set -euo pipefail
           root="$HOME/tsurikue.com/public_html"
-          stage="$HOME/.tsurikue-en-batch10-stage-20261229"
+          stage="$HOME/.tsurikue-en-batch11-stage-20261230"
           target="$root/wp-content/mu-plugins/tsurikue-en-routes.php"
-          backup="$HOME/.tsurikue-en-batch10-before-20261229.php"
+          backup="$HOME/.tsurikue-en-batch11-before-20261230.php"
           changed=0
           rollback() {
             code=$?
             if (( code != 0 && changed == 1 )); then
-              echo 'EN_BATCH10_ROLLBACK_ATTEMPTED=yes'
+              echo 'EN_BATCH11_ROLLBACK_ATTEMPTED=yes'
               install -m 0644 "$backup" "$target" || true
               (cd "$root" && wp rewrite flush --quiet) || true
             fi
@@ -79,23 +79,23 @@ jobs:
           test -f "$target" && test ! -L "$target" && test -s "$target"
           test -f "$stage/baseline.php" && test -f "$stage/tsurikue-en-routes.php"
           php -l "$stage/tsurikue-en-routes.php"
-          cmp -s "$target" "$stage/baseline.php" || { echo 'ERROR: live 22-route plugin changed unexpectedly'; exit 12; }
+          cmp -s "$target" "$stage/baseline.php" || { echo 'ERROR: live 25-route plugin changed unexpectedly'; exit 12; }
           test ! -e "$backup" || { echo 'ERROR: previous backup exists, refusing replay'; exit 13; }
           cd "$root"
           test "$(wp option get permalink_structure)" = '/%postname%/'
           wp eval '
-            if(!function_exists("tsurikue_en_pairs")||count(tsurikue_en_pairs())!==22){throw new RuntimeException("22-pair baseline missing");}
+            if(!function_exists("tsurikue_en_pairs")||count(tsurikue_en_pairs())!==25){throw new RuntimeException("25-pair baseline missing");}
             $cat=get_category_by_slug("english-travel");
             if(!($cat instanceof WP_Term)||(int)$cat->term_id!==49){throw new RuntimeException("English Travel category mismatch");}
-            $sources=array(2927=>"dqisland",2456=>"kulabotaisyoukan",2657=>"totoya-iiyo");
-            $source_hashes=array(2927=>"e9bb5e8a3ee66fd7324e9ded5f4bc08352bc99b50cf9dd3eb6aaf3bb8302ba4d",2456=>"f5c32a962f65ff3b97691edc04da4847b7ca43a7cc8c6b165de325ef46f1ef7c",2657=>"f26965d680710775f463252be557ade1a3d3d878898dd2b7298dca52847de0ff");
+            $sources=array(2011=>"yuki-town-drive",1911=>"hiroshima-bokujyou",4162=>"hiroshima-koizu-sakaiminato-day-trip");
+            $source_hashes=array(2011=>"9e5ed32378221c6bfb1e9e9544ddf88e5012fa8ea38526f2c356ceeb9f6e65e3",1911=>"6afb320eea6919890c0c1e02cb6ad49baec92e0a5c721788b57b564415172aa3",4162=>"fd71e7b7daf9401310c99adb2f00c4d7120737d704711951165c168db58eb2b0");
             foreach($sources as $id=>$slug){
               $p=get_post($id);if(!$p||$p->post_status!=="publish"||$p->post_name!==$slug||hash("sha256",$p->post_content)!==$source_hashes[$id]){throw new RuntimeException("Japanese source drift ".$id);}
             }
             $drafts=array(
-              5129=>array("dragon-quest-island-english",1457,"86530fcc15ac49ffbaaaea4c2e9bd092a22a4ae4378bbaeab5c3bdb548b010a2"),
-              5131=>array("kulabo-taishokan-english",2461,"f08f9de1a13e898b63e4ca7cbf2fa6914cf33a7f8425ff169ae1ae71572f176c"),
-              5130=>array("hamamura-onsen-totoya-english",1944,"1dfadf28d01f8e64a83631a19f436e16bfc4546a8ccbbe396f8871c7ba3fcd27")
+              5137=>array("yuki-day-trip-english",2023,"8251a3f8c558d8baa19574b705cb346866e2c160d9c5c4480eb1aa556b8b5472"),
+              5135=>array("hiroshima-farm-gelato-english",1912,"0afbc6ba60ae69a33f0b2fcce3a7f5d6e2bea36d19d99527e01964b4a88828b3"),
+              5136=>array("sakaiminato-day-trip-english",4168,"6ce2ef61b039f2dc2ee6e4165ba4e4578f87cbb3aad37cdcda2fe96f985ec864")
             );
             foreach($drafts as $id=>$values){
               $p=get_post($id);
@@ -103,7 +103,7 @@ jobs:
                 throw new RuntimeException("new English draft changed ".$id);
               }
             }
-            foreach(array(4375,4380,4391,4392,4393,4402,4403,4408,4409,4410,4417,4418,4424,4425,4426,4427,4432,4433,4434,4568,5125,5123,5124) as $id){
+            foreach(array(4375,4380,4391,4392,4393,4402,4403,4408,4409,4410,4417,4418,4424,4425,4426,4427,4432,4433,4434,4568,5125,5123,5124,5129,5131,5130) as $id){
               if(get_post_status($id)!=="publish"||wp_get_post_categories($id)!==array(49)){throw new RuntimeException("old published English changed ".$id);}
             }
             foreach(array(4417=>"sera-day-trip-english",4418=>"sera-kogen-farm-english") as $id=>$slug){
@@ -111,7 +111,7 @@ jobs:
               if(!$p||$p->post_name!==$slug||!in_array($p->post_status,array("draft","publish","future"),true)||wp_get_post_categories($id)!==array(49)){
                 throw new RuntimeException("existing Sera English identity/category/status mismatch ".$id);
               }
-              echo "EN_BATCH10_EXISTING_SERA_STATUS_".$id."=".$p->post_status.PHP_EOL;
+              echo "EN_BATCH11_EXISTING_SERA_STATUS_".$id."=".$p->post_status.PHP_EOL;
             }
             foreach(tsurikue_en_pairs() as $pair){
               $ja=get_post($pair["ja_id"]);$en=get_post($pair["en_id"]);
@@ -122,25 +122,25 @@ jobs:
             if(!function_exists("tsurikue_en_driving_decorate") || !shortcode_exists("tsurikue_can_drive_japan")){
               throw new RuntimeException("driving tools missing");
             }
-            echo "EN_BATCH10_PREFLIGHT_OK=yes\n";
+            echo "EN_BATCH11_PREFLIGHT_OK=yes\n";
           '
           before_posts=$(wp eval 'echo (int)wp_count_posts("post")->publish;')
           before_pages=$(wp eval 'echo (int)wp_count_posts("page")->publish;')
           sera_status_before=$(wp eval 'echo wp_json_encode(array(4417=>get_post_status(4417),4418=>get_post_status(4418)));')
-          existing_22_before=$(wp eval '$x=array();foreach(tsurikue_en_pairs() as $pair){$x[$pair["en_id"]]=get_post_status($pair["en_id"]);}ksort($x);echo wp_json_encode($x);')
+          existing_25_before=$(wp eval '$x=array();foreach(tsurikue_en_pairs() as $pair){$x[$pair["en_id"]]=get_post_status($pair["en_id"]);}ksort($x);echo wp_json_encode($x);')
           install -m 0600 "$target" "$backup"
           test -s "$backup"
-          temp="$target.batch10.$$.new"
+          temp="$target.batch11.$$.new"
           install -m 0644 "$stage/tsurikue-en-routes.php" "$temp"
           mv -f "$temp" "$target"
           changed=1
           wp rewrite flush --quiet
           wp eval '
-            if(!function_exists("tsurikue_en_pairs")||count(tsurikue_en_pairs())!==25){throw new RuntimeException("25-route plugin missing");}
+            if(!function_exists("tsurikue_en_pairs")||count(tsurikue_en_pairs())!==28){throw new RuntimeException("28-route plugin missing");}
             $map=array(
-              5129=>array(2927,"dragon-quest-island","dragon-quest-island-english"),
-              5131=>array(2456,"kulabo-taishokan","kulabo-taishokan-english"),
-              5130=>array(2657,"hamamura-onsen-totoya","hamamura-onsen-totoya-english")
+              5137=>array(2011,"yuki-day-trip","yuki-day-trip-english"),
+              5135=>array(1911,"hiroshima-farm-gelato","hiroshima-farm-gelato-english"),
+              5136=>array(4162,"sakaiminato-day-trip","sakaiminato-day-trip-english")
             );
             $rules=get_option("rewrite_rules");
             if(!is_array($rules)){throw new RuntimeException("rewrite rules missing");}
@@ -154,10 +154,10 @@ jobs:
               if(($rules[$regex]??null)!=="index.php?post_type=post&name=".$entry[2]){throw new RuntimeException("rewrite missing ".$entry[1]);}
               if(wp_parse_url(get_permalink($ja->ID),PHP_URL_PATH)!=="/".$ja->post_name."/"){throw new RuntimeException("Japanese permalink drift ".$id);}
             }
-            foreach(array(4375,4380,4391,4392,4393,4402,4403,4408,4409,4410,4417,4418,4424,4425,4426,4427,4432,4433,4434,4568,5125,5123,5124) as $id){
+            foreach(array(4375,4380,4391,4392,4393,4402,4403,4408,4409,4410,4417,4418,4424,4425,4426,4427,4432,4433,4434,4568,5125,5123,5124,5129,5131,5130) as $id){
               if(get_post_status($id)!=="publish"||wp_get_post_categories($id)!==array(49)){throw new RuntimeException("old English published post drift ".$id);}
             }
-            foreach(array(5129,5131,5130) as $id){
+            foreach(array(5137,5135,5136) as $id){
               if(get_post_status($id)!=="draft"||wp_get_post_categories($id)!==array(49)){throw new RuntimeException("new English draft became public ".$id);}
             }
             foreach(array(4417=>"sera-day-trip-english",4418=>"sera-kogen-farm-english") as $id=>$slug){
@@ -168,22 +168,22 @@ jobs:
             }
             foreach($map as $id=>$entry){
               if(tsurikue_en_pair_is_live(tsurikue_en_pair_for_post($id))){throw new RuntimeException("draft exposed to switch");}
-              $expected=$entry[0]===2456?1:0;
+              $expected=1;
               $body=tsurikue_en_driving_decorate(get_post($id)->post_content);
               if(substr_count($body,"tsurikue-en-rental-button")!==$expected||substr_count($body,"tsurikue-en-driving-note")!==$expected){throw new RuntimeException("unexpected CTA ".$id);}
             }
-            echo "EN_BATCH10_25_PAIRS_VERIFIED=yes\n";
+            echo "EN_BATCH11_28_PAIRS_VERIFIED=yes\n";
           '
           test "$before_posts" = "$(wp eval 'echo (int)wp_count_posts("post")->publish;')" || exit 16
           test "$before_pages" = "$(wp eval 'echo (int)wp_count_posts("page")->publish;')" || exit 16
           test "$sera_status_before" = "$(wp eval 'echo wp_json_encode(array(4417=>get_post_status(4417),4418=>get_post_status(4418)));')" || { echo 'ERROR: existing Sera post status changed during deployment'; exit 20; }
-          existing_22_after=$(wp eval '$x=array();foreach(tsurikue_en_pairs() as $pair){if(in_array($pair["en_id"],array(5129,5131,5130),true))continue;$x[$pair["en_id"]]=get_post_status($pair["en_id"]);}ksort($x);echo wp_json_encode($x);')
-          test "$existing_22_before" = "$existing_22_after" || { echo 'ERROR: existing English status changed during deployment'; exit 21; }
+          existing_25_after=$(wp eval '$x=array();foreach(tsurikue_en_pairs() as $pair){if(in_array($pair["en_id"],array(5137,5135,5136),true))continue;$x[$pair["en_id"]]=get_post_status($pair["en_id"]);}ksort($x);echo wp_json_encode($x);')
+          test "$existing_25_before" = "$existing_25_after" || { echo 'ERROR: existing English status changed during deployment'; exit 21; }
           http_limited=0
-          for path in dragon-quest-island kulabo-taishokan hamamura-onsen-totoya; do
+          for path in yuki-day-trip hiroshima-farm-gelato sakaiminato-day-trip; do
             code=$(curl --max-time 25 --silent --show-error --location --output /dev/null --write-out '%{http_code}' "https://tsurikue.com/en/$path/")
             if [[ "$code" == 429 ]]; then
-              echo "EN_BATCH10_HTTP_RATE_LIMITED_DRAFT=$path (internal WordPress draft/rewrites verified)"
+              echo "EN_BATCH11_HTTP_RATE_LIMITED_DRAFT=$path (internal WordPress draft/rewrites verified)"
               http_limited=1
             elif [[ "$code" != 404 ]]; then
               echo "ERROR: private draft $path returned $code, expected 404"; exit 17
@@ -192,28 +192,28 @@ jobs:
           for path in orizuru-tower etajima-island; do
             code=$(curl --max-time 25 --silent --show-error --location --output /dev/null --write-out '%{http_code}' "https://tsurikue.com/en/$path/")
             if [[ "$code" == 429 ]]; then
-              echo "EN_BATCH10_HTTP_RATE_LIMITED_ENGLISH=$path"
+              echo "EN_BATCH11_HTTP_RATE_LIMITED_ENGLISH=$path"
               http_limited=1
             elif [[ "$code" != 200 ]]; then
               echo "ERROR: existing public English $path returned $code"; exit 18
             fi
           done
-          for path in dqisland kulabotaisyoukan totoya-iiyo; do
+          for path in yuki-town-drive hiroshima-bokujyou hiroshima-koizu-sakaiminato-day-trip; do
             code=$(curl --max-time 25 --silent --show-error --location --output /dev/null --write-out '%{http_code}' "https://tsurikue.com/$path/")
             if [[ "$code" == 429 ]]; then
-              echo "EN_BATCH10_HTTP_RATE_LIMITED_JAPANESE=$path"
+              echo "EN_BATCH11_HTTP_RATE_LIMITED_JAPANESE=$path"
               http_limited=1
             elif [[ "$code" != 200 ]]; then
               echo "ERROR: original Japanese $path returned $code"; exit 19
             fi
           done
           if (( http_limited )); then
-            echo 'EN_BATCH10_EXTERNAL_HTTP_CHECK_INCONCLUSIVE_WAF429=yes'
+            echo 'EN_BATCH11_EXTERNAL_HTTP_CHECK_INCONCLUSIVE_WAF429=yes'
           else
-            echo 'EN_BATCH10_EXTERNAL_HTTP_CHECK_CONFIRMED=yes'
+            echo 'EN_BATCH11_EXTERNAL_HTTP_CHECK_CONFIRMED=yes'
           fi
-          echo 'EN_BATCH10_DEPLOYED_AND_WP_INTERNAL_VERIFIED=yes'
-          echo 'EN_BATCH10_NEW_PUBLICATIONS=0'
-          echo 'EN_BATCH10_JAPANESE_POST_WRITES=0'
-          echo 'EN_BATCH10_EXISTING_ENGLISH_POST_WRITES=0'
+          echo 'EN_BATCH11_DEPLOYED_AND_WP_INTERNAL_VERIFIED=yes'
+          echo 'EN_BATCH11_NEW_PUBLICATIONS=0'
+          echo 'EN_BATCH11_JAPANESE_POST_WRITES=0'
+          echo 'EN_BATCH11_EXISTING_ENGLISH_POST_WRITES=0'
           SH
