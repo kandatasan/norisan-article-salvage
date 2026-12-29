@@ -1,0 +1,97 @@
+{
+  "operation": "publish_english_travel_26",
+  "targets": [
+    {
+      "jaid": 2927,
+      "japic": 1457,
+      "ja": "https://tsurikue.com/dqisland/",
+      "jaslug": "dqisland",
+      "jasrc": "e9bb5e8a3ee66fd7324e9ded5f4bc08352bc99b50cf9dd3eb6aaf3bb8302ba4d",
+      "path": "dragon-quest-island",
+      "slug": "dragon-quest-island-english",
+      "title": "Is Dragon Quest Island Worth It for Adults? Our Party of Four on Awaji Island",
+      "url": "https://tsurikue.com/en/dragon-quest-island/",
+      "media": 1457,
+      "bodyhash": "86530fcc15ac49ffbaaaea4c2e9bd092a22a4ae4378bbaeab5c3bdb548b010a2",
+      "photos": [
+        1457,
+        1464,
+        1466,
+        1447,
+        1514,
+        1469,
+        1479,
+        1480,
+        1518,
+        1470,
+        1478,
+        1474,
+        1510,
+        2928,
+        1511
+      ],
+      "videos": [],
+      "car": false,
+      "id": 5129,
+      "samples": [
+        "far too many photos of a Killing Machine",
+        "Apparently the adventure isn’t quite over"
+      ]
+    },
+    {
+      "jaid": 2456,
+      "japic": 2461,
+      "ja": "https://tsurikue.com/kulabotaisyoukan/",
+      "jaslug": "kulabotaisyoukan",
+      "jasrc": "f5c32a962f65ff3b97691edc04da4847b7ca43a7cc8c6b165de325ef46f1ef7c",
+      "path": "kulabo-taishokan",
+      "slug": "kulabo-taishokan-english",
+      "title": "KULABO Taishokan Review: One Night in Nagato, Yamaguchi",
+      "url": "https://tsurikue.com/en/kulabo-taishokan/",
+      "media": 2461,
+      "bodyhash": "f08f9de1a13e898b63e4ca7cbf2fa6914cf33a7f8425ff169ae1ae71572f176c",
+      "photos": [
+        2458,
+        2463,
+        2464,
+        2466,
+        2468,
+        2469,
+        2471,
+        2472,
+        2473,
+        2474
+      ],
+      "videos": [],
+      "car": true,
+      "id": 5131,
+      "samples": [
+        "One small flaw in this brilliant plan",
+        "I want that seseri nanban"
+      ]
+    },
+    {
+      "jaid": 2657,
+      "japic": 0,
+      "ja": "https://tsurikue.com/totoya-iiyo/",
+      "jaslug": "totoya-iiyo",
+      "jasrc": "f26965d680710775f463252be557ade1a3d3d878898dd2b7298dca52847de0ff",
+      "path": "hamamura-onsen-totoya",
+      "slug": "hamamura-onsen-totoya-english",
+      "title": "Hamamura Onsen Totoya Review: The Crab at the Next Table",
+      "url": "https://tsurikue.com/en/hamamura-onsen-totoya/",
+      "media": 1944,
+      "bodyhash": "1dfadf28d01f8e64a83631a19f436e16bfc4546a8ccbbe396f8871c7ba3fcd27",
+      "photos": [
+        1944
+      ],
+      "videos": [],
+      "car": false,
+      "id": 5130,
+      "samples": [
+        "It was on the next table",
+        "And we hadn’t even made it to the dunes"
+      ]
+    }
+  ]
+}
