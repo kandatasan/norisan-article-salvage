@@ -48,10 +48,13 @@ $expected = array(
     5129 => array('ja' => 2927, 'path' => 'dragon-quest-island', 'slug' => 'dragon-quest-island-english'),
     5131 => array('ja' => 2456, 'path' => 'kulabo-taishokan', 'slug' => 'kulabo-taishokan-english'),
     5130 => array('ja' => 2657, 'path' => 'hamamura-onsen-totoya', 'slug' => 'hamamura-onsen-totoya-english'),
+    5137 => array('ja' => 2011, 'path' => 'yuki-day-trip', 'slug' => 'yuki-day-trip-english'),
+    5135 => array('ja' => 1911, 'path' => 'hiroshima-farm-gelato', 'slug' => 'hiroshima-farm-gelato-english'),
+    5136 => array('ja' => 4162, 'path' => 'sakaiminato-day-trip', 'slug' => 'sakaiminato-day-trip-english'),
 );
-assert_same(25, count(tsurikue_en_pairs()), 'number of English pairs');
+assert_same(28, count(tsurikue_en_pairs()), 'number of English pairs');
 tsurikue_en_add_rewrites();
-assert_same(25, count($GLOBALS['rewrites']), 'unique rewrite for each English page');
+assert_same(28, count($GLOBALS['rewrites']), 'unique rewrite for each English page');
 foreach (tsurikue_en_pairs() as $pair) {
     assert_same($pair, tsurikue_en_pair_for_post($pair['ja_id']), 'Japanese reverse lookup');
     assert_same($pair, tsurikue_en_pair_for_post($pair['en_id']), 'English reverse lookup');
@@ -80,4 +83,4 @@ foreach (tsurikue_en_pairs() as $pair) {
 assert_same('old', tsurikue_en_post_link('old', new WP_Post(999)), 'unrelated post untouched');
 assert_same('https://tsurikue.com/tottori-drive/', tsurikue_en_post_link('https://tsurikue.com/tottori-drive/', new WP_Post(2658)), 'Japanese path untouched');
 assert_same('https://tsurikue.com/unrelated/', tsurikue_en_redirect_canonical('https://tsurikue.com/unrelated/', 'https://tsurikue.com/unrelated/'), 'unrelated canonical untouched');
-echo "English twenty-five-route tests OK\n";
+echo "English twenty-eight-route tests OK\n";

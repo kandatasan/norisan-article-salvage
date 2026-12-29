@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Tsurikue English pilot routes
- * Description: Narrow bilingual routing for twenty-five approved travel article pairs.
- * Version: 0.9.0
+ * Description: Narrow bilingual routing for twenty-eight approved travel article pairs.
+ * Version: 0.10.0
  *
  * MU plugin: do not translate, edit or republish Japanese content.
  * The routes only become public when the corresponding English posts are published.
@@ -40,6 +40,9 @@ function tsurikue_en_pairs() {
         array('ja_id' => 2927, 'en_id' => 5129, 'en_path' => 'dragon-quest-island', 'en_slug' => 'dragon-quest-island-english'),
         array('ja_id' => 2456, 'en_id' => 5131, 'en_path' => 'kulabo-taishokan', 'en_slug' => 'kulabo-taishokan-english'),
         array('ja_id' => 2657, 'en_id' => 5130, 'en_path' => 'hamamura-onsen-totoya', 'en_slug' => 'hamamura-onsen-totoya-english'),
+        array('ja_id' => 2011, 'en_id' => 5137, 'en_path' => 'yuki-day-trip', 'en_slug' => 'yuki-day-trip-english'),
+        array('ja_id' => 1911, 'en_id' => 5135, 'en_path' => 'hiroshima-farm-gelato', 'en_slug' => 'hiroshima-farm-gelato-english'),
+        array('ja_id' => 4162, 'en_id' => 5136, 'en_path' => 'sakaiminato-day-trip', 'en_slug' => 'sakaiminato-day-trip-english'),
     );
 }
 
