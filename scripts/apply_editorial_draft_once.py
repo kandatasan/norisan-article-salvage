@@ -1293,6 +1293,9 @@ def apply(config_path: Path):
     if not user or not password: raise SystemExit("BLOCKED_MISSING_SECRETS")
     auth = auth_header(user, password)
     raw_cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    if raw_cfg.get("operation") == "holiday_reading_20261229":
+        from holiday_reading_20261229 import apply as apply_reading
+        return apply_reading(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
     if raw_cfg.get("operation") == "ctn_caption_align_20261214":
         from ctn_caption_align_20261214 import apply as apply_ctn_align
         return apply_ctn_align(config_path, raw_cfg, auth, (fetch_post_by_id, raw_field, public_counts, post_json, get_json, SITE_URL))
