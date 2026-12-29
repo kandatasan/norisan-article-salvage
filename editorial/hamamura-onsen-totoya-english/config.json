@@ -1,0 +1,16 @@
+{
+  "operation": "create",
+  "slug": "hamamura-onsen-totoya-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "Hamamura Onsen Totoya Review: The Crab at the Next Table",
+  "salvage_marker": "<!-- tsurikue-source:totoya-iiyo; source-id=2657; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:hamamura-onsen-totoya-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 1944,
+  "expected_media": {
+    "1944": "/wp-content/uploads/2026/05/IMG_6814.jpeg"
+  }
+}

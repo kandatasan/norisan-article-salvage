@@ -1,0 +1,26 @@
+{
+  "operation": "create",
+  "slug": "kulabo-taishokan-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "KULABO Taishokan Review: One Night in Nagato, Yamaguchi",
+  "salvage_marker": "<!-- tsurikue-source:kulabotaisyoukan; source-id=2456; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:kulabo-taishokan-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 2461,
+  "expected_media": {
+    "2458": "/wp-content/uploads/2026/07/IMG_1951.jpeg",
+    "2461": "/wp-content/uploads/2026/07/IMG_2156.jpeg",
+    "2463": "/wp-content/uploads/2026/07/IMG_1953.jpeg",
+    "2464": "/wp-content/uploads/2026/07/IMG_1956.jpeg",
+    "2466": "/wp-content/uploads/2026/07/IMG_1957.jpeg",
+    "2468": "/wp-content/uploads/2026/07/IMG_1960.jpeg",
+    "2469": "/wp-content/uploads/2026/07/IMG_1961.jpeg",
+    "2471": "/wp-content/uploads/2026/07/IMG_1963.jpeg",
+    "2472": "/wp-content/uploads/2026/07/IMG_1970.jpeg",
+    "2473": "/wp-content/uploads/2026/07/IMG_1976.jpeg",
+    "2474": "/wp-content/uploads/2026/07/IMG_1986.jpeg"
+  }
+}

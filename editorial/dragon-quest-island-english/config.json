@@ -1,0 +1,30 @@
+{
+  "operation": "create",
+  "slug": "dragon-quest-island-english",
+  "status": "draft",
+  "categories": [
+    49
+  ],
+  "title": "Is Dragon Quest Island Worth It for Adults? Our Party of Four on Awaji Island",
+  "salvage_marker": "<!-- tsurikue-source:dqisland; source-id=2927; language=en; firsthand=yes -->",
+  "editorial_marker": "<!-- tsurikue-editorial:dragon-quest-island-english:v1 -->",
+  "content_file": "content.html",
+  "featured_media": 1457,
+  "expected_media": {
+    "1447": "/wp-content/uploads/2026/05/img_3059.jpg",
+    "1457": "/wp-content/uploads/2026/05/img_3058.jpg",
+    "1464": "/wp-content/uploads/2026/05/img_3074.jpg",
+    "1466": "/wp-content/uploads/2026/05/img_3061.jpg",
+    "1469": "/wp-content/uploads/2026/05/img_3062.jpg",
+    "1470": "/wp-content/uploads/2026/05/img_3072.jpg",
+    "1474": "/wp-content/uploads/2026/05/img_3081.jpg",
+    "1478": "/wp-content/uploads/2026/05/img_3076.jpg",
+    "1479": "/wp-content/uploads/2026/05/img_3069.jpg",
+    "1480": "/wp-content/uploads/2026/05/img_3075.jpg",
+    "1510": "/wp-content/uploads/2026/05/img_3077.jpg",
+    "1511": "/wp-content/uploads/2026/05/img_3085.jpg",
+    "1514": "/wp-content/uploads/2026/05/img_3068.jpg",
+    "1518": "/wp-content/uploads/2026/05/img_3073.jpg",
+    "2928": "/wp-content/uploads/2026/08/IMG_3122.jpeg"
+  }
+}
