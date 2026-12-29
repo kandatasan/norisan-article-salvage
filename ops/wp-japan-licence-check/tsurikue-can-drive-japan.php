@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tsurikue Japan Driving Licence Checker
  * Description: Read-only English travel document checklist displayed only by [tsurikue_can_drive_japan].
- * Version: 1.2.0
+ * Version: 1.3.0
  *
  * Never decides legal eligibility. No personal data storage, cookies, or AJAX.
  */
@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) { exit; }
 
 function tsu_drive_checker_css() {
 return <<<'CSS'
-.tsu-drive{font-family:inherit;max-width:900px;margin:28px auto;color:#243941;line-height:1.65}
+.tsu-drive{font-family:inherit;overflow-wrap:anywhere;max-width:900px;margin:28px auto;color:#243941;line-height:1.65}
 .tsu-drive *{box-sizing:border-box}
 .tsu-drive a{color:#075d69;text-decoration:underline;text-underline-offset:2px}
 .tsu-drive .hero{background:linear-gradient(125deg,#143949,#186678);color:#fff;padding:27px 25px;border-radius:16px 16px 0 0}
@@ -43,7 +43,7 @@ return <<<'CSS'
 .tsu-drive .answer .tag{display:inline-block;margin:0 0 9px;border:1px solid #b9cfd1;background:#fff;border-radius:999px;padding:3px 9px;font-size:.76rem;font-weight:800}
 .tsu-drive .answer .compare{margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fff;border:1px solid #cbdcdb}
 .tsu-drive .compare a{display:inline-block;padding:9px 12px;border-radius:8px;background:#146d74;color:#fff;text-decoration:none;font-weight:800;min-height:44px}
-.tsu-drive .compare small{display:block;color:#50616b;font-size:.78rem;margin-top:8px}
+.tsu-drive .compare small{display:block;color:#50616b;font-size:.84rem;margin:8px 0 12px}
 .tsu-drive .sources{margin-top:25px;padding-top:17px;border-top:1px solid #dbe6e8;font-size:.9rem}
 .tsu-drive .sources p{margin:0 0 8px}
 .tsu-drive .source-links{display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -76,7 +76,7 @@ function decide(s) {
     return base;
   }
   if (s.valid === "no") {
-    return {tone:"stop",title:"Do not rely on expired documents",summary:"Your selected driving documents are not currently valid. Do not drive until you have a valid licence and all required documents.",steps:[
+    return {tone:"stop",title:"Do not rely on expired documents",summary:"You indicated that your documents are invalid or expired. Do not drive until you have a valid licence and all required documents.",steps:[
       "Renew or obtain a valid driving licence or permit as appropriate.",
       "Check your documents with the official authority and rental provider before travelling."
     ],compare:false};
@@ -96,7 +96,7 @@ function decide(s) {
     r={tone:"possible",title:"1949 Geneva Convention IDP: possible route",summary:"Japan recognises qualifying 1949 Geneva Convention International Driving Permits. Selecting this option does not prove your particular permit is accepted.",steps:[
       "Confirm that your IDP was issued by an authorised issuer of a contracting country/region and follows the prescribed 1949 Geneva format.",
       "Carry your valid original driving licence and original paper IDP; check permitted vehicle categories.",
-      "Check the IDP's issue/expiry dates and the period since your landing in Japan."
+      "Check both dates. A qualifying IDP lasts at most one year from issue. Your driving period in Japan can end sooner."
     ],compare:true};
   } else if (s.document === "vienna") {
     r={tone:"stop",title:"A 1968 Vienna Convention IDP is not accepted",summary:"Japan does not accept a 1968 Vienna Convention IDP by itself for driving. Do not rely on this permit.",steps:[
@@ -107,7 +107,7 @@ function decide(s) {
   } else if (s.document === "translation") {
     if (isSpecial(s.country)) {
       r={tone:"possible",title:"Japanese translation route: possible",summary:"Licences issued in Switzerland, Germany, France, Belgium, Monaco and Taiwan may qualify when carried with an authorised Japanese translation.",steps:[
-        "Carry your valid original licence and a Japanese translation made by an officially authorised body (not just any translator).",
+        "Carry your valid original licence and a paper Japanese translation from an authorised provider.",
         "Check the permitted vehicle class, validity and the time since entering Japan.",
         "Confirm the translation and required documents with the rental provider."
       ],compare:true};
@@ -135,6 +135,7 @@ function decide(s) {
       "Read the National Police Agency's rules below."
     ],compare:false};
   }
+  var proposedRoute = r.tone === "possible" ? r.title : "";
   if (s.valid === "unsure") {
     if (r.tone !== "stop") r.tone="check";
     r.compare=false;
@@ -142,10 +143,16 @@ function decide(s) {
   }
   // An issuing-country dropdown is not an authoritative IDP validity database.
   // Route unknown issuers and known problem cases to manual official verification.
-  if (s.document === "geneva" && ["cn","vn","id","fr","be","mc","de","ch","tw","jp","other"].indexOf(s.country) !== -1) {
+  if (s.document === "geneva" && s.country === "ae") {
     r.tone="check"; r.compare=false;
+    r.title="Check which permit the UAE issued";
+    r.summary="The UAE issues more than one IDP format. Confirm that your booklet matches the 1949 Geneva model before you drive.";
+    r.steps.push("Check the convention and the vehicle category on the paper permit with the issuing authority.");
+  } else if (s.document === "geneva" && ["cn","vn","id","fr","be","mc","de","ch","tw","jp","other"].indexOf(s.country) !== -1) {
+    r.tone="check"; r.compare=false;
+    if (isSpecial(s.country)) r.steps.push("For a licence from this region, check the separate route using the original licence and an authorised Japanese translation.");
     r.title="Check the actual IDP issuing authority";
-    r.summary="The 1949 IDP route is not confirmed for the selected issuing country or region. Some do not issue Japanese-recognised Geneva-format permits. Do not drive based on this result.";
+    r.summary="This checklist cannot confirm a qualifying 1949 permit for the issuer you chose. Do not drive on the strength of this result.";
     r.steps.push("Check your IDP's actual issuing authority and paper format against the National Police Agency guidance. A document sold online is not automatically recognised.");
   }
   if (s.country === "other") {
@@ -174,7 +181,7 @@ function decide(s) {
   if (s.reentry === "yes" && !isJapaneseLicence) {
     if (r.tone !== "stop") r.tone="check";
     r.compare=false;
-    r.steps.push("Important: for residents recorded in Japan's Basic Resident Register, leaving and re-entering within three months may NOT restart the one-year driving period. Ask the prefectural driver's licence centre.");
+    r.steps.push("Important: for residents recorded in Japan's Basic Resident Register, returning after less than three months abroad does not start a new one-year driving period. Ask the prefectural driver's licence centre.");
   } else if (s.reentry === "unsure" && !isJapaneseLicence) {
     if (r.tone !== "stop") r.tone="check";
     r.compare=false;
@@ -184,6 +191,11 @@ function decide(s) {
     r.steps.push("For international permits or eligible foreign licences, the driving period is generally no longer than one year from landing, or until the relevant document expires, whichever comes first. Re-entry exceptions apply.");
   }
   r.steps.push("Final confirmation must come from the official rules and the rental company; age, insurance, vehicle class and required identification may also matter.");
+  if (r.tone === "check" && r.title === proposedRoute) {
+    r.title="Check the missing details before driving";
+    r.summary="This route is unconfirmed. Check the items below with the licensing authority before you make plans.";
+  }
+  if (r.tone !== "possible") r.compare=false;
   return r;
 }
 
@@ -209,8 +221,10 @@ function render(host, r) {
   if(r.compare){
     var c=document.createElement("div");c.className="compare";
     var p=document.createElement("p");p.textContent="Planning a road trip beyond Hiroshima? After you confirm your legal driving eligibility, you can compare rental-car options.";c.appendChild(p);
+    var d=document.createElement("small");
+    d.textContent="A Small Note from Me 🚗 This is an affiliate link. If you book through it, I may earn a commission.";
+    c.appendChild(d);
     c.appendChild(link(affiliate,"Compare rental car options in Japan",true));
-    var d=document.createElement("small");d.textContent="Affiliate disclosure: This link may earn me a commission if you make an eligible booking. This tool does not guarantee you can legally drive or rent a car.";c.appendChild(d);
     box.appendChild(c);
   }
   box.classList.add("show");
@@ -222,6 +236,14 @@ function init(host){
   var form=host.querySelector("form");
   var country=form.querySelector("[name=issuer]");
   var custom=form.querySelector("[data-other]");
+  function clearAnswer(){
+    var box=host.querySelector("[data-answer]");
+    box.classList.remove("show");
+    box.textContent="";
+    delete box.dataset.tone;
+  }
+  form.addEventListener("change",clearAnswer);
+  form.addEventListener("reset",clearAnswer);
   function adjustOther(){custom.hidden=country.value!=="other";}
   country.addEventListener("change",adjustOther);adjustOther();
   form.addEventListener("submit",function(event){
@@ -233,11 +255,12 @@ function init(host){
     var s={country:country.value,document:selected?selected.value:"",valid:validity?validity.value:"",reentry:reentry?reentry.value:"",arrival:arrival?arrival.value:""};
     render(host,decide(s));
   });
+  form.querySelector("button").disabled=false;
 }
 window.tsurikueDriveDecide = decide; // Pure function exposed for regression tests.
-document.addEventListener("DOMContentLoaded",function(){
-  document.querySelectorAll("[data-tsurikue-drive-check]").forEach(init);
-});
+function boot(){document.querySelectorAll("[data-tsurikue-drive-check]").forEach(init);}
+if(!document.readyState || document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);
+else boot();
 })();
 JS;
 }
@@ -251,7 +274,8 @@ return <<<'HTML'
     <p>Check which driving documents you may need before planning a Japanese road trip. Takes about a minute.</p>
   </div>
   <div class="body">
-    <p class="note"><strong>Important:</strong> This is a first-step document checklist—not a legal decision or permission to drive. Rules can differ by issuer, licence type, validity and date of entry. No personal information is sent or saved.</p>
+    <p class="note"><strong>Important:</strong> This is a first-step document checklist—not a legal decision or permission to drive. Rules can differ by issuer, licence type, validity and date of entry. The checker processes your answers on this device.</p>
+    <noscript><p>Turn on JavaScript to use the checker, or follow the document guide below.</p></noscript>
     <form>
       <div class="field">
         <label for="tsu-issuer">1. Where was your driving licence issued?</label>
@@ -307,8 +331,8 @@ return <<<'HTML'
           <label class="choice"><input type="radio" name="validity" value="unsure"> Not sure</label>
         </fieldset>
         <fieldset>
-          <legend>4. Are you a registered Japan resident returning after three months or less abroad?</legend>
-          <span class="help">This refers to residents recorded in Japan's Basic Resident Register.</span>
+          <legend>4. Are you a registered resident returning after less than three months abroad?</legend>
+          <span class="help">This applies to residents recorded in Japan’s Basic Resident Register. Tourists who are not registered should choose No.</span>
           <label class="choice"><input type="radio" name="reentry" value="no" required> No</label>
           <label class="choice"><input type="radio" name="reentry" value="yes"> Yes</label>
           <label class="choice"><input type="radio" name="reentry" value="unsure"> Not sure</label>
@@ -316,14 +340,14 @@ return <<<'HTML'
       </div>
       <fieldset>
         <legend>5. When did you last enter Japan?</legend>
-        <span class="help">For a Japanese driving licence, choose "Not applicable". If you live in Japan, the short re-entry rule above still matters.</span>
+        <span class="help">With a Japanese licence, choose “Not applicable”. For foreign documents, check the entry rules above.</span>
         <label class="choice"><input type="radio" name="arrival" value="planning" required> I have not arrived yet (planning my trip)</label>
         <label class="choice"><input type="radio" name="arrival" value="underone"> Less than one year ago</label>
         <label class="choice"><input type="radio" name="arrival" value="yearplus"> One year ago or earlier</label>
         <label class="choice"><input type="radio" name="arrival" value="unsure"> I'm not sure</label>
         <label class="choice"><input type="radio" name="arrival" value="notapplicable"> Not applicable — I hold a Japanese driving licence</label>
       </fieldset>
-      <button type="submit">Check my documents</button>
+      <button type="submit" disabled>Check my documents</button>
     </form>
     <div class="answer" data-answer role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="sources">
@@ -333,7 +357,7 @@ return <<<'HTML'
         <a target="_blank" rel="noopener noreferrer" href="https://english.jaf.or.jp/driving-in-japan/drive-in-japan/switch-to-japanese-license">JAF · Foreign licences and translations</a>
         <a target="_blank" rel="noopener noreferrer" href="https://www.japan.travel/en/plan/getting-around/cars/">Japan National Tourism Organization · Driving preparation</a>
       </div>
-      <p class="privacy">Checked against publicly available guidance on November 13, 2026. This page does not independently verify permit issuers, rental eligibility or changes made after that date.</p>
+      <p class="privacy">Checked against publicly available guidance on December 29, 2026. This page does not independently verify permit issuers, rental eligibility or changes made after that date.</p>
     </div>
     <div class="destination">
       <h3>Why explore western Japan by car?</h3>
@@ -361,10 +385,10 @@ function tsu_drive_checker_assets() {
     if (!is_singular('post')) { return; }
     $post = get_queried_object();
     if (!($post instanceof WP_Post) || !has_shortcode($post->post_content, 'tsurikue_can_drive_japan')) { return; }
-    wp_register_style('tsurikue-drive-checker', false, array(), '1.2.0');
+    wp_register_style('tsurikue-drive-checker', false, array(), '1.3.0');
     wp_enqueue_style('tsurikue-drive-checker');
     wp_add_inline_style('tsurikue-drive-checker', tsu_drive_checker_css());
-    wp_register_script('tsurikue-drive-checker', false, array(), '1.2.0', true);
+    wp_register_script('tsurikue-drive-checker', false, array(), '1.3.0', true);
     wp_enqueue_script('tsurikue-drive-checker');
     wp_add_inline_script('tsurikue-drive-checker', tsu_drive_checker_js(), 'after');
 }

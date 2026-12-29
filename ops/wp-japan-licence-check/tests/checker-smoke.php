@@ -44,4 +44,7 @@ ensure(strpos($js,'s.arrival === "unsure"')!==false,'Unknown landing date valida
 ensure(isset($GLOBALS['hooks']['language_attributes']),'English document language hook missing');
 
 ensure(strpos($html,'Check my documents')!==false,'Submission action missing');
+ensure(strpos($html,'less than three months abroad')!==false,'Re-entry boundary');
+ensure(strpos($js,'clearAnswer')!==false, 'Stale answer risk');
+ensure(strpos($js,'This is an affiliate link.') < strpos($js,'c.appendChild(link(affiliate'), 'Disclosure order');
 echo "Japan licence checker PHP + markup smoke PASS\n";

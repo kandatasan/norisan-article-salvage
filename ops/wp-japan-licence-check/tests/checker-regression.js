@@ -55,4 +55,25 @@ assert.strictEqual(check('jp','original','yes','no','notapplicable').tone,'possi
 assert.strictEqual(check('jp','original','yes','yes','notapplicable').tone,'possible','Japanese licence does not trigger foreign-licence re-entry restriction');
 assert.strictEqual(check('jp','original','yes','no','yearplus').tone,'possible','Domestic licence does not expire because landing was over one year ago');
 assert.strictEqual(decide({country:'us',document:'geneva',valid:'yes',reentry:'no'}).tone,'check','Missing arrival is not approved');
-console.log('Japan licence checker JS decision regression PASS');
+assert.strictEqual(check('ae','geneva').tone,'check');
+assert.strictEqual(check('ae','geneva').compare,false);
+assert(check('fr','geneva').steps.join(' ').includes('authorised Japanese translation'));
+const issuers=Array.from(source.matchAll(/<option value="([a-z]+)">/g),m=>m[1]);
+let cases=0;
+for(const c of issuers)for(const d of ['original','geneva','vienna','translation','japan','unsure'])
+for(const v of ['yes','no','unsure'])for(const r of ['no','yes','unsure'])
+for(const a of ['underone','planning','yearplus','unsure','notapplicable']){
+  const x=check(c,d,v,r,a);
+  cases++;
+  if(x.compare){
+    assert.strictEqual(x.tone,'possible');
+    assert.strictEqual(v,'yes');
+    if(c!=='jp'){
+      assert.strictEqual(r,'no');
+      assert(['underone','planning'].includes(a));
+      assert(['translation','geneva'].includes(d));
+      if(d==='translation') assert(['fr','de','be','ch','mc','tw'].includes(c));
+    }else assert(['japan','original'].includes(d));
+  }
+}
+console.log('Japan licence checker JS decision regression PASS',cases);
