@@ -1293,6 +1293,9 @@ def apply(config_path: Path):
     if not user or not password: raise SystemExit("BLOCKED_MISSING_SECRETS")
     auth = auth_header(user, password)
     raw_cfg = json.loads(config_path.read_text(encoding="utf-8"))
+    if raw_cfg.get("operation") == "tackle_stays_20261229":
+        from tackle_stays_20261229 import apply as apply_tackle_stays
+        return apply_tackle_stays(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
     if raw_cfg.get("operation") == "trip_gear_20261229":
         from trip_gear_20261229 import apply as apply_trip_gear
         return apply_trip_gear(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
