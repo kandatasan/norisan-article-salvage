@@ -1320,6 +1320,9 @@ def apply(config_path: Path):
     if raw_cfg.get("operation") == "trip_gear_20261229":
         from trip_gear_20261229 import apply as apply_trip_gear
         return apply_trip_gear(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
+    if raw_cfg.get("operation") == "ctn_caption_20261231":
+        from ctn_caption_20261231 import apply as apply_ctn_caption
+        return apply_ctn_caption(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))
     if raw_cfg.get("operation") == "ctn_measurement_20261229":
         from ctn_measurement_20261229 import apply as apply_measurement
         return apply_measurement(config_path, raw_cfg, auth, (get_json, post_json, public_counts, SITE_URL))

@@ -1,0 +1,77 @@
+{
+  "operation": "ctn_caption_20261231",
+  "targets": [
+    {
+      "id": 3608,
+      "type": "post",
+      "slug": "lexus-lbx-regret",
+      "url": "https://tsurikue.com/lexus-lbx-regret/",
+      "title": "レクサスLBXは後悔する？試乗して感じた3つの欠点を元UXオーナーが本音レビュー",
+      "media": 1728,
+      "before": "027a5c42422335f0e4a7477869bdb5c385c020cae38f48075f843ffa62b4f26e",
+      "after": "be0abaa51834f803f00531dcbf2956cee90e4fc2ecf0fe39736ec16223a07bd6",
+      "ids": [
+        "ct3608-01",
+        "gu3608-02",
+        "gu3608-01"
+      ],
+      "english": false,
+      "fresh": true,
+      "sample": "訪問査定は無料です電話でやり取りするのは最大3社",
+      "edits": [
+        [
+          4175,
+          4190,
+          "訪問査定は無料です。<br>電話でやり取りするのは最大3社。"
+        ]
+      ]
+    },
+    {
+      "id": 3950,
+      "type": "post",
+      "slug": "lexus-nx-regret",
+      "url": "https://tsurikue.com/lexus-nx-regret/",
+      "title": "レクサスNXは後悔する？約1年所有した友人が感じた不満を本音レビュー",
+      "media": 1579,
+      "before": "a593f1eadc8700735ac873a5c406c519fc4012b305e3c069fc87cc829f5de856",
+      "after": "23f17090a64af0f614344550a507b90090dcb8562543c9994118e52c9be087e2",
+      "ids": [
+        "gu3950-01",
+        "ct3950-01"
+      ],
+      "english": false,
+      "fresh": true,
+      "sample": "訪問査定は無料です電話でやり取りするのは最大3社",
+      "edits": [
+        [
+          7856,
+          7871,
+          "訪問査定は無料です。<br>電話でやり取りするのは最大3社。"
+        ]
+      ]
+    },
+    {
+      "id": 3778,
+      "type": "post",
+      "slug": "landcruiser-fj-drawbacks",
+      "url": "https://tsurikue.com/landcruiser-fj-drawbacks/",
+      "title": "ランドクルーザーFJは後悔する？実際に買って気づいた残念なところ4選",
+      "media": 3761,
+      "before": "49ec5337a8980ffac38a3b2e1141863dc06234aca8eb605c5f77a3312d34fc23",
+      "after": "d537e463b18d9293f1b2018ddbc95e4bdbae3d5d2df4c688dcff4f9149626c2b",
+      "ids": [
+        "ct3778-01"
+      ],
+      "english": false,
+      "fresh": true,
+      "sample": "訪問査定は無料です電話でやり取りするのは最大3社",
+      "edits": [
+        [
+          5693,
+          5708,
+          "訪問査定は無料です。<br>電話でやり取りするのは最大3社。"
+        ]
+      ]
+    }
+  ]
+}
