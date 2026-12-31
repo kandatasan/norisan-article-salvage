@@ -9,7 +9,7 @@ concurrency: tsurikue-toc-game
 jobs:
   banner:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -17,26 +17,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow
-      - name: Check SWELL part and match uploads at their original dimensions
+      - name: Update only the verified TOC blog part and check public pages
         working-directory: scripts
         env:
           WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
           WP_APP_PASSWORD: ${{ secrets.TSURIKUE_WP_APP_PASSWORD }}
         run: |
           python - <<'PY'
-          import base64, hashlib, html, io, json, os, re
+          import hashlib, html, os, time
+          from concurrent.futures import ThreadPoolExecutor
           from urllib import parse, request
-          from PIL import Image
-          from apply_editorial_draft_once import SITE_URL, auth_header, get_json
+          from apply_editorial_draft_once import SITE_URL, auth_header, get_json, post_json, count_published
 
           assert SITE_URL == "https://tsurikue.com"
           api = SITE_URL + "/wp-json/wp/v2/"
           auth = auth_header(os.environ["WP_USER"], os.environ["WP_APP_PASSWORD"])
           novel = "https://kakuyomu.jp/works/11054822668470419079"
           old_slug = "sarashita-daisho-novel-banner"
-          new_slug = "tsurikue-roblox-game-banner"
           samples = ["matsue-vogel-park", "car-sell-high", "tsunoshima"]
+          part_url = api + "blog_parts/4630"
+          target = "https://ro.blox.com/Ebh5?af_dp=roblox%3A%2F%2Fnavigation%2Fgame_details%3FgameId%3D10797934755&af_web_dp=https%3A%2F%2Fwww.roblox.com%2Fgames%2F132788453599698"
+          image = SITE_URL + "/wp-content/uploads/2027/01/943ea613-03cd-48f9-bd00-16ccebb07956.jpg"
+          old_image = "521ddd2e-725a-46ec-bd19-d118ae7470ad"
+          caption = "Robloxで『つりくえ！』をプレイ"
+          replacement = {
+              "title": "目次広告｜つりくえ！（Roblox）",
+              "content": (
+                  '<!-- wp:html -->\n'
+                  '<div style="text-align:center;margin:16px 0 20px;">\n'
+                  f'<a href="{html.escape(target)}" target="_blank" rel="noopener noreferrer" style="display:block;">'
+                  f'<img src="{image}" alt="つりくえ！ FISHING QUEST" width="1672" height="941" '
+                  'style="display:block;width:100%;height:auto;margin:0 auto;" loading="lazy">'
+                  f'<span style="display:block;font-size:14px;font-weight:700;line-height:1.7;margin-top:6px;">{caption}</span></a>\n'
+                  '</div>\n<!-- /wp:html -->'
+              ),
+          }
 
           def digest(data):
               return hashlib.sha256(data).hexdigest()
@@ -44,59 +59,108 @@ jobs:
           def read(route, **q):
               return get_json(api + route + "?" + parse.urlencode({"context":"edit", **q}), auth)[0]
 
-          def public(path):
-              with request.urlopen(SITE_URL + path, timeout=30) as r:
+          def public(url):
+              assert url.startswith(SITE_URL + "/")
+              with request.urlopen(url, timeout=20) as r:
                   assert r.geturl().startswith(SITE_URL + "/")
                   return r.read(4_000_001)
 
-          def match(m):
-              url = m["source_url"]
-              if not url.startswith(SITE_URL + "/wp-content/uploads/"):
-                  return
-              d = m.get("media_details") or {}
-              if not d.get("height") or abs(d.get("width", 0)/d["height"] - 16/9) > 0.045:
-                  return
-              data = public(url[len(SITE_URL):])
-              im = Image.open(io.BytesIO(data)).convert("RGB")
-              assert im.size == (d["width"], d["height"])
-              gray = im.convert("L").resize((17,16),Image.Resampling.LANCZOS)
-              dh = sum((gray.getpixel((x,y)) > gray.getpixel((x+1,y))) << (y*16+x)
-                       for y in range(16) for x in range(16))
-              dist = (dh ^ 0xd5d8c398a5568b846e636a87271365596b0b560d4ab2d2b9b5d855c444c1690a).bit_count()
-              ref = bytes.fromhex("a835289237259b3c2dc87561a57d889293a689959e469abb488d984e9bb976b2d36b8caf6bc1f099c1d58d9e8e87afb1773a28924d34bd6e6fbb8c9797b3aca7af8c9aa98e82936c78802a94902684845f797b85589ba3708e7f6d8c7e779b68665e41a55f46b983839cd2e787babd8881569271569f7d5ca07841a6753193876380a8a279936d73948880916e9678407d8f518a8762a282397f805760977873958a7d929671a1b388adc07993996591826990726c826e9cb3b17b6a61868464a76b599354348e4c259d7856577c6374895b888f6b69948954999c6d846c6083685f767e7e9ca0789ba3346e6f7b9674a97252a55340754433796f5884684b6a7c6a7c836586836874948c70857f66866f64897faf9a6884896a7a877c8f946c9592628a724d744e2c3d5242597d668ea17c74967f709c967aa8a4669e9d59948f4a8b8b6f9482a896616c969c6a8f98806131836c417c6d55777b637f7a627c6f567d958388988d5aa6a447989b6b8d80568f8a71aeb9a8b295a3c9c663abb576752f917d40ac9c67c3a776816e5d846538978e4a9e745b887a6a5e8b7b598d874f9e9a5a9fa789b0aa57a2ab3d93a3")
-              rgb = im.resize((16,9),Image.Resampling.BICUBIC).tobytes()
-              mae = sum(abs(x-y) for x,y in zip(rgb,ref)) / len(ref)
-              print("comparison",im.size,dist,round(mae,3))
-              if dist <= 10 and mae <= 6:
-                  return (m["id"], url, digest(data), dist, round(mae,3))
+          def state():
+              p = read("blog_parts/4630", _fields="id,slug,status,title,content,modified_gmt")
+              assert (p["id"],p["slug"],p["status"]) == (4630,old_slug,"publish")
+              return {k:p[k]["raw"] for k in ("title","content")}, p["modified_gmt"]
 
-          def check_novel():
-              part = read("blog_parts/4630", _fields="id,slug,status,title,content")
-              sha = digest(part["content"]["raw"].encode())
-              print("novel", part["id"], part["slug"], part["status"], sha)
-              assert (part["id"],part["slug"],part["status"]) == (4630,old_slug,"publish")
-              assert part["title"]["raw"] == "晒した代償｜小説バナー"
-              assert sha == "de42ec94b0f19ce2806077873aa0725563d1da31d99eea7b391762a288f9bef3"
-              assert novel in part["content"]["raw"]
+          def check_media():
+              m = read("media/5147", _fields="id,source_url,media_details")
+              d = m["media_details"]
+              assert (m["id"],m["source_url"],d["width"],d["height"]) == (5147,image,1672,941)
+              assert digest(public(image)) == "33e2e3b297efc7c1caf499dea042aebbf55db77b84eb0ee9fa850510701cae23"
+              print("Media 5147 verified",image,flush=True)
 
-          media = read("media", media_type="image", per_page=8, orderby="date", order="desc",
-                       _fields="id,source_url,media_details")
-          matches = []
-          for m in media:
+          def urls():
+              for kind in ("posts","pages"):
+                  n = count_published(kind,auth)
+                  assert 0 < n < 500
+                  rows = []
+                  for page in range(1,(n+99)//100+1):
+                      rows.extend(read(kind, status="publish", page=page, per_page=100,
+                                       orderby="id",order="asc",_fields="id,link"))
+                  assert len({r["id"] for r in rows}) == n
+                  for item in rows:
+                      link = item["link"]
+                      u = parse.urlsplit(link)
+                      assert link.startswith(SITE_URL+"/") and not u.query and not u.fragment
+                      yield link
+
+          def in_slot(doc, href):
+              start = doc.find("w-beforeToc")
+              pos = doc.find(href)
+              return (doc.count(href) == 1 and 0 < start < pos < start+2000
+                      and "p-blogParts" in doc[start:pos])
+
+          def inspect(url):
+              for attempt in range(2):
+                  try:
+                      doc = public(url).decode()
+                      break
+                  except Exception:
+                      if attempt:
+                          print("unreadable",url,flush=True)
+                          raise
+                      time.sleep(1)
+              if novel not in doc:
+                  return None
+              if not in_slot(doc,novel) or old_image not in doc or "ro.blox.com/Ebh5" in doc:
+                  raise RuntimeError("unexpected placement on "+url)
+              return url
+
+          def verify(url):
+              for suffix in ("","?toc_check="+str(time.time_ns()),"?toc_check=repeat-"+str(time.time_ns())):
+                  try:
+                      doc = html.unescape(public(url+suffix).decode())
+                      if (in_slot(doc,target) and image in doc.split(target,1)[1].split("</a>",1)[0]
+                              and caption in doc and novel not in doc and old_image not in doc
+                              and "伏線にとことん" not in doc):
+                          print("public OK",url,"fresh" if suffix else "canonical",flush=True)
+                          return
+                  except Exception:
+                      pass
+                  time.sleep(2)
+              raise RuntimeError("public verification failed for "+url)
+
+          def run():
+              before, version = state()
+              if before == replacement:
+                  print("Already applied")
+              else:
+                  assert before["title"] == "晒した代償｜小説バナー"
+                  assert digest(before["content"].encode()) == "de42ec94b0f19ce2806077873aa0725563d1da31d99eea7b391762a288f9bef3"
+              check_media()
+              checks = [SITE_URL+"/"+s+"/" for s in samples]
+              if before != replacement:
+                  links = list(urls())
+                  print("Checking placements on",len(links),"published URLs",flush=True)
+                  with ThreadPoolExecutor(max_workers=3) as pool:
+                      uses = [u for u in pool.map(inspect,links) if u]
+                  assert set(checks) <= set(uses)
+                  print("Verified TOC uses",len(uses),flush=True)
+                  with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+                      f.write("2027-01-01 目次下 / 4630 / "+caption+"\n\n" + "\n".join("- "+s for s in uses)+"\n")
+                  assert state() == (before,version), "part changed since audit"
               try:
-                  if hit := match(m):
-                      matches.append(hit)
-              except Exception as e:
-                  print("media check skipped", type(e).__name__)
-          print("image sizes", [(x.get("media_details") or {}).get("width") for x in media[:6]])
-          print("verified images", matches)
-          for slug in samples:
-              try:
-                  doc = public("/"+slug+"/").decode()
-              except Exception as e:
-                  print(slug,type(e).__name__)
-                  continue
-              print("page", slug, doc.count(novel), doc.find("w-beforeToc"), doc.find(novel),doc.find("<h2",doc.find(novel)),doc.count("521ddd2e-725a-46ec-bd19-d118ae7470ad"), "p-blogParts" in doc[doc.find("w-beforeToc"):doc.find(novel)])
-          check_novel()
-          assert len(matches)==1
+                  if before != replacement:
+                      post_json(part_url,auth,replacement)
+                  assert state()[0] == replacement
+                  for link in checks:
+                      verify(link)
+              except Exception:
+                  if before != replacement and state()[0] == replacement:
+                      post_json(part_url,auth,before)
+                      assert state()[0] == before
+                      print("Original title and content restored",flush=True)
+                  raise
+              print("Verified 4630",old_slug,"publish",replacement["title"],digest(replacement["content"].encode()))
+              print("Target",target)
+
+          run()
           PY
