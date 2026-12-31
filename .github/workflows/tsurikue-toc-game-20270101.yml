@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow
-      - name: Read current SWELL placements and match the uploaded image
+      - name: Check SWELL part and match uploads at their original dimensions
         working-directory: scripts
         env:
           WP_USER: ${{ secrets.TSURIKUE_WP_USER }}
@@ -54,11 +54,11 @@ jobs:
               if not url.startswith(SITE_URL + "/wp-content/uploads/"):
                   return
               d = m.get("media_details") or {}
-              if (d.get("width"), d.get("height")) != (1536,864):
+              if not d.get("height") or abs(d.get("width", 0)/d["height"] - 16/9) > 0.045:
                   return
               data = public(url[len(SITE_URL):])
               im = Image.open(io.BytesIO(data)).convert("RGB")
-              assert im.size == (1536,864)
+              assert im.size == (d["width"], d["height"])
               gray = im.convert("L").resize((17,16),Image.Resampling.LANCZOS)
               dh = sum((gray.getpixel((x,y)) > gray.getpixel((x+1,y))) << (y*16+x)
                        for y in range(16) for x in range(16))
@@ -66,6 +66,7 @@ jobs:
               ref = bytes.fromhex("a835289237259b3c2dc87561a57d889293a689959e469abb488d984e9bb976b2d36b8caf6bc1f099c1d58d9e8e87afb1773a28924d34bd6e6fbb8c9797b3aca7af8c9aa98e82936c78802a94902684845f797b85589ba3708e7f6d8c7e779b68665e41a55f46b983839cd2e787babd8881569271569f7d5ca07841a6753193876380a8a279936d73948880916e9678407d8f518a8762a282397f805760977873958a7d929671a1b388adc07993996591826990726c826e9cb3b17b6a61868464a76b599354348e4c259d7856577c6374895b888f6b69948954999c6d846c6083685f767e7e9ca0789ba3346e6f7b9674a97252a55340754433796f5884684b6a7c6a7c836586836874948c70857f66866f64897faf9a6884896a7a877c8f946c9592628a724d744e2c3d5242597d668ea17c74967f709c967aa8a4669e9d59948f4a8b8b6f9482a896616c969c6a8f98806131836c417c6d55777b637f7a627c6f567d958388988d5aa6a447989b6b8d80568f8a71aeb9a8b295a3c9c663abb576752f917d40ac9c67c3a776816e5d846538978e4a9e745b887a6a5e8b7b598d874f9e9a5a9fa789b0aa57a2ab3d93a3")
               rgb = im.resize((16,9),Image.Resampling.BICUBIC).tobytes()
               mae = sum(abs(x-y) for x,y in zip(rgb,ref)) / len(ref)
+              print("comparison",im.size,dist,round(mae,3))
               if dist <= 10 and mae <= 6:
                   return (m["id"], url, digest(data), dist, round(mae,3))
 
@@ -78,7 +79,7 @@ jobs:
               assert sha == "de42ec94b0f19ce2806077873aa0725563d1da31d99eea7b391762a288f9bef3"
               assert novel in part["content"]["raw"]
 
-          media = read("media", media_type="image", per_page=20, orderby="date", order="desc",
+          media = read("media", media_type="image", per_page=8, orderby="date", order="desc",
                        _fields="id,source_url,media_details")
           matches = []
           for m in media:
@@ -95,28 +96,7 @@ jobs:
               except Exception as e:
                   print(slug,type(e).__name__)
                   continue
-              print("page", slug, doc.count(novel), doc.find("w-beforeToc"), doc.find(novel),doc.find('id="index_id0"'))
-          for kind in ["posts","pages","blog_parts"]:
-              for token in ["4630", "11054822668470419079"]:
-                  rows = read(kind, search=token, status="any", per_page=100, _fields="id,content")
-                  uses = sum(bool(re.search(r'blog_parts[^\]]{0,100}4630|11054822668470419079|blogPartsID.{1,12}4630',
-                                            x["content"].get("raw",""))) for x in rows)
-                  print("embedded uses", kind, token, uses)
-          print("existing game parts",len(read("blog_parts",slug=new_slug,status="any",_fields="id")))
-          widgets = read("widgets", _fields="id,id_base,sidebar,instance,rendered,rendered_form")
-          print("widgets",len(widgets))
-          for w in widgets:
-              instance = w.get("instance") or {}
-              encoded = base64.b64decode(instance.get("encoded") or "")
-              form = html.unescape(w.get("rendered_form") or "")
-              if ("toc" in w["sidebar"].lower() or "4630" in str(w) or b"4630" in encoded
-                      or novel in str(w) or "ad_widget" in w["id_base"]):
-                  print("slot", w["id"], w["sidebar"], w["id_base"], sorted(instance),
-                        "fields", sorted(set(re.findall(r'name="([^"]{1,100})"',form))),
-                        "instance sha", digest(encoded), "4630 refs", encoded.count(b"4630"),
-                        "novel link",novel in str(w.get("rendered")))
-                  print("shortcode", re.findall(r'\[blog_parts\s+id=[\x27"]?4630[\x27"]?\s*\]',form))
-                  print("instance names",re.findall(r's:\d+:"([a-zA-Z_]{1,32})";',encoded.decode(errors="replace")))
+              print("page", slug, doc.count(novel), doc.find("w-beforeToc"), doc.find(novel),doc.find("<h2",doc.find(novel)),doc.count("521ddd2e-725a-46ec-bd19-d118ae7470ad"), "p-blogParts" in doc[doc.find("w-beforeToc"):doc.find(novel)])
           check_novel()
           assert len(matches)==1
           PY
