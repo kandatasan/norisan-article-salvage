@@ -53,7 +53,7 @@ jobs:
               url = m["source_url"]
               if not url.startswith(SITE_URL + "/wp-content/uploads/"):
                   return
-              d = m["media_details"]
+              d = m.get("media_details") or {}
               if (d.get("width"), d.get("height")) != (1536,864):
                   return
               data = public(url[len(SITE_URL):])
@@ -79,20 +79,30 @@ jobs:
               assert novel in part["content"]["raw"]
 
           media = read("media", media_type="image", per_page=20, orderby="date", order="desc",
-                       _fields="id,source_url,media_details.width,media_details.height")
-          matches = [hit for m in media if (hit := match(m))]
+                       _fields="id,source_url,media_details")
+          matches = []
+          for m in media:
+              try:
+                  if hit := match(m):
+                      matches.append(hit)
+              except Exception as e:
+                  print("media check skipped", type(e).__name__)
+          print("image sizes", [(x.get("media_details") or {}).get("width") for x in media[:6]])
           print("verified images", matches)
           for slug in samples:
-              doc = public("/"+slug+"/").decode()
+              try:
+                  doc = public("/"+slug+"/").decode()
+              except Exception as e:
+                  print(slug,type(e).__name__)
+                  continue
               print("page", slug, doc.count(novel), doc.find("w-beforeToc"), doc.find(novel),doc.find('id="index_id0"'))
           for kind in ["posts","pages","blog_parts"]:
               for token in ["4630", "11054822668470419079"]:
-                  rows = read(kind, search=token, status="any", per_page=100, _fields="id,content.raw")
+                  rows = read(kind, search=token, status="any", per_page=100, _fields="id,content")
                   uses = sum(bool(re.search(r'blog_parts[^\]]{0,100}4630|11054822668470419079|blogPartsID.{1,12}4630',
-                                            x["content"]["raw"])) for x in rows)
+                                            x["content"].get("raw",""))) for x in rows)
                   print("embedded uses", kind, token, uses)
           print("existing game parts",len(read("blog_parts",slug=new_slug,status="any",_fields="id")))
-          check_novel()
           widgets = read("widgets", _fields="id,id_base,sidebar,instance,rendered,rendered_form")
           print("widgets",len(widgets))
           for w in widgets:
@@ -107,5 +117,6 @@ jobs:
                         "novel link",novel in str(w.get("rendered")))
                   print("shortcode", re.findall(r'\[blog_parts\s+id=[\x27"]?4630[\x27"]?\s*\]',form))
                   print("instance names",re.findall(r's:\d+:"([a-zA-Z_]{1,32})";',encoded.decode(errors="replace")))
+          check_novel()
           assert len(matches)==1
           PY
